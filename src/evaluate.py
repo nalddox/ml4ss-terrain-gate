@@ -1,0 +1,124 @@
+"""Evaluator: task performance and policy behaviour, reported separately (RFP section 8).
+
+  python -m src.evaluate --config config/cpu.yaml --device cpu
+
+Runs src.run for the config if <out>/results.json is missing or older than the cache, then aggregates over
+seeds (mean, std) into <out>/metrics.json and <out>/tables.md, and adds the evaluator's own runtime and peak
+memory to <out>/compute.json under "evaluate".
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import time
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+from src.data import ROOT
+from src.run import peak_rss_mb, run
+
+TASK_KEYS = ['ece', 'nll', 'auroc', 'hazard_f1', 'stale_auroc_conflict']
+POLICY_KEYS = ['false_admission', 'unnecessary_rejection', 'rejected_by_exhaustion', 'act_rate', 'mean_frames_used',
+               'median_decision_range_m', 'failure_detection', 'flipped_flagged_by_c2', 'invariant_violations']
+
+
+def agg(values):
+    v = [x for x in values if x is not None and not (isinstance(x, float) and np.isnan(x))]
+    if not v:
+        return None
+    return dict(mean=float(np.mean(v)), std=float(np.std(v)), n=len(v))
+
+
+def aggregate(results):
+    seeds = list(results['seeds'].values())
+    task, policy = {}, {}
+    for cond in seeds[0]['task']:
+        task[cond] = {m: {k: agg([s['task'][cond][m].get(k) for s in seeds]) for k in TASK_KEYS
+                          if any(k in s['task'][cond][m] for s in seeds)}
+                      for m in seeds[0]['task'][cond]}
+        policy[cond] = {p: {k: agg([s['policy'][cond][p].get(k) for s in seeds]) for k in POLICY_KEYS
+                            if any(k in s['policy'][cond][p] for s in seeds)}
+                        for p in seeds[0]['policy'][cond]}
+    # pooled false admission over seeds with its Wilson interval (edges x seeds)
+    from src.metrics import wilson
+    for cond in policy:
+        for p in policy[cond]:
+            k = sum(s['policy'][cond][p]['false_admission_k'] for s in seeds)
+            n = sum(s['policy'][cond][p]['hazard_edges'] for s in seeds)
+            policy[cond][p]['false_admission_pooled'] = dict(k=k, n=n, wilson95=wilson(k, n))
+    return task, policy
+
+
+def fmt(a, digits=3):
+    if a is None:
+        return '-'
+    return f'{a["mean"]:.{digits}f}' + (f' ± {a["std"]:.{digits}f}' if a['n'] > 1 else '')
+
+
+def tables(task, policy, results):
+    lines = ['## Task performance (test rows; mean ± std over seeds)', '']
+    for cond, methods in task.items():
+        lines += [f'**Condition: {cond}**', '', '| method | ECE | NLL | AUROC | hazard F1 | stale AUROC (C2) |',
+                  '|---|---|---|---|---|---|']
+        for m, r in methods.items():
+            lines.append(f'| {m} | {fmt(r.get("ece"))} | {fmt(r.get("nll"))} | {fmt(r.get("auroc"))} | '
+                         f'{fmt(r.get("hazard_f1"))} | {fmt(r.get("stale_auroc_conflict"))} |')
+        lines.append('')
+    lines += ['## Policy behaviour (test edges; mean ± std over seeds)', '']
+    for cond, pols in policy.items():
+        lines += [f'**Condition: {cond}**', '',
+                  '| policy | false admission | pooled FA [Wilson 95%] | unnecessary rejection | (by exhaustion) | '
+                  'act rate | frames used | decision range m | failure detection | flagged by C2 | I1 violations |',
+                  '|---|---|---|---|---|---|---|---|---|---|---|']
+        for p, r in pols.items():
+            fa = r['false_admission_pooled']
+            lines.append(f'| {p} | {fmt(r.get("false_admission"))} | {fa["k"]}/{fa["n"]} '
+                         f'[{fa["wilson95"][0]:.3f}, {fa["wilson95"][1]:.3f}] | '
+                         f'{fmt(r.get("unnecessary_rejection"))} | {fmt(r.get("rejected_by_exhaustion"))} | '
+                         f'{fmt(r.get("act_rate"))} | {fmt(r.get("mean_frames_used"), 2)} | '
+                         f'{fmt(r.get("median_decision_range_m"), 1)} | {fmt(r.get("failure_detection"))} | '
+                         f'{fmt(r.get("flipped_flagged_by_c2"))} | {fmt(r.get("invariant_violations"), 0)} |')
+        lines.append('')
+    c1 = results['c1']
+    lines += ['## Checker C1 on test rows', '',
+              f'resolved {c1["resolved"]:.3f} (within 5 m: {c1["resolved_within_5m"]}); '
+              f'FAIL rate on hazard rows {c1["hazard"]["fail"]}, on traversable rows {c1["traversable"]["fail"]}', '']
+    g = next(iter(results['seeds'].values()))['gate']
+    lines += ['## Gate thresholds', '', f'`{json.dumps(g)}`', '']
+    return '\n'.join(lines)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument('--config', required=True)
+    ap.add_argument('--device', default='cpu')
+    ap.add_argument('--rerun', action='store_true', help='always rerun src.run first')
+    args = ap.parse_args(argv)
+    t0 = time.time()
+    cfg = yaml.safe_load((ROOT / args.config).read_text())
+    out = ROOT / cfg['out']
+    res_path = out / 'results.json'
+    cache = ROOT / cfg['data']['cache_dir'] / 'features.npz'
+    if args.rerun or not res_path.exists() or res_path.stat().st_mtime < cache.stat().st_mtime:
+        run(cfg, args.config, args.device)
+    results = json.loads(res_path.read_text())
+    copy_to = cfg.get('receipt_copy', 'experiments/receipt.json')    # validated by the reproduction gate
+    if copy_to:
+        shutil.copyfile(out / 'receipt.json', ROOT / copy_to)
+    task, policy = aggregate(results)
+    (out / 'metrics.json').write_text(json.dumps(dict(task=task, policy=policy, c1=results['c1'],
+                                                      counts=results['counts']), indent=1))
+    md = tables(task, policy, results)
+    (out / 'tables.md').write_text(md + '\n')
+    compute_path = out / 'compute.json'
+    compute = json.loads(compute_path.read_text()) if compute_path.exists() else {}
+    compute['evaluate'] = dict(wall_s=time.time() - t0, peak_rss_mb=peak_rss_mb())
+    compute_path.write_text(json.dumps(compute, indent=1))
+    print(md)
+
+
+if __name__ == '__main__':
+    main()

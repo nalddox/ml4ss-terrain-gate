@@ -1,0 +1,21 @@
+encounter,t_start,t_end,n_frames,min_map_dist_m,sheet,verdict,notes
+1,21.7,38.3,17,2.5,gnd_sheets/01.jpg,partial,t=29-38; descending; left
+2,78.9,91.4,13,0.5,gnd_sheets/02.jpg,visible,ascending; right
+3,241.8,244.9,4,7.9,gnd_sheets/03.jpg,not_visible,
+4,428.8,431.9,4,7.0,gnd_sheets/04.jpg,visible,ascending;in distance
+5,447.5,456.9,10,3.1,gnd_sheets/05.jpg,partial,t=448-450;descending; right
+6,470.3,480.5,11,1.9,gnd_sheets/06.jpg,partial,t=476-480 steps visible; other times handrail only; descending; right; opposing direction
+7,507.6,513.8,7,5.3,gnd_sheets/07.jpg,partial,t=509-514; ascending steps visible right; descending steps not visible left - handrail only
+8,565.0,565.0,1,9.9,gnd_sheets/08.jpg,not_visible,descending steps handrail only visible left
+9,607.9,615.2,8,2.0,gnd_sheets/09.jpg,partial,t=612-615; descending right
+10,636.0,641.1,6,4.0,gnd_sheets/10.jpg,not_visible,handrail only descending left
+11,806.5,820.1,14,4.8,gnd_sheets/11.jpg,visible,ascending right
+12,850.4,854.5,5,6.4,gnd_sheets/12.jpg,visible,ascending right
+13,938.8,940.9,3,8.8,gnd_sheets/13.jpg,not_visible,handrail only descending left
+14,964.9,981.6,17,4.5,gnd_sheets/14.jpg,not visible,t=970-980 descending left
+15,1073.1,1079.3,7,2.9,gnd_sheets/15.jpg,visible,ascending
+16,1155.0,1164.3,9,1.4,gnd_sheets/16.jpg,visible,ascending
+17,1167.3,1168.4,2,8.5,gnd_sheets/17.jpg,visible,ascending distant
+18,1183.9,1183.9,1,9.6,gnd_sheets/18.jpg,visible,ascending
+19,1200.4,1204.6,5,6.8,gnd_sheets/19.jpg,visible,ascending
+20,1359.8,1369.0,10,1.2,gnd_sheets/20.jpg,partial,t=1360-1367;descending

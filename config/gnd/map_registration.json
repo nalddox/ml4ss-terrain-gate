@@ -1,0 +1,20 @@
+{
+  "A": [
+    [
+      -3.78648617352433,
+      9.255405040175663,
+      4669.904307955322
+    ],
+    [
+      9.255405040175663,
+      3.78648617352433,
+      4171.132033097766
+    ]
+  ],
+  "map_m_per_px": 0.1,
+  "mirrored": false,
+  "angle_deg": 247.75,
+  "score": 1.0130889415740967,
+  "coarse_score": 0.9647340178489685,
+  "note": "A maps SLAM-world (x, y) metres to UMD_map3.png pixel (u, v); fit by LiDAR-wall vs red-boundary correlation"
+}

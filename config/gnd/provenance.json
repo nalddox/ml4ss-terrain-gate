@@ -1,0 +1,26 @@
+{
+  "source_project": "ECE 561 stair/curb detection (same author)",
+  "imported_at_utc": "2026-11-28T18:14:34+00:00",
+  "files": {
+    "map_registration.json": {
+      "source": "data/gnd/map_registration.json",
+      "sha256": "836f6e117a512b3ae6898aa7c77d1051fbb7ed7a4d429d96f1b735dc2c295146",
+      "bytes": 445
+    },
+    "map_registration_overlay.jpg": {
+      "source": "data/gnd/map_registration_overlay.jpg",
+      "sha256": "33f4b492750254c9597e2d8004f591d217756c384585c905e7cdc067359252d5",
+      "bytes": 1262876
+    },
+    "camera_info.json": {
+      "source": "data/gnd/camera_info.json",
+      "sha256": "16a6ca923d590c6197225189b3de2dcb073de35dfccfac7cb613fe37fee8b79a",
+      "bytes": 261
+    },
+    "stairs_encounters.csv": {
+      "source": "data/labels/gnd_stairs_encounters.csv",
+      "sha256": "2f5e9918876771e8c80e01cfe995ec4661991e6c3a39562800a4a18d70bcbb43",
+      "bytes": 1581
+    }
+  }
+}

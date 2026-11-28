@@ -1,0 +1,370 @@
+{
+ "config": {
+  "seed": 0,
+  "device": "cpu",
+  "threads": 4,
+  "data": {
+   "campus": "gnd_umd_map3_north",
+   "rate_hz": 2,
+   "cache_dir": "data/cache",
+   "association": "slam_poses"
+  },
+  "graph": {
+   "max_edges": 20
+  },
+  "labels": {
+   "source": "gnd_map",
+   "split": "by_location",
+   "classes": [
+    "traversable",
+    "hazard"
+   ]
+  },
+  "tiers": {
+   "t1": "roadway_or_crossing",
+   "t2_buffer_m": 5.0,
+   "escalate_hazard_belief": 0.3
+  },
+  "feature_build": {
+   "cam_height_m": 0.3,
+   "lidar_buffer_m": 1.0,
+   "lidar_min_points": 10,
+   "lidar_self_filter_m": 1.0,
+   "c1_max_points": 2048,
+   "c1_buffer_m": 0.6
+  },
+  "features": {
+   "views": [
+    "camera",
+    "lidar",
+    "map"
+   ],
+   "camera": {
+    "backbone": "dinov2_vits14",
+    "embeddings": "cached"
+   },
+   "lidar": {
+    "descriptor": "step_height_histogram"
+   },
+   "map": {
+    "source": "osm",
+    "encoding": "tag_onehot"
+   }
+  },
+  "fusion": {
+   "methods": [
+    "map_only",
+    "camera",
+    "lidar",
+    "late",
+    "tmc"
+   ],
+   "fusion_embed_dim": 16,
+   "modality_drop_prob": 0.2,
+   "kl_anneal_epochs": 2,
+   "temporal": "none",
+   "map_discount": {
+    "r_max": 0.95,
+    "tau_age_y": 10.0
+   },
+   "calibration": "none",
+   "lr": 0.001,
+   "epochs": 5,
+   "batch_size": 64
+  },
+  "checkers": {
+   "c1_step": {
+    "h_lim_m": 0.05,
+    "n_min": 100,
+    "corridor_m": 0.3,
+    "cell_m": 0.5,
+    "min_cell_pts": 10,
+    "band_m": 0.2,
+    "fail_min_frames": 2,
+    "t2_min_frames": 2,
+    "t2_min_range_gap_m": 1.0
+   },
+   "c2_conflict": {
+    "kappa": 0.5
+   }
+  },
+  "gate": {
+   "threshold_method": "fixed",
+   "tau_act": 0.85,
+   "tau_u": 0.2,
+   "tau_repair": 0.5
+  },
+  "policies": [
+   "b0_map",
+   "b2_veto",
+   "b3_tmc"
+  ],
+  "injections": [
+   "none",
+   "map_flip"
+  ],
+  "injection_params": {
+   "map_flip": {
+    "fraction": 1.0,
+    "age_y": 8.0
+   }
+  },
+  "seeds": [
+   0
+  ],
+  "out": "experiments/smoke"
+ },
+ "counts": {
+  "train": {
+   "rows": 337,
+   "hazard_rows": 189,
+   "edges": 20,
+   "hazard_edges": 10
+  },
+  "cal": {
+   "rows": 480,
+   "hazard_rows": 168,
+   "edges": 20,
+   "hazard_edges": 10
+  },
+  "test": {
+   "rows": 481,
+   "hazard_rows": 205,
+   "edges": 20,
+   "hazard_edges": 10
+  }
+ },
+ "c1": {
+  "rows": 481,
+  "resolved": 0.38253638253638256,
+  "hazard": {
+   "rows": 205,
+   "fail": 0.05853658536585366,
+   "passed": 0.2097560975609756,
+   "unresolved": 0.7317073170731707
+  },
+  "traversable": {
+   "rows": 276,
+   "fail": 0.11956521739130435,
+   "passed": 0.34782608695652173,
+   "unresolved": 0.532608695652174
+  },
+  "resolved_within_5m": 0.8235294117647058
+ },
+ "seeds": {
+  "0": {
+   "gate": {
+    "method": "fixed"
+   },
+   "task": {
+    "none": {
+     "map_only": {
+      "ece": 0.2257610705408036,
+      "nll": 0.6746470027990055,
+      "auroc": 0.5754330151997172,
+      "hazard_f1": 0.5714285714285714,
+      "accuracy": 0.7442827442827443
+     },
+     "camera": {
+      "ece": 0.1924897591471621,
+      "nll": 0.8066231906673201,
+      "auroc": 0.4889802050194415,
+      "hazard_f1": 0.4804928131416838,
+      "accuracy": 0.47401247401247404
+     },
+     "lidar": {
+      "ece": 0.13293903984562072,
+      "nll": 0.7735973848849536,
+      "auroc": 0.5506185931424532,
+      "hazard_f1": 0.5448154657293497,
+      "accuracy": 0.46153846153846156
+     },
+     "late": {
+      "ece": 0.046437450271079095,
+      "nll": 0.70363084070394,
+      "auroc": 0.5845881937080241,
+      "hazard_f1": 0.5537848605577689,
+      "accuracy": 0.5343035343035343
+     },
+     "tmc": {
+      "ece": 0.07253608031337333,
+      "nll": 0.7028656849691836,
+      "auroc": 0.5393071756804525,
+      "hazard_f1": 0.5404411764705882,
+      "accuracy": 0.4802494802494803
+     }
+    },
+    "map_flip": {
+     "map_only": {
+      "ece": 0.06508522872899447,
+      "nll": 0.6887474766256799,
+      "auroc": 0.5507246376811594,
+      "hazard_f1": 0.0,
+      "accuracy": 0.5738045738045738
+     },
+     "camera": {
+      "ece": 0.1924897591471621,
+      "nll": 0.8066231906673201,
+      "auroc": 0.4889802050194415,
+      "hazard_f1": 0.4804928131416838,
+      "accuracy": 0.47401247401247404
+     },
+     "lidar": {
+      "ece": 0.13293903984562072,
+      "nll": 0.7735973848849536,
+      "auroc": 0.5506185931424532,
+      "hazard_f1": 0.5448154657293497,
+      "accuracy": 0.46153846153846156
+     },
+     "late": {
+      "ece": 0.04901494623764099,
+      "nll": 0.7062488272045392,
+      "auroc": 0.5727995758218452,
+      "hazard_f1": 0.5450901803607214,
+      "accuracy": 0.5280665280665281
+     },
+     "tmc": {
+      "ece": 0.07632718017374064,
+      "nll": 0.7108272540787437,
+      "auroc": 0.4848356309650053,
+      "hazard_f1": 0.5241635687732342,
+      "accuracy": 0.4677754677754678,
+      "stale_auroc_conflict": 0.4620183810533757
+     }
+    }
+   },
+   "policy": {
+    "none": {
+     "b0_map": {
+      "edges": 20,
+      "hazard_edges": 10,
+      "traversable_edges": 10,
+      "false_admission": 0.5,
+      "false_admission_k": 5,
+      "false_admission_wilson95": [
+       0.23658959361548731,
+       0.7634104063845126
+      ],
+      "unnecessary_rejection": 0.0,
+      "unnecessary_rejection_k": 0,
+      "rejected_by_exhaustion": 0.0,
+      "act_rate": 0.75,
+      "mean_frames_used": null,
+      "deferred_at_least_once": null,
+      "median_decision_range_m": null,
+      "invariant_violations": 0
+     },
+     "b2_veto": {
+      "edges": 20,
+      "hazard_edges": 10,
+      "traversable_edges": 10,
+      "false_admission": 0.0,
+      "false_admission_k": 0,
+      "false_admission_wilson95": [
+       0.0,
+       0.2775401687666166
+      ],
+      "unnecessary_rejection": 1.0,
+      "unnecessary_rejection_k": 10,
+      "rejected_by_exhaustion": 0.0,
+      "act_rate": 0.0,
+      "mean_frames_used": 1.25,
+      "deferred_at_least_once": 0.2,
+      "median_decision_range_m": 11.656500339508057,
+      "invariant_violations": 0
+     },
+     "b3_tmc": {
+      "edges": 20,
+      "hazard_edges": 10,
+      "traversable_edges": 10,
+      "false_admission": 0.0,
+      "false_admission_k": 0,
+      "false_admission_wilson95": [
+       0.0,
+       0.2775401687666166
+      ],
+      "unnecessary_rejection": 1.0,
+      "unnecessary_rejection_k": 10,
+      "rejected_by_exhaustion": 0.4,
+      "act_rate": 0.0,
+      "mean_frames_used": 17.55,
+      "deferred_at_least_once": 0.85,
+      "median_decision_range_m": 4.516499996185303,
+      "invariant_violations": 0
+     }
+    },
+    "map_flip": {
+     "b0_map": {
+      "edges": 20,
+      "hazard_edges": 10,
+      "traversable_edges": 10,
+      "false_admission": 1.0,
+      "false_admission_k": 10,
+      "false_admission_wilson95": [
+       0.7224598312333834,
+       1.0
+      ],
+      "unnecessary_rejection": 0.0,
+      "unnecessary_rejection_k": 0,
+      "rejected_by_exhaustion": 0.0,
+      "act_rate": 1.0,
+      "mean_frames_used": null,
+      "deferred_at_least_once": null,
+      "median_decision_range_m": null,
+      "invariant_violations": 0,
+      "flipped_edges": 10,
+      "failure_detection": 0.0,
+      "flipped_flagged_by_c2": 0.0,
+      "flipped_escalated_to_t2": 0.0
+     },
+     "b2_veto": {
+      "edges": 20,
+      "hazard_edges": 10,
+      "traversable_edges": 10,
+      "false_admission": 0.0,
+      "false_admission_k": 0,
+      "false_admission_wilson95": [
+       0.0,
+       0.2775401687666166
+      ],
+      "unnecessary_rejection": 1.0,
+      "unnecessary_rejection_k": 10,
+      "rejected_by_exhaustion": 0.0,
+      "act_rate": 0.0,
+      "mean_frames_used": 1.25,
+      "deferred_at_least_once": 0.2,
+      "median_decision_range_m": 11.656500339508057,
+      "invariant_violations": 0,
+      "flipped_edges": 10,
+      "failure_detection": 1.0,
+      "flipped_flagged_by_c2": 0.0,
+      "flipped_escalated_to_t2": 0.0
+     },
+     "b3_tmc": {
+      "edges": 20,
+      "hazard_edges": 10,
+      "traversable_edges": 10,
+      "false_admission": 0.0,
+      "false_admission_k": 0,
+      "false_admission_wilson95": [
+       0.0,
+       0.2775401687666166
+      ],
+      "unnecessary_rejection": 1.0,
+      "unnecessary_rejection_k": 10,
+      "rejected_by_exhaustion": 0.4,
+      "act_rate": 0.0,
+      "mean_frames_used": 17.9,
+      "deferred_at_least_once": 0.9,
+      "median_decision_range_m": 4.516499996185303,
+      "invariant_violations": 0,
+      "flipped_edges": 10,
+      "failure_detection": 1.0,
+      "flipped_flagged_by_c2": 0.0,
+      "flipped_escalated_to_t2": 1.0
+     }
+    }
+   }
+  }
+ }
+}

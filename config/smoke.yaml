@@ -1,14 +1,12 @@
 seed: 0
 device: cpu
 threads: 4
-data:
+data:                            # smoke reads the committed cache (built by src.build_cache from config/cpu.yaml)
   campus: gnd_umd_map3_north
-  bags: [chunk04]
-  max_frames: 200
   rate_hz: 2
   cache_dir: data/cache
   association: slam_poses
-graph: {max_edges: 20}
+graph: {max_edges: 20}          # per split, half hazard; smoke runs on a subset of the committed cache
 labels:
   source: gnd_map
   split: by_location
@@ -17,29 +15,40 @@ tiers:
   t1: roadway_or_crossing
   t2_buffer_m: 5.0
   escalate_hazard_belief: 0.3
+feature_build:
+  cam_height_m: 0.3
+  lidar_buffer_m: 1.0
+  lidar_min_points: 10
+  lidar_self_filter_m: 1.0       # drop robot-body returns
+  c1_max_points: 2048            # raw strip for C1 (ragged storage)
+  c1_buffer_m: 0.6
 features:
   views: [camera, lidar, map]
   camera: {backbone: dinov2_vits14, embeddings: cached}
   lidar: {descriptor: step_height_histogram}
   map: {source: osm, encoding: tag_onehot}
 fusion:
-  methods: [late, tmc]
+  methods: [map_only, camera, lidar, late, tmc]
   fusion_embed_dim: 16
   modality_drop_prob: 0.2
   kl_anneal_epochs: 2
   temporal: none
   map_discount: {r_max: 0.95, tau_age_y: 10.0}
-  calibration: temperature
+  calibration: none
   lr: 0.001
   epochs: 5
   batch_size: 64
 checkers:
-  c1_step: {h_lim_m: 0.05, n_min: 200,
+  c1_step: {h_lim_m: 0.05, n_min: 100,
+            corridor_m: 0.3, cell_m: 0.5, min_cell_pts: 10, band_m: 0.2,
+            fail_min_frames: 2,
             t2_min_frames: 2, t2_min_range_gap_m: 1.0}
   c2_conflict: {kappa: 0.5}
 gate: {threshold_method: fixed,
-       tau_act: 0.85, tau_u: 0.2}
-policies: [b2_veto, b3_tmc]
-injections: [map_flip]
+       tau_act: 0.85, tau_u: 0.2, tau_repair: 0.5}
+policies: [b0_map, b2_veto, b3_tmc]
+injections: [none, map_flip]
+injection_params:
+  map_flip: {fraction: 1.0, age_y: 8.0}
 seeds: [0]
 out: experiments/smoke

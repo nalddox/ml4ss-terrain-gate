@@ -1,7 +1,9 @@
-# Data: raw GND bags and caches are far too large to commit. The small OSM extracts are
-# committed (ODbL; see data/osm/README.md).
+# Data: raw GND bags and intermediate extracts (data/gnd/) are far too large to commit. Committed:
+# the OSM extracts (ODbL; see data/osm/README.md) and the frozen-feature cache (~23 MB) that the CPU
+# evaluation runs from (no bags needed).
 data/*
 !data/osm/
+!data/cache/
 *.bag
 *.db3
 *.mcap
@@ -45,6 +47,7 @@ Zone.Identifier
 # Experiment outputs (model checkpoints; receipts and json summaries are committed)
 experiments/**/*.pt
 
-# Submission tarballs (built by proposal_submission.sh)
+# Submission tarballs and scripts (proposal_submission.sh, progress_submission.sh)
 *.tar.gz
 proposal_submission.sh
+progress_submission.sh

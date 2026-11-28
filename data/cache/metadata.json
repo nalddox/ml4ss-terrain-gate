@@ -1,0 +1,185 @@
+{
+ "views": [
+  "camera",
+  "lidar",
+  "map"
+ ],
+ "input_dims": [
+  384,
+  26,
+  8
+ ],
+ "classes": [
+  "traversable",
+  "hazard"
+ ],
+ "splits": [
+  "train",
+  "cal",
+  "test"
+ ],
+ "map_tags": [
+  "footway",
+  "sidewalk",
+  "crossing",
+  "steps",
+  "path",
+  "other",
+  "kerb_raised",
+  "kerb_lowered"
+ ],
+ "hazard_kind": {
+  "none": 0,
+  "curb": 1,
+  "stairs": 2
+ },
+ "counts": {
+  "train": {
+   "rows": 5440,
+   "hazard_rows": 460,
+   "edges": 217,
+   "hazard_edges": 25
+  },
+  "cal": {
+   "rows": 1321,
+   "hazard_rows": 212,
+   "edges": 56,
+   "hazard_edges": 13
+  },
+  "test": {
+   "rows": 1979,
+   "hazard_rows": 235,
+   "edges": 86,
+   "hazard_edges": 12
+  }
+ },
+ "backbone": "timm/vit_small_patch14_dinov2.lvd142m (frozen)",
+ "params": {
+  "cam_height_m": 0.3,
+  "lidar_buffer_m": 1.0,
+  "c1_max_points": 2048,
+  "c1_buffer_m": 0.6,
+  "lidar_self_filter_m": 1.0
+ },
+ "graph_report": {
+  "gps_fit": {
+   "n_fixes": 7177,
+   "n_used": 7177,
+   "rms_m": 9.005953775554365,
+   "median_m": 7.304480562970522
+  },
+  "map_refine": {
+   "on_walkway_before": 0.6344799839066586,
+   "on_walkway_after": 0.9286863810098571,
+   "coarse": {
+    "deg": 1.0,
+    "dx_m": -2.0,
+    "dy_m": 2.0
+   },
+   "fine": {
+    "deg": 0.25,
+    "dx_m": 0.25,
+    "dy_m": 0.5
+   }
+  },
+  "n_edges": 520,
+  "n_assoc": 10490,
+  "label_overrides_driven": [
+   70,
+   156,
+   177,
+   302,
+   406
+  ],
+  "config": {
+   "graph": {
+    "max_edge_m": 10.0,
+    "keep_m": 15.0
+   },
+   "assoc": {
+    "range_m": 12.0,
+    "half_fov_deg": 50.0
+   },
+   "label": {
+    "tol_m": 0.75,
+    "min_hits": 2,
+    "end_m": 1.0
+   },
+   "split": {
+    "block_m": 80.0,
+    "buffer_m": 3.0
+   },
+   "tiers": {
+    "t2_buffer_m": 5.0,
+    "t1_road_m": 2.0
+   }
+  },
+  "train": {
+   "edges": 255,
+   "observed": 217,
+   "hazard": 25,
+   "hazard_stairs": 19,
+   "rows": 5440,
+   "hazard_rows": 460,
+   "hazard_rows_within_5m": 154,
+   "tiers": [
+    149,
+    7,
+    61
+   ]
+  },
+  "cal": {
+   "edges": 75,
+   "observed": 56,
+   "hazard": 13,
+   "hazard_stairs": 1,
+   "rows": 1321,
+   "hazard_rows": 212,
+   "hazard_rows_within_5m": 41,
+   "tiers": [
+    45,
+    4,
+    7
+   ]
+  },
+  "test": {
+   "edges": 103,
+   "observed": 86,
+   "hazard": 12,
+   "hazard_stairs": 8,
+   "rows": 1979,
+   "hazard_rows": 235,
+   "hazard_rows_within_5m": 67,
+   "tiers": [
+    47,
+    5,
+    34
+   ]
+  },
+  "buffer": {
+   "edges": 87,
+   "observed": 73,
+   "hazard": 13,
+   "hazard_stairs": 6,
+   "rows": 1750,
+   "hazard_rows": 207,
+   "hazard_rows_within_5m": 65,
+   "tiers": [
+    52,
+    1,
+    20
+   ]
+  }
+ },
+ "timings_s": {
+  "camera_s": 139.40984582901,
+  "lidar_map_s": 66.23236560821533
+ },
+ "sources": {
+  "graph.json": "0673493362b13ab993481271c153f2e420880e43ae0298803d1740b24579559f",
+  "frames.csv": "730db14887df4823e32a52b29024102bfe8a47883177049c63be6810ecfbf7fa",
+  "assoc.csv": "cb4abf265ee02fadb2e8b2ea3032944f256e9b2b7f62e90de4e5aa1438727849",
+  "map_registration.json": "836f6e117a512b3ae6898aa7c77d1051fbb7ed7a4d429d96f1b735dc2c295146",
+  "osm": "cf8bb354b51f621a2176b59e94ca4140612fc6ecf129235a9bdcf0f90b5420bf"
+ }
+}
