@@ -1,0 +1,21 @@
+{
+ "config": "config/smoke.yaml",
+ "wall_s": 8.661208391189575,
+ "stages_s": {
+  "load": 0.13367629051208496,
+  "c1": 7.673979043960571,
+  "train": 0.7453482151031494,
+  "gate": 0.009356975555419922,
+  "evaluate": 0.007761716842651367,
+  "receipt": 0.08832359313964844
+ },
+ "peak_rss_mb": 841.609375,
+ "cpu_count": 8,
+ "torch_threads": 4,
+ "device": "cpu",
+ "gpu_used": false,
+ "api_calls": 0,
+ "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+ "python": "3.11.18",
+ "torch": "2.10.0+cu128"
+}

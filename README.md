@@ -1,0 +1,65 @@
+# Multimodal Confidence Estimation of Edge Traversability
+
+ECE 532 (Fall 2026) final project. A wheeled robot follows a pre-planned route whose map may be stale. For each
+route edge it fuses camera, LiDAR and map evidence into a calibrated opinion (belief + uncertainty) that the
+edge is traversable, and a fail-closed gate decides to **act**, **defer** (take a closer frame), or **repair**
+(drop the edge and replan). Every decision is written to a machine-readable receipt.
+
+Data: [GND](https://cs.gmu.edu/~xiao/Research/GND/) (CC0), UMD map 3 (McKeldin Mall), north session. Map
+prior: OpenStreetMap (ODbL, `data/osm/`).
+
+## Setup (CPU only, no GPU or paid API)
+
+```bash
+conda env create -f environment.yml          # Python 3.11, pinned by requirements-lock.txt
+conda activate ece532-project-fall2026
+```
+
+The committed feature cache (`data/cache/`) is all the CPU evaluation needs: no bags and no network after
+setup.
+
+## Reproduction gate
+
+```bash
+pytest -q
+python -m src.run --config config/smoke.yaml --device cpu
+python -m src.evaluate --config config/cpu.yaml --device cpu
+python -m utilities.verification.validate --strict experiments/receipt.json
+```
+
+Outputs go under `experiments/<smoke|cpu>/`:
+
+| File | Contents |
+|---|---|
+| `results.json` | Per-seed results |
+| `metrics.json`, `tables.md` | Task metrics and policy metrics, reported separately |
+| `decisions_<condition>.json` | Per-edge gate decisions |
+| `receipt.json` | Receipt; also copied to `experiments/receipt.json` |
+| `compute.json` | Wall time per stage, peak RSS, and the evaluator's own cost |
+
+## Rebuilding the cache from the bags (one-time, optional)
+
+This needs the GND bags `UMD_map3_1_mckeldin_north_chunk04..14.bag` and `UMD_map3.png` in
+`data/umd-north-campus/`, plus the SLAM release in `data/3_1_0822_mckeldin_north/`.
+
+```bash
+python -m src.build_cache --config config/cpu.yaml --stage extract   # bags -> data/gnd/ (2 Hz frames, scans, poses, GPS)
+python -m src.build_cache --config config/cpu.yaml --stage graph     # OSM edges, association, GND labels, split
+HF_HUB_OFFLINE=1 python -m src.build_cache --config config/cpu.yaml --stage features   # frozen features -> data/cache/
+```
+
+The features stage uses the frozen DINOv2 ViT-S/14 weights (`timm/vit_small_patch14_dinov2.lvd142m`). Fetch
+them once with network access by running the stage without `HF_HUB_OFFLINE=1`.
+
+The registration of the GND map to the SLAM frame and the camera intrinsics are pinned in `config/gnd/`.
+They were imported once with `python -m utilities.import_ece561`; see `config/gnd/provenance.json`.
+
+## Layout
+
+| Layer | Code |
+|---|---|
+| 0 Scaffolding | `src/gnd_io.py`, `src/graph.py`, `src/build_cache.py` |
+| 1 Frozen features | `src/features.py` |
+| 2 Fusion | `src/fusion.py` (A2 models + TMC), `src/train.py` |
+| 3 Harness | `src/checkers.py` (C1 step height, C2 conflict), `src/gate.py`, `src/receipt.py`, `src/corruption.py` (`map_flip`) |
+| Entry points | `src/run.py`, `src/evaluate.py`, `src/metrics.py` |

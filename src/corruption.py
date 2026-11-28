@@ -1,6 +1,6 @@
 """Deterministic missingness and corruption utilities (from ECE 532 A2).
 
-Project-specific injections (blur, low light, LiDAR thinning, map flip) are added here as they are built."""
+Project injections: map_flip (stale map). Adversarial (stale map + flat-sidewalk crops) comes after the gate."""
 import torch
 
 def drop_modalities(features, indices):
@@ -25,3 +25,25 @@ def modality_dropout(n, modalities, probability=0.2, seed=0, device='cpu'):
     empty=~mask.any(1)
     mask[empty,torch.randint(modalities,(int(empty.sum()),),generator=g,device=device)]=True
     return mask
+
+
+# ------------------------------------------------------------------ project injections
+def map_flip(x_map, labels, edges, osm_tier, map_age_y, map_tags, fraction=1.0, age_y=8.0, seed=0):
+    """Stale-map injection (Lambert & Hays style): the map entry of a seeded `fraction` of hazard edges is
+    rewritten as an ordinary footway (tag -> 'footway', kerb flags cleared), given label age `age_y`, and
+    loses the OSM context that set its tier (tier -> T0). Sensor views are untouched.
+
+    Works on numpy arrays of one split. Returns (x_map', osm_tier', map_age_y', flipped edge ids)."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    hazard_edges = np.unique(edges[labels == 1])
+    n = int(round(fraction * len(hazard_edges)))
+    flipped = np.sort(rng.choice(hazard_edges, n, replace=False)) if n else np.array([], dtype=edges.dtype)
+    rows = np.isin(edges, flipped)
+    x = x_map.copy()
+    x[rows] = 0
+    x[rows, map_tags.index('footway')] = 1
+    tier, age = osm_tier.copy(), map_age_y.copy()
+    tier[rows] = 0
+    age[rows] = age_y
+    return x, tier, age, flipped

@@ -1,0 +1,96 @@
+\documentclass[9pt]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,left=1.4cm,right=1.4cm,top=1.2cm,bottom=1.2cm]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\cl}[1]{\texttt{#1}}
+
+\begin{document}
+
+\begin{center}
+	{\large \textbf{Progress Gate: Evidential Fusion for Calibrated Edge Traversability}}\\[2pt]
+	Jeff Barner \quad ECE 532, December 1, 2026 \quad
+	\url{https://github.com/nalddox/ml4ss-terrain-gate}
+\end{center}
+
+\textbf{Gate items (RFP \S7).} Every item below runs on CPU. The evidence for each is in the repository.
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Item} & \textbf{Status and evidence} \\
+\midrule
+Clean installation & \cl{environment.yml} + \cl{requirements-lock.txt} (uv, Python 3.11). A fresh env built from the lockfile passes \cl{pytest -q} (66 tests). \\
+CPU smoke test & \cl{python -m src.run --config config/smoke.yaml}: 7\,s, 0.9\,GB peak, on a 20-edge subset of the committed cache. \\
+Data/replay pipeline & \cl{src.build\_cache} turns the bags into a frozen-feature cache in three stages. \emph{extract}: 2\,Hz frames, scans, poses, GPS. \emph{graph}: OSM edges, association, GND labels, split. \emph{features}: DINOv2, LiDAR descriptor, OSM tags. The 42\,MB cache is committed, so evaluation needs no bags or network. \\
+End-to-end CPU baseline & \cl{python -m src.evaluate --config config/cpu.yaml}: 7 fusion methods $\times$ 5 seeds, then 3 policies $\times$ 2 conditions. \\
+Checker & \textbf{C1}, step height: deterministic RANSAC ground plane, then along-track step in the robot's corridor, $h_{\lim}=5$\,cm. \textbf{C2}, view conflict: max pairwise Dempster conflict $\ge\kappa$. Both are unit-tested. \\
+Preliminary receipt & \cl{validate --strict experiments/receipt.json}: VALID, 172 claims, 688 checker results, 172 gates. Invariant I1 (no act without every obligation) has 0 violations. \\
+Injected failure & \cl{map\_flip} (stale map): every test hazard edge is relabeled \cl{footway}, its kerb flags and tier are cleared, and its age is set to 8\,y. \\
+Runtime / memory & Measured in \cl{experiments/*/compute.json}; see the table below. \\
+Fallback & Updated below. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{minipage}[t]{0.40\textwidth}
+\textbf{Data.} UMD map 3 north, chunks 04--14: 2872 frames at 2\,Hz. There are 520 OSM pedestrian edges of 10\,m or less, registered to SLAM: GPS fit, then refined on the GND map, with 93\% of samples on walkway. The GND map's registration is reused from my ECE~561 project. Association gives 8740 (edge, frame) rows. Splits are by location, in 80\,m blocks with a 3\,m buffer. Hazard edges per split: train 25 of 217, cal 13 of 56, test 12 of 86 (28 stairs and 22 curb overall).
+
+\textbf{Runtime and memory} (4 threads; proposal estimate in parentheses).\\[2pt]
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & Time & Peak RAM \\
+\midrule
+Bags $\to$ 2\,Hz extract & 1.0\,min (65) & $<$1\,GB \\
+Graph, association, labels & 1.0\,min ($<$5) & 1.9\,GB \\
+Frozen features & 3.5\,min (10) & 1.6\,GB \\
+Baseline: C1, train, gate, receipt & 1.9\,min (110) & 0.9\,GB \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}
+\textbf{Preliminary results} (test, 5 seeds). \emph{Task:} AUROC for hazard is map 0.61, camera 0.43, LiDAR 0.71, late 0.56, TMC 0.68 (ECE 0.10). \emph{Policy:} false admission (FA) is pooled over seeds, as $k/n$ with Wilson 95\% CI; ``rejection'' counts traversable edges not admitted.\\[2pt]
+\footnotesize
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llccc@{}}
+\toprule
+Cond. & Policy & FA & Rejection & Stale caught \\
+\midrule
+clean & B0 map route & 25/60 [.30,.54] & .01 & -- \\
+      & B2 veto      & 6/60 [.05,.20] & .44 & -- \\
+      & B3 TMC gate  & 10/60 [.09,.28] & .65 & -- \\
+stale & B0 map route & 60/60 [.94,1] & .01 & 0\% \\
+      & B2 veto      & 20/60 [.23,.46] & .44 & 67\% \\
+      & B3 TMC gate  & 10/60 [.09,.28] & .65 & 83\% \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\vspace{4pt}
+\textbf{What the baseline shows.}
+\begin{itemize}
+	\item \textbf{The map is already stale.} OSM tags only 17 of the 50 GND hazard edges as steps, so the map route admits 42\% of hazards before any injection.
+	\item \textbf{TMC is overconfident.} Its evidence heads saturate ($u\to0$, $b_{\text{trav}}\to1$), so a conformal threshold of 0.998 still admits 2 of 12 hazard edges. Both are curb edges, and one is a crossing that is probably a ramp. C2 flags only 8\% of stale edges (stale-edge AUROC 0.62). This is the gap the proposed fusion targets: age-discounted map, uncertainty that does not collapse, and temporal accumulation.
+	\item \textbf{C1 discriminates weakly per frame.} On cal within 4\,m it FAILs 69\% of stairs rows vs.\ 14\% of traversable rows, but it is near chance on train and test. A FAIL must therefore persist over 2 frames at least 1\,m apart before it forces Repair; a single FAIL only defers.
+	\item \textbf{Test sizes are small.} With 12 test and 13 cal hazard edges, the smallest certifiable false-admission rate is $1/14 \approx 0.07$, not the 0.01 target.
+\end{itemize}
+
+\textbf{Updated fallback plan.}
+\begin{itemize}
+	\item \textbf{Small $n$:} evaluate with 5-fold location cross-validation, so all 50 hazard edges are scored, and report pooled Wilson CIs. State the certifiable $\alpha$ honestly.
+	\item \textbf{TMC overconfidence:} cap or temperature-scale the per-view evidence on cal. If the proposed fusion does not beat TMC, gate on calibrated TMC.
+	\item \textbf{Camera view below chance:} retrain on CLS + patch features with modality dropout. If it stays below chance, use the minimum fallback (LiDAR + map + C1/C2).
+	\item \textbf{C1:} port the stair-plane (incline RANSAC) detector from ECE~561 as C1 v2. Otherwise keep C1 as a defer-only obligation and state it as a limitation.
+	\item \textbf{Curb labels:} also report a stairs-only metric, and hand-review curb hazard edges from camera frames.
+	\item \textbf{Next (Dec 2--10):} proposed fusion, the adversarial injection, the GTown held-out cache, A3 view-ablation attribution, and route-level repair/handoff via the planner.
+\end{itemize}
+
+\end{document}

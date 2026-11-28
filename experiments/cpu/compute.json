@@ -1,0 +1,25 @@
+{
+ "config": "config/cpu.yaml",
+ "wall_s": 112.87982153892517,
+ "stages_s": {
+  "load": 0.1326127052307129,
+  "c1": 32.415926694869995,
+  "train": 79.79520893096924,
+  "gate": 0.16107940673828125,
+  "evaluate": 0.19784855842590332,
+  "receipt": 0.1671590805053711
+ },
+ "peak_rss_mb": 866.76953125,
+ "cpu_count": 8,
+ "torch_threads": 4,
+ "device": "cpu",
+ "gpu_used": false,
+ "api_calls": 0,
+ "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+ "python": "3.11.18",
+ "torch": "2.10.0+cu128",
+ "evaluate": {
+  "wall_s": 112.89980363845825,
+  "peak_rss_mb": 866.76953125
+ }
+}
