@@ -1,16 +1,16 @@
-# reproduction gate, 2026-11-28T19:13:14Z, commit 243f93f
+# reproduction gate, 2026-11-28T19:57:48Z, commit 4113e27
 $ pytest -q
 ..................................................................       [100%]
-66 passed in 13.05s
+66 passed in 6.43s
 $ python -m src.run --config config/smoke.yaml --device cpu
 {
  "out": "/home/jeffb/ece532/project/experiments/smoke",
- "wall_s": 8.7,
- "peak_rss_mb": 842,
+ "wall_s": 3.3,
+ "peak_rss_mb": 703,
  "stages_s": {
   "load": 0.1,
-  "c1": 7.7,
-  "train": 0.7,
+  "c1": 2.4,
+  "train": 0.6,
   "gate": 0.0,
   "evaluate": 0.0,
   "receipt": 0.1
@@ -19,12 +19,12 @@ $ python -m src.run --config config/smoke.yaml --device cpu
 $ python -m src.evaluate --config config/cpu.yaml --device cpu --rerun
 {
  "out": "/home/jeffb/ece532/project/experiments/cpu",
- "wall_s": 112.9,
- "peak_rss_mb": 867,
+ "wall_s": 117.7,
+ "peak_rss_mb": 727,
  "stages_s": {
   "load": 0.1,
-  "c1": 32.4,
-  "train": 79.8,
+  "c1": 23.1,
+  "train": 93.9,
   "gate": 0.2,
   "evaluate": 0.2,
   "receipt": 0.2
