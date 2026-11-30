@@ -74,8 +74,10 @@ gate:
   tau_repair: 0.5
 policies: [b0_map, b2_veto, b3_tmc, b3_tmc_cal, b3_proposed, b3_proposed_noage, b3_proposed_notemporal, b3_proposed_dempster]
 receipt_policy: b3_proposed
-injections: [none, map_flip]   # after the gate: adversarial (map_flip + flat-sidewalk camera crops), heldout_gtown
+injections: [none, map_flip, adversarial, missing_lidar]
 injection_params:
-  map_flip: {fraction: 1.0, age_y: 8.0}
+  map_flip: {fraction: 1.0, age_y: 8.0}            # every map label aged age_y (no label leak)
+  adversarial: {k: 5}          # + camera of flipped rows <- traversable row at similar range
+  missing_lidar: {fraction: 0.5} # LiDAR lost on a label-independent half of the rows
 seeds: [0, 1, 2, 3, 4]
 out: experiments/cpu

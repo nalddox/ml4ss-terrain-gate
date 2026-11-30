@@ -1,6 +1,6 @@
 """Deterministic missingness and corruption utilities (from ECE 532 A2).
 
-Project injections: map_flip (stale map). Adversarial (stale map + flat-sidewalk crops) comes after the gate."""
+Project injections: map_flip (stale map), camera_swap (with map_flip: adversarial), lidar_dropout (missing LiDAR)."""
 import torch
 
 def drop_modalities(features, indices):
@@ -52,3 +52,33 @@ def map_flip(x_map, labels, edges, osm_tier, map_age_y, map_tags, fraction=1.0, 
     if age_y is not None:
         age[:] = age_y
     return x, tier, age, flipped
+
+
+def camera_swap(x_cam, target_rows, donor_rows, range_m, k=5, seed=0):
+    """Adversarial camera evidence: the camera feature of each target row is replaced by that of a donor row
+    (a real traversable row) chosen at random among the k donors closest in range, so the substitute looks like
+    flat sidewalk at the same distance. Feature-level form of substituting flat-sidewalk crops for stairs.
+    Returns the new camera array and the donor index used for each target row."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    target_rows, donor_rows = np.asarray(target_rows), np.asarray(donor_rows)
+    x = x_cam.copy()
+    used = np.empty(len(target_rows), dtype=np.int64)
+    for j, i in enumerate(target_rows):
+        near = donor_rows[np.argsort(np.abs(range_m[donor_rows] - range_m[i]), kind='stable')[:k]]
+        used[j] = rng.choice(near)
+        x[i] = x_cam[used[j]]
+    return x, used
+
+
+def lidar_dropout(x_lidar, mask, fraction=0.5, seed=0):
+    """Missing-sensor injection: the LiDAR view is lost on a seeded `fraction` of rows, chosen independently of
+    the label. Those rows get an all-zero descriptor (the encoding of an empty footprint) and mask False.
+    Returns (x_lidar', mask', dropped bool [N])."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    dropped = rng.random(len(x_lidar)) < fraction
+    x, m = x_lidar.copy(), mask.copy()
+    x[dropped] = 0
+    m[dropped, 1] = False
+    return x, m, dropped

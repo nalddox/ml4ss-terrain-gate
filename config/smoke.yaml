@@ -45,8 +45,10 @@ checkers:
 gate: {threshold_method: fixed,
        tau_act: 0.85, tau_u: 0.2, tau_repair: 0.5}
 policies: [b0_map, b2_veto, b3_tmc, b3_proposed]
-injections: [none, map_flip]
+injections: [none, map_flip, adversarial, missing_lidar]
 injection_params:
-  map_flip: {fraction: 1.0, age_y: 8.0}
+  map_flip: {fraction: 1.0, age_y: 8.0}            # every map label aged age_y (no label leak)
+  adversarial: {k: 5}          # + camera of flipped rows <- traversable row at similar range
+  missing_lidar: {fraction: 0.5} # LiDAR lost on a label-independent half of the rows
 seeds: [0]
 out: experiments/smoke

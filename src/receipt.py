@@ -98,6 +98,8 @@ def build_receipt(run_id, cfg, cfg_path, cache_dir, conditions, ctx, versions_ex
                         src = f'{view}:frame{k}:edge{e}' + (f':{cond}' if view == 'map' else '')
                         observe(src, view, row, f'{cache_dir}/features.npz#' + ref(row, f'x{m}'))
                         evidence.append(src)
+                if row in data.get('lidar_lost', ()):
+                    continue                        # injected LiDAR loss: no raw points to cite
                 src = f'lidar_raw:frame{k}:edge{e}'
                 observe(src, 'lidar', row, f'{cache_dir}/c1_points.npz#' + ref(row, 'points'))
                 evidence.append(src)

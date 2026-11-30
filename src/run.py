@@ -31,8 +31,8 @@ import yaml
 
 from src import gate as G
 from src import metrics as M
-from src.checkers import FAIL, PASS, c1_step_height, c2_conflict
-from src.corruption import map_flip
+from src.checkers import FAIL, PASS, UNRESOLVED, CheckResult, c1_step_height, c2_conflict
+from src.corruption import camera_swap, lidar_dropout, map_flip
 from src.cv import Fold, fixed_split_fold, location_folds
 from src.data import ROOT, c1_crops_pool, load_edges, load_pool
 from src.fusion import AttentionFusion, EarlyFusion, EvidentialFusion, LateFusion, SensorEvidence
@@ -123,7 +123,7 @@ def inject(test, name, meta, cfg, seed):
     x, mask, y, ctx = test
     if name == 'none':
         return x, mask, y, ctx, None
-    if name == 'map_flip':
+    if name in ('map_flip', 'adversarial'):
         inj = cfg.get('injection_params', {}).get('map_flip', {})
         xm, tier, age, flipped = map_flip(x[2].numpy(), y.numpy(), ctx['edge'], ctx['osm_tier'], ctx['map_age_y'],
                                           meta['map_tags'], fraction=inj.get('fraction', 1.0),
@@ -131,8 +131,25 @@ def inject(test, name, meta, cfg, seed):
         ctx2 = {**ctx, 'osm_tier': tier, 'map_age_y': age, 'flipped': np.isin(ctx['edge'], flipped)}
         desc = (f'map_flip: {len(flipped)} scored hazard edge(s) rewritten in the map as footway, kerb flags cleared, '
                 f'tier -> T0; every map label aged {inj.get("age_y", 8.0)} y (seed {seed})')
-        return [x[0], x[1], torch.tensor(xm)], mask, y, ctx2, desc
-    raise ValueError(f'injection {name!r} is not implemented yet')
+        x_cam = x[0]
+        if name == 'adversarial':
+            # stale map + flat-sidewalk camera evidence on every flipped hazard edge: only LiDAR and C1 remain
+            adv = cfg.get('injection_params', {}).get('adversarial', {})
+            targets = np.flatnonzero(ctx2['flipped'])
+            donors = np.flatnonzero(y.numpy() == 0)
+            xc, _ = camera_swap(x[0].numpy(), targets, donors, np.asarray(ctx['range_m']), k=adv.get('k', 5), seed=seed)
+            x_cam = torch.tensor(xc)
+            desc = ('adversarial: ' + desc + f'; camera feature of all {len(targets)} rows of those edges replaced by a '
+                    f'traversable row at similar range (k={adv.get("k", 5)})')
+        return [x_cam, x[1], torch.tensor(xm)], mask, y, ctx2, desc
+    if name == 'missing_lidar':
+        inj = cfg.get('injection_params', {}).get('missing_lidar', {})
+        frac = inj.get('fraction', 0.5)
+        xl, m2, dropped = lidar_dropout(x[1].numpy(), mask.numpy(), fraction=frac, seed=seed)
+        desc = (f'missing_lidar: LiDAR lost on {int(dropped.sum())} of {len(dropped)} scored rows (fraction {frac}, '
+                f'label-independent, seed {seed}); descriptor zeroed, view masked, C1 unresolved on those rows')
+        return [x[0], torch.tensor(xl), x[2]], torch.tensor(m2), y, {**ctx, 'lidar_dropped': dropped}, desc
+    raise ValueError(f'injection {name!r} is not implemented')
 
 
 # ------------------------------------------------------------------ models
@@ -334,7 +351,11 @@ def run(cfg, cfg_path, device='cpu'):
         views = {}
         for cond in conditions:
             x, mask, y, ctx, desc = inject(test_all, cond, meta, cfg, seed)
-            views[cond] = dict(x=x, mask=mask, ctx=ctx, desc=desc, pred={}, decisions={p: [] for p in pols})
+            c1_cond = c1
+            if 'lidar_dropped' in ctx:              # no LiDAR on the frame -> C1 cannot run
+                lost = CheckResult(UNRESOLVED, None, 'C1: LiDAR unavailable on this frame')
+                c1_cond = [lost if d else r for r, d in zip(c1, ctx['lidar_dropped'])]
+            views[cond] = dict(x=x, mask=mask, ctx=ctx, desc=desc, c1=c1_cond, pred={}, decisions={p: [] for p in pols})
         gate_info = {}
         for f, li in zip(folds, fold_test):
             with timer.stage('train'):
@@ -365,7 +386,7 @@ def run(cfg, cfg_path, device='cpu'):
                                 slot[key] = np.zeros((len(yy),) + arr.shape[1:], dtype=arr.dtype)
                             slot[key][li] = arr
                 with timer.stage('gate'):
-                    dec = run_policies(v['pred'], c1, v['ctx'], yy, v['x'][2].numpy(), meta, gcs, pols, fold_edges)
+                    dec = run_policies(v['pred'], v['c1'], v['ctx'], yy, v['x'][2].numpy(), meta, gcs, pols, fold_edges)
                     for name, ds in dec.items():
                         v['decisions'][name] += ds
         seed_res = dict(gate=gate_info, task={}, policy={})
@@ -382,7 +403,8 @@ def run(cfg, cfg_path, device='cpu'):
                 tp = v['pred'][gated_method(receipt_policy)]
                 ops = {i: dict(b_trav=float(tp['b'][i, 0]), b_haz=float(tp['b'][i, 1]), u=float(tp['u'][i]),
                                conflict=float(tp['conflict'][i]), mask=tp['mask'][i].tolist()) for i in range(len(yy))}
-                receipt_conditions[cond] = dict(decisions=v['decisions'][receipt_policy], opinions=ops, c1=c1,
+                receipt_conditions[cond] = dict(decisions=v['decisions'][receipt_policy], opinions=ops, c1=v['c1'],
+                                                lidar_lost=set(np.flatnonzero(v['ctx'].get('lidar_dropped', [])).tolist()),
                                                 injected=v['desc'])
                 (out_dir / f'decisions_{cond}.json').write_text(json.dumps(
                     {p: [M.decision_dict(d) for d in ds] for p, ds in v['decisions'].items()}, indent=1, default=float))
