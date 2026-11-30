@@ -6,6 +6,7 @@ data:                            # smoke reads the committed cache (built by src
   rate_hz: 2
   cache_dir: data/cache
   association: slam_poses
+eval: {protocol: fixed_split}    # the cache's own train/cal/test, graph.max_edges edges per role
 graph: {max_edges: 20}          # per split, half hazard; smoke runs on a subset of the committed cache
 labels:
   source: gnd_map

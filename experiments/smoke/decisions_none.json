@@ -477,11 +477,11 @@
   {
    "edge": 105,
    "outcome": "repair",
-   "reason": "C1 FAIL on 3 frames (last step 0.087 m) on T2",
+   "reason": "C1 FAIL on 3 frames (last step 0.146 m) on T2",
    "tier_initial": 0,
    "tier_final": 2,
-   "frames_used": 33,
-   "decision_range_m": 1.3569999933242798,
+   "frames_used": 35,
+   "decision_range_m": 0.906000018119812,
    "obligations": {
     "O1_conflict": "pass",
     "O2_step": "fail",

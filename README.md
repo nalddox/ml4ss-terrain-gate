@@ -27,6 +27,11 @@ python -m src.evaluate --config config/cpu.yaml --device cpu
 python -m utilities.verification.validate --strict experiments/receipt.json
 ```
 
+**Evaluation protocol.** `config/cpu.yaml` uses 5-fold location cross-validation (`src/cv.py`). The 80 m location
+blocks are dealt into folds balanced by hazard count. Training and calibration edges within 3 m of a held-out block
+are dropped, so all 432 cached edges (63 hazard) are scored exactly once. `config/smoke.yaml` uses the cache's
+fixed train/cal/test split.
+
 Outputs go under `experiments/<smoke|cpu>/`:
 
 | File | Contents |
@@ -59,6 +64,7 @@ They were imported once with `python -m utilities.import_ece561`; see `config/gn
 | Layer | Code |
 |---|---|
 | 0 Scaffolding | `src/gnd_io.py`, `src/graph.py`, `src/build_cache.py` |
+| Evaluation protocol | `src/cv.py` (location folds; edge table `data/cache/edges.json`) |
 | 1 Frozen features | `src/features.py` |
 | 2 Fusion | `src/fusion.py` (A2 models + TMC), `src/train.py` |
 | 3 Harness | `src/checkers.py` (C1 step height, C2 conflict), `src/gate.py`, `src/receipt.py`, `src/corruption.py` (`map_flip`) |

@@ -86,8 +86,25 @@ def tables(task, policy, results):
     lines += ['## Checker C1 on test rows', '',
               f'resolved {c1["resolved"]:.3f} (within 5 m: {c1["resolved_within_5m"]}); '
               f'FAIL rate on hazard rows {c1["hazard"]["fail"]}, on traversable rows {c1["traversable"]["fail"]}', '']
+    counts = results.get('counts', {})
+    folds = counts.get('folds', {})
+    lines += [f'## Evaluation protocol: {results.get("protocol", "fixed_split")}', '']
+    if 'scored' in counts:
+        sc = counts['scored']
+        lines += [f'Scored: {sc["edges"]} edges ({sc["hazard_edges"]} hazard), {sc["rows"]} rows; every scored edge is '
+                  'a test edge in exactly one fold. Metrics are pooled over folds, then mean ± std over seeds.', '']
     g = next(iter(results['seeds'].values()))['gate']
-    lines += ['## Gate thresholds', '', f'`{json.dumps(g)}`', '']
+    lines += ['| fold | test edges (hazard) | cal hazard edges | train edges | buffer-dropped | tau (seed 0) | '
+              'min certifiable alpha |', '|---|---|---|---|---|---|---|']
+    for name, info in folds.items():
+        gi = g.get(name, {}) if isinstance(g, dict) else {}
+        if 'test' not in info:
+            continue
+        tau = gi.get('tau')
+        lines.append(f'| {name} | {info["test"]["edges"]} ({info["test"]["hazard_edges"]}) | '
+                     f'{info["cal"]["hazard_edges"]} | {info["train"]["edges"]} | {info.get("buffer_dropped_edges", 0)} | '
+                     f'{tau if tau is None else f"{tau:.4f}"} | {gi.get("min_certifiable_alpha", float("nan")):.3f} |')
+    lines += ['', f'Gate config (seed 0): `{json.dumps(g)}`', '']
     return '\n'.join(lines)
 
 

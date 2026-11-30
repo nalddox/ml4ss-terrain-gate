@@ -12,7 +12,8 @@ map     OSM tag one-hot + kerb flags (graph.MAP_TAGS). Age goes to context (map 
 
 Writes <cache_dir>/features.npz + metadata.json (contract in src/data.py) and <cache_dir>/c1_points.npz
 (raw LiDAR strip within c1_buffer_m of the edge for C1, float16, at most c1_max_points per row, relative to the
-edge's closest point, stored ragged: points [total,3] + offsets [N+1]).
+edge's closest point, stored ragged: points [total,3] + offsets [N+1]), and <cache_dir>/edges.json (edge geometry,
+block/location, label, tier: used for per-fold buffers in location CV and as the route graph).
 """
 from __future__ import annotations
 
@@ -29,7 +30,9 @@ from src import gnd_io, graph
 VIEWS = ['camera', 'lidar', 'map']
 HIST_EDGES = np.round(np.arange(-1.0, 1.0001, 0.1), 3)           # 20 bins, metres relative to ground
 KIND = {'none': 0, 'curb': 1, 'stairs': 2}
-SPLITS = ['train', 'cal', 'test']
+# 'buffer' edges (within split_buffer_m of another split's block in the fixed split) are cached too: the fixed
+# split ignores them, and location cross-validation (src/cv.py) recomputes buffers per fold.
+SPLITS = ['train', 'cal', 'test', 'buffer']
 
 
 def camera_tokens(frame_ids, work, batch=32, threads=4):
@@ -137,7 +140,6 @@ def build(cfg, work=gnd_io.WORK):
     by_frame = {}
     for a in assoc:
         by_frame.setdefault(int(a['i']), []).append(a)
-    rng = np.random.default_rng(cfg['seed'])
     for i in used:
         fr = frames[i]
         yaw = float(fr['yaw'])
@@ -162,6 +164,7 @@ def build(cfg, work=gnd_io.WORK):
             rng_m = float(a['range_m'])
             xl = lidar_descriptor(pts, ground_z, rng_m)
             strip = pts[graph.poly_dist(pts[:, :2], e['poly'])[0] <= c1_buf] if len(pts) else pts
+            rng = np.random.default_rng((cfg['seed'], int(fr['k']), int(e['edge'])))   # order-independent subsample
             crop = strip if len(strip) <= c1_max else strip[np.sort(rng.choice(len(strip), c1_max, replace=False))]
             c1 = (crop - np.array([c[0], c[1], ground_z])).astype(np.float16)
             r = rows[e['split']]
@@ -204,5 +207,12 @@ def build(cfg, work=gnd_io.WORK):
                          'map_registration.json': file_sha(gnd_io.GND_CFG / 'map_registration.json'),
                          'osm': file_sha(gnd_io.ROOT / cfg['graph_build']['osm'])})
     (cache / 'metadata.json').write_text(json.dumps(meta, indent=1))
+    keep = ('edge', 'way', 'piece', 'tag', 'length_m', 'label', 'hazard_kind', 'tier', 'split', 'block', 'observed',
+            'kerb_raised', 'kerb_lowered', 'map_age_y', 'driven_frac', 'label_override')
+    edge_table = [{**{k: e[k] for k in keep if k in e}, 'location': blocks.index(tuple(e['block'])),
+                   'poly': np.round(e['poly'], 3).tolist()} for _, e in sorted(edges.items())]
+    (cache / 'edges.json').write_text(json.dumps(dict(block_m=g['report']['config']['split']['block_m'],
+                                                      buffer_m=g['report']['config']['split']['buffer_m'],
+                                                      edges=edge_table), default=lambda o: o.item()))
     print(json.dumps(dict(counts=meta['counts'], input_dims=meta['input_dims'], timings_s=timings), indent=1))
     return meta

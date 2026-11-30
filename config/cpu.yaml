@@ -12,6 +12,10 @@ data:
   rate_hz: 2
   cache_dir: data/cache
   association: slam_poses        # frame -> edge via SLAM keyframe poses
+eval:                            # location CV over every cached edge (src/cv.py); fixed_split = cache split
+  protocol: location_cv
+  folds: 5
+  fold_seed: 0
 graph: {max_edges: null}
 graph_build:                     # layer 0 (src/graph.py); used only by src.build_cache
   osm: data/osm/umd_mckeldin.osm

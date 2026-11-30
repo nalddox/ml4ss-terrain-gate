@@ -16,7 +16,8 @@
  "splits": [
   "train",
   "cal",
-  "test"
+  "test",
+  "buffer"
  ],
  "map_tags": [
   "footway",
@@ -51,6 +52,12 @@
    "hazard_rows": 235,
    "edges": 86,
    "hazard_edges": 12
+  },
+  "buffer": {
+   "rows": 1750,
+   "hazard_rows": 207,
+   "edges": 73,
+   "hazard_edges": 13
   }
  },
  "backbone": "timm/vit_small_patch14_dinov2.lvd142m (frozen)",
@@ -172,8 +179,8 @@
   }
  },
  "timings_s": {
-  "camera_s": 139.40984582901,
-  "lidar_map_s": 66.23236560821533
+  "camera_s": 95.8034336566925,
+  "lidar_map_s": 28.062408924102783
  },
  "sources": {
   "graph.json": "0673493362b13ab993481271c153f2e420880e43ae0298803d1740b24579559f",

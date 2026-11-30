@@ -58,3 +58,36 @@ def c1_crops(cache_dir, split):
     with np.load(ROOT / cache_dir / 'c1_points.npz', allow_pickle=False) as c:
         pts, off = c[f'{split}_points'], c[f'{split}_offsets']
     return [pts[off[i]:off[i + 1]] for i in range(len(off) - 1)]
+
+
+def load_pool(cache_dir, splits=None, device='cpu'):
+    """Every cached split concatenated (for location cross-validation, src/cv.py).
+
+    Returns (features, mask, labels, context, metadata) like load_split; context also has 'src_split' (the
+    fixed-split name of each row) and 'src_row' (its row index within that split), so a pooled row can be traced
+    back to features.npz#{src_split}_x{m}[{src_row}]. Rows stay sorted by edge, then far -> near."""
+    metadata = load_metadata(cache_dir)
+    splits = splits or metadata['splits']
+    parts = [load_split(s, cache_dir, device=device) for s in splits]
+    x = [torch.cat([p[0][m] for p in parts]) for m in range(len(metadata['views']))]
+    mask = torch.cat([p[1] for p in parts])
+    y = torch.cat([p[2] for p in parts])
+    ctx = {k: np.concatenate([p[3][k] for p in parts]) for k in parts[0][3]}
+    ctx['src_split'] = np.concatenate([np.full(len(p[2]), s) for s, p in zip(splits, parts)])
+    ctx['src_row'] = np.concatenate([np.arange(len(p[2])) for p in parts])
+    order = np.lexsort((-ctx['range_m'], ctx['edge']))
+    t = torch.as_tensor(order)
+    return [v[t] for v in x], mask[t], y[t], {k: v[order] for k, v in ctx.items()}, metadata
+
+
+def c1_crops_pool(cache_dir, ctx):
+    """C1 crops for pooled rows (ctx from load_pool)."""
+    crops = {s: c1_crops(cache_dir, s) for s in np.unique(ctx['src_split'])}
+    return [crops[s][i] for s, i in zip(ctx['src_split'], ctx['src_row'])]
+
+
+def load_edges(cache_dir):
+    """<cache_dir>/edges.json: {'block_m', 'buffer_m', 'edges': {edge id: {..., 'poly': [K,2] array}}}."""
+    d = json.loads((ROOT / cache_dir / 'edges.json').read_text())
+    d['edges'] = {int(e['edge']): {**e, 'poly': np.asarray(e['poly'], dtype=np.float64)} for e in d['edges']}
+    return d

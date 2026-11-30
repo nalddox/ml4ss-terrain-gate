@@ -9,6 +9,9 @@
    "cache_dir": "data/cache",
    "association": "slam_poses"
   },
+  "eval": {
+   "protocol": "fixed_split"
+  },
   "graph": {
    "max_edges": 20
   },
@@ -114,24 +117,22 @@
   ],
   "out": "experiments/smoke"
  },
+ "protocol": "fixed_split",
  "counts": {
-  "train": {
-   "rows": 337,
-   "hazard_rows": 189,
-   "edges": 20,
-   "hazard_edges": 10
+  "pool": {
+   "rows": 10490,
+   "edges": 432,
+   "hazard_edges": 63
   },
-  "cal": {
-   "rows": 480,
-   "hazard_rows": 168,
-   "edges": 20,
-   "hazard_edges": 10
-  },
-  "test": {
+  "scored": {
    "rows": 481,
-   "hazard_rows": 205,
    "edges": 20,
    "hazard_edges": 10
+  },
+  "folds": {
+   "fixed": {
+    "protocol": "fixed_split"
+   }
   }
  },
  "c1": {
@@ -145,8 +146,8 @@
   },
   "traversable": {
    "rows": 276,
-   "fail": 0.11956521739130435,
-   "passed": 0.34782608695652173,
+   "fail": 0.12318840579710146,
+   "passed": 0.3442028985507246,
    "unresolved": 0.532608695652174
   },
   "resolved_within_5m": 0.8235294117647058
@@ -154,7 +155,9 @@
  "seeds": {
   "0": {
    "gate": {
-    "method": "fixed"
+    "fixed": {
+     "method": "fixed"
+    }
    },
    "task": {
     "none": {
@@ -287,7 +290,7 @@
       "unnecessary_rejection_k": 10,
       "rejected_by_exhaustion": 0.4,
       "act_rate": 0.0,
-      "mean_frames_used": 17.55,
+      "mean_frames_used": 17.65,
       "deferred_at_least_once": 0.85,
       "median_decision_range_m": 4.516499996185303,
       "invariant_violations": 0
@@ -354,7 +357,7 @@
       "unnecessary_rejection_k": 10,
       "rejected_by_exhaustion": 0.4,
       "act_rate": 0.0,
-      "mean_frames_used": 17.9,
+      "mean_frames_used": 18.0,
       "deferred_at_least_once": 0.9,
       "median_decision_range_m": 4.516499996185303,
       "invariant_violations": 0,

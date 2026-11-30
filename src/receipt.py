@@ -59,7 +59,13 @@ def as_dict(obj):
 
 def build_receipt(run_id, cfg, cfg_path, cache_dir, conditions, ctx, versions_extra=None):
     """conditions: {name: {'decisions': [EdgeDecision], 'opinions': {row: dict}, 'c1': {row: CheckResult},
-    'injected': str | None}}; ctx: test-split context arrays (frame, t, edge, range_m)."""
+    'injected': str | None}}; ctx: context arrays of the scored rows (frame, t, edge, range_m, and src_split /
+    src_row locating each row in the cache)."""
+    def ref(row, array):
+        split = str(ctx['src_split'][row]) if 'src_split' in ctx else 'test'
+        r = int(ctx['src_row'][row]) if 'src_row' in ctx else int(row)
+        return f'{split}_{array}[{r}]'
+
     cache = ROOT / cache_dir
     hashes = {'features.npz': sha256(cache / 'features.npz'), 'c1_points.npz': sha256(cache / 'c1_points.npz'),
               'config': sha256(ROOT / cfg_path)}
@@ -90,10 +96,10 @@ def build_receipt(run_id, cfg, cfg_path, cache_dir, conditions, ctx, versions_ex
                 for m, view in enumerate(VIEWS):
                     if data['opinions'][row]['mask'][m]:
                         src = f'{view}:frame{k}:edge{e}' + (f':{cond}' if view == 'map' else '')
-                        observe(src, view, row, f'{cache_dir}/features.npz#test_x{m}[{row}]')
+                        observe(src, view, row, f'{cache_dir}/features.npz#' + ref(row, f'x{m}'))
                         evidence.append(src)
                 src = f'lidar_raw:frame{k}:edge{e}'
-                observe(src, 'lidar', row, f'{cache_dir}/c1_points.npz#test_points[{row}]')
+                observe(src, 'lidar', row, f'{cache_dir}/c1_points.npz#' + ref(row, 'points'))
                 evidence.append(src)
             op = data['opinions'][d.decision_row] if d.decision_row is not None else None
             tier = TIER_RISK[d.tier_final]

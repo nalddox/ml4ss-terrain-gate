@@ -2,13 +2,17 @@
 
   python -m src.run --config config/smoke.yaml --device cpu
 
-1. Load train/cal/test from <cache_dir> (src/data.py); smoke keeps graph.max_edges edges per split.
-2. Train the fusion ladder in fusion.methods on train, for each seed.
-3. C1 on every test row's LiDAR crop (seed-independent).
-4. For each injection condition (clean + config injections) and seed: task metrics per method, then the gate
-   policies (b0_map, b2_veto, b3_tmc) per test edge, with policy metrics.
-5. Write <out>/results.json, <out>/decisions.json (first seed), <out>/receipt.json (b3_tmc, first seed; also
-   copied to experiments/receipt.json) and <out>/compute.json (wall time per stage, peak RSS).
+1. Load every cached row (src/data.load_pool) and the evaluation folds (eval.protocol): fixed_split uses the
+   cache's train/cal/test (smoke; graph.max_edges edges per role); location_cv (src/cv.py) scores every cached
+   edge exactly once over k location folds.
+2. C1 on every scored row's LiDAR crop (seed-independent).
+3. For each seed, each fold: train the fusion ladder in fusion.methods on the fold's train rows (camera and
+   LiDAR standardized on them), set gate thresholds on its calibration rows, then for each condition (clean +
+   config injections, applied to the scored rows) predict the fold's test rows and run the gate policies
+   (b0_map, b2_veto, b3_tmc) on its test edges.
+4. Task and policy metrics on predictions and decisions pooled over folds, per seed and condition.
+5. Write <out>/results.json, <out>/decisions_<cond>.json (first seed), <out>/receipt.json (b3_tmc, first seed;
+   also copied to experiments/receipt.json) and <out>/compute.json (wall time per stage, peak RSS).
 """
 from __future__ import annotations
 
@@ -29,12 +33,12 @@ from src import gate as G
 from src import metrics as M
 from src.checkers import FAIL, PASS, c1_step_height, c2_conflict
 from src.corruption import map_flip
-from src.data import ROOT, c1_crops, load_split
+from src.cv import Fold, fixed_split_fold, location_folds
+from src.data import ROOT, c1_crops_pool, load_edges, load_pool
 from src.fusion import AttentionFusion, EarlyFusion, EvidentialFusion, LateFusion
 from src.receipt import build_receipt, write
 from src.train import train_model
 
-SPLITS = ('train', 'cal', 'test')
 SINGLE = {'map_only': 2, 'camera': 0, 'lidar': 1}
 MULTI = {'early': EarlyFusion, 'late': LateFusion, 'attention': AttentionFusion, 'tmc': EvidentialFusion}
 
@@ -62,46 +66,60 @@ def peak_rss_mb():
 
 
 # ------------------------------------------------------------------ data
-def subset_edges(split, max_edges, seed):
-    """Keep up to max_edges edges (half hazard when available), all their rows, in cache order."""
-    x, mask, y, ctx, meta = split
-    edges, labels = ctx['edge'], y.numpy()
-    haz = np.unique(edges[labels == 1])
+def subset_edges(ctx, labels, rows, max_edges, seed):
+    """Of `rows`, keep the rows of up to max_edges edges (half hazard when available), in cache order."""
+    edges, y = ctx['edge'][rows], labels[rows]
+    haz = np.unique(edges[y == 1])
     trav = np.setdiff1d(np.unique(edges), haz)
     rng = np.random.default_rng(seed)
     n_h = min(len(haz), max_edges // 2)
     keep = np.concatenate([rng.permutation(haz)[:n_h], rng.permutation(trav)[:max_edges - n_h]])
-    rows = np.flatnonzero(np.isin(edges, keep))
-    t = torch.as_tensor(rows)
-    return [v[t] for v in x], mask[t], y[t], {k: v[rows] for k, v in ctx.items()}, meta
+    return rows[np.isin(edges, keep)]
 
 
 def load_data(cfg):
+    """Pooled cache rows, the evaluation folds, and the scored view.
+
+    eval.protocol: fixed_split (the cache's train/cal/test; smoke) or location_cv (src/cv.py; every cached edge
+    is scored exactly once). Returns (pool, folds, scored) where pool = (x, mask, y, ctx, meta) over all cached
+    rows, folds index pool rows, and scored = sorted pool rows that are test rows in some fold (the rows every
+    condition is evaluated on)."""
     cache = cfg['data']['cache_dir']
-    data = {s: load_split(s, cache) for s in SPLITS}
+    ev = cfg.get('eval', {})
+    protocol = ev.get('protocol', 'fixed_split')
+    pool = load_pool(cache)
+    x, mask, y, ctx, meta = pool
+    yy = y.numpy()
+    if protocol == 'fixed_split':
+        folds = [fixed_split_fold(ctx)]
+    elif protocol == 'location_cv':
+        folds = location_folds(ctx, yy, load_edges(cache), k=ev.get('folds', 5), seed=ev.get('fold_seed', cfg['seed']))
+    else:
+        raise ValueError(f'unknown eval.protocol {protocol!r}')
     max_edges = cfg.get('graph', {}).get('max_edges')
-    if max_edges:
-        data = {s: subset_edges(d, max_edges, cfg['seed']) for s, d in data.items()}
-    crops = c1_crops(cache, 'test')
-    rows_test = data['test'][3]
-    # C1 crops for the (possibly subset) test rows: locate rows by (edge, frame)
-    full_ctx = load_split('test', cache)[3]
-    index = {(e, f): i for i, (e, f) in enumerate(zip(full_ctx['edge'], full_ctx['frame']))}
-    idx = np.array([index[(e, f)] for e, f in zip(rows_test['edge'], rows_test['frame'])], dtype=np.int64)
-    c1_test = [crops[i] for i in idx]
-    # standardize camera and LiDAR on train statistics; the map one-hot stays raw
-    x_train = data['train'][0]
-    stats = [(x.mean(0), x.std(0) + 1e-6) for x in x_train[:2]]
-    for s in SPLITS:
-        x = data[s][0]
-        for m, (mu, sd) in enumerate(stats):
-            x[m] = (x[m] - mu) / sd
-    return data, c1_test, idx
+    if max_edges:                                   # smoke: a few edges per role, half hazard
+        folds = [Fold(f.name, *(subset_edges(ctx, yy, r, max_edges, cfg['seed']) for r in (f.train, f.cal, f.test)),
+                      f.info) for f in folds]
+    scored = np.unique(np.concatenate([f.test for f in folds]))
+    return pool, folds, scored
+
+
+def take(pool, rows):
+    """(x, mask, y, ctx) restricted to rows."""
+    x, mask, y, ctx, _ = pool
+    t = torch.as_tensor(rows)
+    return [v[t] for v in x], mask[t], y[t], {k: v[rows] for k, v in ctx.items()}
+
+
+def standardizer(x_train):
+    """Standardize camera and LiDAR on the fold's train statistics; the map one-hot stays raw."""
+    stats = [(v.mean(0), v.std(0) + 1e-6) for v in x_train[:2]]
+    return lambda x: [(v - mu) / sd for v, (mu, sd) in zip(x[:2], stats)] + list(x[2:])
 
 
 def inject(test, name, meta, cfg, seed):
     """Returns (x, mask, y, ctx, injected-description) for one test condition."""
-    x, mask, y, ctx, _ = test
+    x, mask, y, ctx = test
     if name == 'none':
         return x, mask, y, ctx, None
     if name == 'map_flip':
@@ -110,7 +128,7 @@ def inject(test, name, meta, cfg, seed):
                                           meta['map_tags'], fraction=inj.get('fraction', 1.0),
                                           age_y=inj.get('age_y', 8.0), seed=seed)
         ctx2 = {**ctx, 'osm_tier': tier, 'map_age_y': age, 'flipped': np.isin(ctx['edge'], flipped)}
-        desc = (f'map_flip: {len(flipped)} test hazard edge(s) rewritten in the map as footway, kerb flags cleared, '
+        desc = (f'map_flip: {len(flipped)} scored hazard edge(s) rewritten in the map as footway, kerb flags cleared, '
                 f'tier -> T0, label age {inj.get("age_y", 8.0)} y (seed {seed})')
         return [x[0], x[1], torch.tensor(xm)], mask, y, ctx2, desc
     raise ValueError(f'injection {name!r} is not implemented yet')
@@ -133,8 +151,8 @@ def view_inputs(name, x, mask):
     return x, mask
 
 
-def train_all(data, cfg, seed):
-    x, mask, y, _, meta = data['train']
+def train_all(train, meta, cfg, seed):
+    x, mask, y = train
     torch.manual_seed(seed)
     models = {}
     for name in cfg['fusion']['methods']:
@@ -176,7 +194,7 @@ def gate_config(cfg, cal_pred, cal):
     else:
         # Edge-level split conformal: the gate acts on the first frame whose b_trav clears tau, so the score of a
         # hazard edge is the max b_trav over its approach. Calibrate on cal hazard edges.
-        _, _, y, ctx, _ = cal
+        y, ctx = cal
         b = cal_pred['tmc']['b'][:, 0]
         haz_edges = np.unique(ctx['edge'][y.numpy() == 1])
         scores = [b[ctx['edge'] == e].max() for e in haz_edges]
@@ -193,11 +211,14 @@ def gate_config(cfg, cal_pred, cal):
     return gc, info
 
 
-def run_policies(pred, c1, ctx, y, x_map, meta, gc, policies):
+def run_policies(pred, c1, ctx, y, x_map, meta, gc, policies, only_edges=None):
+    """Per-edge decisions for every policy. Rows index the scored view; only_edges restricts to one fold's edges
+    (the rows of other edges may not hold this fold's predictions)."""
     edges = ctx['edge']
     order = {}
     for i, e in enumerate(edges):
-        order.setdefault(int(e), []).append(i)       # cache order: far -> near within each edge
+        if only_edges is None or e in only_edges:
+            order.setdefault(int(e), []).append(i)   # cache order: far -> near within each edge
     tmc = pred.get('tmc')
     tags = meta['map_tags']
     hazard_map = (x_map[:, tags.index('steps')] > 0.5) | (x_map[:, tags.index('kerb_raised')] > 0.5)
@@ -232,57 +253,81 @@ def run(cfg, cfg_path, device='cpu'):
     out_dir = ROOT / cfg['out']
     out_dir.mkdir(parents=True, exist_ok=True)
     with timer.stage('load'):
-        data, c1_test, _ = load_data(cfg)
-        meta = data['train'][4]
+        pool, folds, scored = load_data(cfg)
+        meta = pool[4]
+        test_all = take(pool, scored)                 # the scored view: every condition is evaluated on these rows
+        local = {int(r): i for i, r in enumerate(scored)}
+        fold_test = [np.array([local[int(r)] for r in f.test]) for f in folds]
     ck = cfg['checkers']['c1_step']
     c1_kw = {k: ck[k] for k in ('corridor_m', 'cell_m', 'min_cell_pts', 'band_m') if k in ck}
     c1_kw = {k.replace('_m', '') if k != 'min_cell_pts' else k: v for k, v in c1_kw.items()}
     with timer.stage('c1'):
         c1 = [c1_step_height(p, len(p), h_lim=ck['h_lim_m'], n_min=ck['n_min'], seed=cfg['seed'], **c1_kw)
-              for p in c1_test]
+              for p in c1_crops_pool(cfg['data']['cache_dir'], test_all[3])]
     conditions = ['none'] + [c for c in cfg['injections'] if c != 'none']
-    results = dict(config=cfg, counts={s: dict(rows=int(len(data[s][2])), hazard_rows=int(data[s][2].sum()),
-                                               edges=int(len(np.unique(data[s][3]['edge']))),
-                                               hazard_edges=int(len(np.unique(data[s][3]['edge'][
-                                                   data[s][2].numpy() == 1]))))
-                                       for s in SPLITS},
-                   c1=M.c1_summary(c1, data['test'][2].numpy(), data['test'][3]), seeds={})
+    y_all = pool[2].numpy()
+    yy = test_all[2].numpy()
+    edges_s = test_all[3]['edge']
+    results = dict(config=cfg, protocol=cfg.get('eval', {}).get('protocol', 'fixed_split'),
+                   counts=dict(pool=dict(rows=int(len(y_all)), edges=int(len(np.unique(pool[3]['edge']))),
+                                         hazard_edges=int(len(np.unique(pool[3]['edge'][y_all == 1])))),
+                               scored=dict(rows=int(len(yy)), edges=int(len(np.unique(edges_s))),
+                                           hazard_edges=int(len(np.unique(edges_s[yy == 1])))),
+                               folds={f.name: f.info for f in folds}),
+                   c1=M.c1_summary(c1, yy, test_all[3]), seeds={})
     receipt_conditions, first = {}, True
+    pols = [p for p in cfg['policies'] if p in ('b0_map', 'b2_veto', 'b3_tmc')]
     for seed in cfg['seeds']:
-        with timer.stage('train'):
-            models = train_all(data, cfg, seed)
-        with timer.stage('gate'):
-            cal_pred = predict(models, data['cal'][0], data['cal'][1])
-            gc, ginfo = gate_config(cfg, cal_pred, data['cal']) if 'tmc' in models else (None, {})
-        seed_res = dict(gate=ginfo, task={}, policy={})
+        views = {}
         for cond in conditions:
-            if cond == 'heldout_gtown':
-                continue                                  # post-gate: GTown cache not built yet
-            with timer.stage('evaluate'):
-                x, mask, y, ctx, desc = inject(data['test'], cond, meta, cfg, seed)
-                pred = predict(models, x, mask)
-                yy = y.numpy()
-                seed_res['task'][cond] = {n: M.task_metrics(p['probs'], yy) for n, p in pred.items()}
-                if 'tmc' in pred and 'flipped' in ctx:
-                    seed_res['task'][cond]['tmc']['stale_auroc_conflict'] = M.auroc(pred['tmc']['conflict'],
-                                                                                    ctx['flipped'])
+            x, mask, y, ctx, desc = inject(test_all, cond, meta, cfg, seed)
+            views[cond] = dict(x=x, mask=mask, ctx=ctx, desc=desc, pred={}, decisions={p: [] for p in pols})
+        gate_info = {}
+        for f, li in zip(folds, fold_test):
+            with timer.stage('train'):
+                xtr, mtr, ytr, _ = take(pool, f.train)
+                std = standardizer(xtr)
+                models = train_all((std(xtr), mtr, ytr), meta, cfg, seed)
             with timer.stage('gate'):
-                pols = [p for p in cfg['policies'] if p in ('b0_map', 'b2_veto', 'b3_tmc')]
-                decisions = run_policies(pred, c1, ctx, yy, x[2].numpy(), meta, gc, pols)
-                seed_res['policy'][cond] = {p: M.policy_metrics(d, ctx, yy) for p, d in decisions.items()}
-            if first and 'b3_tmc' in decisions:
-                ops = {i: dict(b_trav=float(pred['tmc']['b'][i, 0]), b_haz=float(pred['tmc']['b'][i, 1]),
-                               u=float(pred['tmc']['u'][i]), conflict=float(pred['tmc']['conflict'][i]),
-                               mask=pred['tmc']['mask'][i].tolist()) for i in range(len(yy))}
-                receipt_conditions[cond] = dict(decisions=decisions['b3_tmc'], opinions=ops, c1=c1, injected=desc)
+                xc, mc, yc, cc = take(pool, f.cal)
+                cal_pred = predict(models, std(xc), mc)
+                gc, gate_info[f.name] = gate_config(cfg, cal_pred, (yc, cc)) if 'tmc' in models else (None, {})
+            fold_edges = set(np.unique(edges_s[li]).tolist())
+            t = torch.as_tensor(li)
+            for cond, v in views.items():
+                with timer.stage('evaluate'):
+                    p = predict(models, std([a[t] for a in v['x']]), v['mask'][t])
+                    for name, d in p.items():
+                        slot = v['pred'].setdefault(name, {})
+                        for key, arr in d.items():
+                            if key not in slot:
+                                slot[key] = np.zeros((len(yy),) + arr.shape[1:], dtype=arr.dtype)
+                            slot[key][li] = arr
+                with timer.stage('gate'):
+                    dec = run_policies(v['pred'], c1, v['ctx'], yy, v['x'][2].numpy(), meta, gc, pols, fold_edges)
+                    for name, ds in dec.items():
+                        v['decisions'][name] += ds
+        seed_res = dict(gate=gate_info, task={}, policy={})
+        for cond, v in views.items():
+            with timer.stage('evaluate'):
+                seed_res['task'][cond] = {n: M.task_metrics(p['probs'], yy) for n, p in v['pred'].items()}
+                if 'tmc' in v['pred'] and 'flipped' in v['ctx']:
+                    seed_res['task'][cond]['tmc']['stale_auroc_conflict'] = M.auroc(v['pred']['tmc']['conflict'],
+                                                                                    v['ctx']['flipped'])
+                seed_res['policy'][cond] = {p: M.policy_metrics(d, v['ctx'], yy) for p, d in v['decisions'].items()}
+            if first and 'b3_tmc' in v['decisions']:
+                tp = v['pred']['tmc']
+                ops = {i: dict(b_trav=float(tp['b'][i, 0]), b_haz=float(tp['b'][i, 1]), u=float(tp['u'][i]),
+                               conflict=float(tp['conflict'][i]), mask=tp['mask'][i].tolist()) for i in range(len(yy))}
+                receipt_conditions[cond] = dict(decisions=v['decisions']['b3_tmc'], opinions=ops, c1=c1,
+                                                injected=v['desc'])
                 (out_dir / f'decisions_{cond}.json').write_text(json.dumps(
-                    {p: [M.decision_dict(d) for d in ds] for p, ds in decisions.items()}, indent=1, default=float))
+                    {p: [M.decision_dict(d) for d in ds] for p, ds in v['decisions'].items()}, indent=1, default=float))
         results['seeds'][str(seed)] = seed_res
         first = False
     with timer.stage('receipt'):
-        ctx_test = data['test'][3]
         receipt = build_receipt(f'{Path(cfg_path).stem}-seed{cfg["seeds"][0]}', cfg, cfg_path,
-                                cfg['data']['cache_dir'], receipt_conditions, ctx_test,
+                                cfg['data']['cache_dir'], receipt_conditions, test_all[3],
                                 versions_extra={'torch': torch.__version__})
         write(receipt, out_dir / 'receipt.json')
         copy_to = cfg.get('receipt_copy', 'experiments/receipt.json')   # the path the reproduction gate validates
