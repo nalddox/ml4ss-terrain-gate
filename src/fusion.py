@@ -219,3 +219,55 @@ class EvidentialFusion(nn.Module):
         for m in range(o['view_alpha'].shape[1]):
             total = total + o['mask'][:, m] * evidential_loss(o['view_alpha'][:, m], labels, kl_weight)
         return total.mean()
+
+
+def yager_combine(b1, u1, b2, u2):
+    """Yager's rule for two opinions: like combine_opinions, but the conflict mass C is moved to uncertainty
+    instead of renormalized away. b = b1*b2 + b1*u2 + b2*u1, u = u1*u2 + C, so b.sum(-1) + u = 1 still holds.
+    Disagreement (e.g. a stale map against the sensors) raises u. Returns (belief, uncertainty, conflict)."""
+    conflict = opinion_conflict(b1, b2)
+    belief = b1 * b2 + b1 * u2[..., None] + b2 * u1[..., None]
+    return belief, u1 * u2 + conflict, conflict
+
+
+class SensorEvidence(nn.Module):
+    """Evidence heads for the sensor views only (camera, LiDAR) of the proposed fusion. The map view has no
+    head: its opinion is fixed from the OSM tag and discounted by label age (src/temporal.py).
+
+    Trained like TMC on single frames: each sensor view's evidential loss plus the loss of their Dempster
+    combination. forward() returns the per-frame sensor-fused expected probabilities (shared interface)."""
+
+    def __init__(self, input_dims, num_classes, fusion_embed_dim=64, sensor_views=(0, 1)):
+        super().__init__()
+        self.input_dims = list(input_dims)
+        self.num_classes = num_classes
+        self.sensor_views = list(sensor_views)
+        self.heads = nn.ModuleList(_mlp(self.input_dims[m], fusion_embed_dim, num_classes) for m in self.sensor_views)
+
+    def view_evidence(self, features, mask):
+        """Evidence [N,S,K] for the sensor views (zero where missing) and their bool mask [N,S]."""
+        features, mask = _prepare(features, mask, len(self.input_dims))
+        f = _zero_fill(features, mask)
+        sm = mask[:, self.sensor_views]
+        ev = torch.stack([F.softplus(h(f[m])) for h, m in zip(self.heads, self.sensor_views)], dim=1)
+        return torch.where(sm[:, :, None], ev, torch.zeros_like(ev)), sm
+
+    def _fused(self, evidence):
+        b, u = opinion_from_evidence(evidence)
+        fb, fu = b[:, 0], u[:, 0]
+        for m in range(1, evidence.shape[1]):
+            fb, fu, _ = combine_opinions(fb, fu, b[:, m], u[:, m])
+        return evidence_from_opinion(fb, fu) + 1
+
+    def forward(self, features, mask):
+        evidence, _ = self.view_evidence(features, mask)
+        alpha = self._fused(evidence)
+        probs = alpha / alpha.sum(-1, keepdim=True)
+        return probs.log(), probs
+
+    def loss(self, features, mask, labels, kl_weight=1.0):
+        evidence, sm = self.view_evidence(features, mask)
+        total = evidential_loss(self._fused(evidence), labels, kl_weight)
+        for m in range(evidence.shape[1]):
+            total = total + sm[:, m] * evidential_loss(evidence[:, m] + 1, labels, kl_weight)
+        return total.mean()

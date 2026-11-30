@@ -744,5 +744,307 @@
    },
    "c2_flagged": false
   }
+ ],
+ "b3_proposed": [
+  {
+   "edge": 7,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 32,
+   "decision_range_m": 0.6890000104904175,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 95,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 29,
+   "decision_range_m": 0.9980000257492065,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 105,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 60,
+   "decision_range_m": 0.04100000113248825,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 106,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 37,
+   "decision_range_m": 0.2840000092983246,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 120,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 25,
+   "decision_range_m": 2.614000082015991,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 167,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 28,
+   "decision_range_m": 7.474999904632568,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 205,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 33,
+   "decision_range_m": 0.41499999165534973,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 221,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 19,
+   "decision_range_m": 0.12399999797344208,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 226,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 13,
+   "decision_range_m": 4.682000160217285,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 366,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 34,
+   "decision_range_m": 1.5750000476837158,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 370,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 32,
+   "decision_range_m": 0.07900000363588333,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 418,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 18,
+   "decision_range_m": 2.927999973297119,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 419,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 17,
+   "decision_range_m": 2.9210000038146973,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 420,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 6,
+   "decision_range_m": 9.255000114440918,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 428,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 1,
+   "decision_range_m": 11.92199993133545,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 460,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 19,
+   "decision_range_m": 5.379000186920166,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 480,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 8,
+   "decision_range_m": 9.513999938964844,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "unresolved",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 483,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 28,
+   "decision_range_m": 4.329999923706055,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 484,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 9,
+   "decision_range_m": 6.735000133514404,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "unresolved",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 514,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 33,
+   "decision_range_m": 2.671999931335449,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  }
  ]
 }

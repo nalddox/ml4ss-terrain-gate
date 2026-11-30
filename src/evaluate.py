@@ -20,7 +20,7 @@ import yaml
 from src.data import ROOT
 from src.run import peak_rss_mb, run
 
-TASK_KEYS = ['ece', 'nll', 'auroc', 'hazard_f1', 'stale_auroc_conflict']
+TASK_KEYS = ['ece', 'nll', 'auroc', 'hazard_f1', 'stale_auroc_conflict', 'stale_auroc_u']
 POLICY_KEYS = ['false_admission', 'unnecessary_rejection', 'rejected_by_exhaustion', 'act_rate', 'mean_frames_used',
                'median_decision_range_m', 'failure_detection', 'flipped_flagged_by_c2', 'invariant_violations']
 
@@ -61,11 +61,11 @@ def fmt(a, digits=3):
 def tables(task, policy, results):
     lines = ['## Task performance (test rows; mean ± std over seeds)', '']
     for cond, methods in task.items():
-        lines += [f'**Condition: {cond}**', '', '| method | ECE | NLL | AUROC | hazard F1 | stale AUROC (C2) |',
-                  '|---|---|---|---|---|---|']
+        lines += [f'**Condition: {cond}**', '', '| method | ECE | NLL | AUROC | hazard F1 | stale AUROC (K) | stale AUROC (u) |',
+                  '|---|---|---|---|---|---|---|']
         for m, r in methods.items():
             lines.append(f'| {m} | {fmt(r.get("ece"))} | {fmt(r.get("nll"))} | {fmt(r.get("auroc"))} | '
-                         f'{fmt(r.get("hazard_f1"))} | {fmt(r.get("stale_auroc_conflict"))} |')
+                         f'{fmt(r.get("hazard_f1"))} | {fmt(r.get("stale_auroc_conflict"))} | {fmt(r.get("stale_auroc_u"))} |')
         lines.append('')
     lines += ['## Policy behaviour (test edges; mean ± std over seeds)', '']
     for cond, pols in policy.items():
@@ -94,17 +94,20 @@ def tables(task, policy, results):
         lines += [f'Scored: {sc["edges"]} edges ({sc["hazard_edges"]} hazard), {sc["rows"]} rows; every scored edge is '
                   'a test edge in exactly one fold. Metrics are pooled over folds, then mean ± std over seeds.', '']
     g = next(iter(results['seeds'].values()))['gate']
-    lines += ['| fold | test edges (hazard) | cal hazard edges | train edges | buffer-dropped | tau (seed 0) | '
-              'min certifiable alpha |', '|---|---|---|---|---|---|---|']
+    gated = sorted({m for gi in g.values() for m, v in gi.items() if isinstance(v, dict) and 'tau' in v})
+    lines += ['| fold | test edges (hazard) | cal hazard edges | train edges | buffer-dropped | min certifiable alpha | '
+              + ' | '.join(f'tau / kappa {m}' for m in gated) + ' |', '|---' * (6 + len(gated)) + '|']
     for name, info in folds.items():
-        gi = g.get(name, {}) if isinstance(g, dict) else {}
+        gi = g.get(name, {})
         if 'test' not in info:
             continue
-        tau = gi.get('tau')
+        alpha = next((v['min_certifiable_alpha'] for v in gi.values() if isinstance(v, dict) and 'tau' in v), None)
+        cells = [f'{gi[m]["tau"]:.4f} / ' + (f'{gi[m]["kappa"]:.3f}' if 'kappa' in gi[m] else 'fixed') for m in gated]
         lines.append(f'| {name} | {info["test"]["edges"]} ({info["test"]["hazard_edges"]}) | '
                      f'{info["cal"]["hazard_edges"]} | {info["train"]["edges"]} | {info.get("buffer_dropped_edges", 0)} | '
-                     f'{tau if tau is None else f"{tau:.4f}"} | {gi.get("min_certifiable_alpha", float("nan")):.3f} |')
-    lines += ['', f'Gate config (seed 0): `{json.dumps(g)}`', '']
+                     f'{"-" if alpha is None else f"{alpha:.3f}"} | ' + ' | '.join(cells) + ' |')
+    lines += ['', 'Fitted post-hoc parameters per fold (seed 0): `'
+              + json.dumps({f: gi.get('posthoc', {}) for f, gi in g.items()}) + '`', '']
     return '\n'.join(lines)
 
 

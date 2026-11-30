@@ -29,13 +29,10 @@ features:
   lidar: {descriptor: step_height_histogram}
   map: {source: osm, encoding: tag_onehot}
 fusion:
-  methods: [map_only, camera, lidar, late, tmc]
+  methods: [map_only, camera, lidar, late, ds_fixed, tmc, tmc_cal, proposed]
   fusion_embed_dim: 16
   modality_drop_prob: 0.2
   kl_anneal_epochs: 2
-  temporal: none
-  map_discount: {r_max: 0.95, tau_age_y: 10.0}
-  calibration: none
   lr: 0.001
   epochs: 5
   batch_size: 64
@@ -47,7 +44,7 @@ checkers:
   c2_conflict: {kappa: 0.5}
 gate: {threshold_method: fixed,
        tau_act: 0.85, tau_u: 0.2, tau_repair: 0.5}
-policies: [b0_map, b2_veto, b3_tmc]
+policies: [b0_map, b2_veto, b3_tmc, b3_proposed]
 injections: [none, map_flip]
 injection_params:
   map_flip: {fraction: 1.0, age_y: 8.0}

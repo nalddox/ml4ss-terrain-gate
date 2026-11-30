@@ -50,14 +50,14 @@ features:                        # layer 1: frozen, cached, not trained
   lidar: {descriptor: step_height_histogram}
   map: {source: osm, encoding: tag_onehot}
 fusion:                          # layer 2
-  methods: [map_only, camera, lidar, early, late, attention, tmc]
-  # after the progress gate: ds_fixed (hand-set Dempster-Shafer), qmf, proposed
+  methods: [map_only, camera, lidar, early, late, attention, ds_fixed, tmc, tmc_cal,
+            proposed, proposed_noage, proposed_notemporal, proposed_dempster]
+  # ds_fixed: hand-set DS masses; tmc_cal: TMC + per-view evidence temperature; proposed (src/temporal.py):
+  # age-discounted map + evidence temperature + accumulation over the approach + Yager (conflict kept);
+  # proposed_* are one-part ablations on the same trained heads. Post-hoc values are fitted on each fold's cal rows.
   fusion_embed_dim: 64
   modality_drop_prob: 0.2
   kl_anneal_epochs: 10
-  temporal: none                 # proposed (after the gate): accumulate_approach
-  map_discount: {r_max: 0.95, tau_age_y: 10.0}  # proposed: r = r_max*exp(-age/tau); placeholders
-  calibration: none               # temperature scaling of softmax baselines comes after the gate
   lr: 0.001
   epochs: 50
   batch_size: 128
@@ -66,13 +66,14 @@ checkers:
             corridor_m: 0.3, cell_m: 0.5, min_cell_pts: 10, band_m: 0.2,   # set on train (scratch sweep), not test
             fail_min_frames: 2,                  # Repair needs FAIL on >= 2 frames >= gap apart; one FAIL defers
             t2_min_frames: 2, t2_min_range_gap_m: 1.0}  # T2: pass on >= 2 frames at different ranges
-  c2_conflict: {kappa: 0.5}      # placeholder; set on the calibration split
+  c2_conflict: {kappa: cal, false_alarm: 0.05}   # kappa = 95th pct of K on cal traversable rows, per gated method
 gate:
   threshold_method: conformal    # edge-level split conformal on cal hazard edges (src/gate.py)
   false_admission_target: 0.01
   tau_u: 0.2
   tau_repair: 0.5
-policies: [b0_map, b2_veto, b3_tmc]   # b3_proposed after the gate
+policies: [b0_map, b2_veto, b3_tmc, b3_tmc_cal, b3_proposed, b3_proposed_noage, b3_proposed_notemporal, b3_proposed_dempster]
+receipt_policy: b3_proposed
 injections: [none, map_flip]   # after the gate: adversarial (map_flip + flat-sidewalk camera crops), heldout_gtown
 injection_params:
   map_flip: {fraction: 1.0, age_y: 8.0}
