@@ -80,3 +80,41 @@ def test_conformal_threshold():
     assert (s >= t).mean() <= 0.1
     assert G.conformal_threshold(s[:5], alpha=0.01) > s[:5].max()       # too few to certify -> above all
     assert G.conformal_threshold([], alpha=0.01) > 1.0
+
+
+def random_frames(rng, n, c1_choices=(PASS, FAIL, UNRESOLVED)):
+    frames = [fe(i, float(rng.uniform(1, 12)), float(rng.uniform(0.5, 1)), float(rng.uniform(0, 0.4)),
+                 float(rng.uniform(0, 0.3)), float(rng.uniform(0, 0.8)), str(rng.choice(c1_choices)), 0.02)
+              for i in range(n)]
+    for f in frames:
+        f.b_trav = min(f.b_trav, 1 - f.u - f.b_haz)
+    return frames
+
+
+def test_invariant_holds_on_raw_frame_values():
+    """I1 checked against the decision frame's raw evidence, not only the recorded obligations."""
+    rng = np.random.default_rng(1)
+    for e in range(2000):
+        frames = random_frames(rng, int(rng.integers(1, 7)))
+        d = G.decide_edge(e, int(rng.integers(0, 3)), frames, CFG)
+        if d.outcome != G.ACT:
+            continue
+        ev = next(f for f in frames if f.row == d.decision_row)
+        assert ev.b_trav >= CFG.tau_act[d.tier_final] and ev.u <= CFG.tau_u and ev.conflict < CFG.kappa
+        assert ev.b_haz < CFG.tau_repair
+        if d.tier_final >= 1:
+            assert ev.c1 == PASS
+
+
+def test_missing_evidence_never_passes():
+    """Without a C1 PASS (LiDAR missing or unresolved) a T1/T2 edge is never admitted, and an edge with no frames
+    or with only conflicting frames is never admitted."""
+    rng = np.random.default_rng(2)
+    for e in range(1000):
+        frames = random_frames(rng, int(rng.integers(0, 7)), c1_choices=(UNRESOLVED, FAIL))
+        d = G.decide_edge(e, int(rng.integers(1, 3)), frames, CFG)
+        assert d.outcome != G.ACT and d.obligations.get('O2_step', UNRESOLVED) != PASS
+        for f in frames:
+            f.conflict = CFG.kappa
+        assert G.decide_edge(e, 0, frames, CFG).outcome != G.ACT
+    assert G.decide_edge(0, 0, [], CFG).outcome == G.REPAIR
