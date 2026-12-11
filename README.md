@@ -3,7 +3,8 @@
 ECE 532 (Fall 2026) final project. A wheeled robot follows a pre-planned route whose map may be stale. For each
 route edge it fuses camera, LiDAR and map evidence into a calibrated opinion (belief + uncertainty) that the
 edge is traversable, and a fail-closed gate decides to **act**, **defer** (take a closer frame), or **repair**
-(drop the edge and replan). Every decision is written to a machine-readable receipt.
+(drop the edge and replan). When no admissible route remains the robot **hands off** to an operator (simulated
+from the GND labels). Every decision is written to a machine-readable receipt.
 
 Data: [GND](https://cs.gmu.edu/~xiao/Research/GND/) (CC0), UMD map 3 (McKeldin Mall), north and south sessions
 pooled into one edge graph (an edge seen on both drives is one edge with frames from both). Map
@@ -40,6 +41,7 @@ Outputs go under `experiments/<smoke|cpu>/`:
 | `results.json` | Per-seed results |
 | `metrics.json`, `tables.md` | Task metrics and policy metrics, reported separately |
 | `decisions_<condition>.json` | Per-edge gate decisions |
+| `routes_<condition>.json` | Simulated routes per policy (seed 0): traversed edges, repairs, handoffs, operator assists (`src/route.py`) |
 | `receipt.json` | Receipt; also copied to `experiments/receipt.json` |
 | `compute.json` | Wall time per stage, peak RSS, and the evaluator's own cost |
 

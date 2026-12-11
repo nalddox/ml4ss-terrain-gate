@@ -100,6 +100,10 @@
    "b3_tmc",
    "b3_proposed"
   ],
+  "route": {
+   "pairs": 20,
+   "min_dist_m": 5.0
+  },
   "injections": [
    "none",
    "map_flip",
@@ -794,7 +798,277 @@
       "invariant_violations": 0
      }
     }
+   },
+   "route": {
+    "none": {
+     "stale_pairs": 0,
+     "policies": {
+      "b0_map": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 0.0,
+        "assists_per_route": 0.0,
+        "repairs_per_route": 0.0,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      },
+      "b2_veto": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 0.55,
+        "assists_per_route": 0.55,
+        "repairs_per_route": 0.55,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      },
+      "b3_tmc": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 1.0,
+        "assists_per_route": 1.55,
+        "repairs_per_route": 1.55,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      },
+      "b3_proposed": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 1.0,
+        "assists_per_route": 1.55,
+        "repairs_per_route": 1.55,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      }
+     }
+    },
+    "map_flip": {
+     "stale_pairs": 0,
+     "policies": {
+      "b0_map": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 0.0,
+        "assists_per_route": 0.0,
+        "repairs_per_route": 0.0,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      },
+      "b2_veto": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 0.55,
+        "assists_per_route": 0.55,
+        "repairs_per_route": 0.55,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      },
+      "b3_tmc": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 1.0,
+        "assists_per_route": 1.55,
+        "repairs_per_route": 1.55,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      },
+      "b3_proposed": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 1.0,
+        "assists_per_route": 1.55,
+        "repairs_per_route": 1.55,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      }
+     }
+    },
+    "adversarial": {
+     "stale_pairs": 0,
+     "policies": {
+      "b0_map": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 0.0,
+        "assists_per_route": 0.0,
+        "repairs_per_route": 0.0,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      },
+      "b2_veto": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 0.55,
+        "assists_per_route": 0.55,
+        "repairs_per_route": 0.55,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      },
+      "b3_tmc": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 1.0,
+        "assists_per_route": 1.55,
+        "repairs_per_route": 1.55,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      },
+      "b3_proposed": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 1.0,
+        "assists_per_route": 1.55,
+        "repairs_per_route": 1.55,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      }
+     }
+    },
+    "missing_lidar": {
+     "stale_pairs": 0,
+     "policies": {
+      "b0_map": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 0.0,
+        "assists_per_route": 0.0,
+        "repairs_per_route": 0.0,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      },
+      "b2_veto": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 0.55,
+        "assists_per_route": 0.55,
+        "repairs_per_route": 0.55,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      },
+      "b3_tmc": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 1.0,
+        "assists_per_route": 1.55,
+        "repairs_per_route": 1.55,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      },
+      "b3_proposed": {
+       "all": {
+        "routes": 20,
+        "reached": 1.0,
+        "repair_success": 1.0,
+        "false_admission": 0.0,
+        "handoff": 1.0,
+        "assists_per_route": 1.55,
+        "repairs_per_route": 1.55,
+        "detour": 1.0,
+        "failed": 0.0,
+        "i2_violations": 0
+       },
+       "stale": {}
+      }
+     }
+    }
    }
   }
+ },
+ "route_setup": {
+  "nodes": 38,
+  "arcs": 23,
+  "edges": 20,
+  "excluded_unscored_edges": 903,
+  "pairs": 20,
+  "min_dist_m": 5.0
  }
 }

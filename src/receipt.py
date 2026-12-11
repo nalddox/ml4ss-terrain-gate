@@ -1,5 +1,9 @@
 """Machine-readable receipt (course schema, utilities/verification) from gate decisions (layer 3).
 
+Route claims (one per simulated route of the receipt policy and condition, src/route.py): the route's outcome,
+with obligations R1 (every traversed edge was admitted by an Act gate in this receipt or confirmed by the
+operator after a handoff) and R2 (the route reached its goal).
+
 One typed claim per (edge, condition): the fused opinion that the edge is traversable, with its evidence
 (every per-view observation on the frames the gate consumed, plus the C1 crops). Obligations O1-O4 each have
 their own checker result, so the validator's fail-closed rules apply per claim. UNRESOLVED results are
@@ -29,7 +33,8 @@ VIEWS = ['camera', 'lidar', 'map']
 
 UNWARRANTED = [
     'real-world safety of any route or robot',
-    'campuses other than the one evaluated (GTown is reported separately as a shift condition)',
+    'campuses other than UMD map 3 (McKeldin Mall); north and south drives are pooled, not a shift test',
+    'operator behaviour after a handoff (simulated as always correct, from the GND label)',
     'hazards other than stairs and curbs (GND yellow class), e.g. slopes, gaps, surface quality, people',
     'physical causation (why an edge is or is not traversable)',
     'label truth beyond the GND map (registration slack ~1 m; some entrance steps are unmapped)',
@@ -153,6 +158,58 @@ def build_receipt(run_id, cfg, cfg_path, cache_dir, conditions, ctx, versions_ex
                 calibration=None,
                 assumptions=['frozen features from the cached replay', 'nominal camera extrinsic',
                              'GND map registration (ECE 561, ~1 m slack)'])))
+    for cond, data in conditions.items():
+        if not data.get('routes'):
+            continue
+        admitted = {d.edge for d in data['decisions'] if d.outcome == ACT}
+        rec.versions[f'sha256:routes_{cond}.json'] = sha256(ROOT / data['routes_ref'].split('#')[0])
+        tier_of = {d.edge: d.tier_final for d in data['decisions']}
+        t0 = iso(float(np.min(ctx['t'])))
+        for r in data['routes']:
+            cid = f'route{r["pair"]}:{cond}'
+            src = f'route_plan:{cond}:pair{r["pair"]}'
+            rec.observations.append(as_dict(Observation(
+                source=src, modality='map', timestamp=t0, payload_ref=f'{data["routes_ref"]}[{r["pair"]}]',
+                provenance={'start_node': r['start'], 'goal_node': r['goal'], 'planned_edges': len(r['planned_edges'])})))
+            obs_seen.add(src)
+            tier = TIER_RISK[max((tier_of.get(e, 0) for e in r['edges']), default=0)]
+            reached = r['outcome'] == 'reached'
+            stmt = (f'route {r["start"]}->{r["goal"]}: {r["outcome"]} after {len(r["edges"])} edges, '
+                    f'{r["length_m"]:.0f} m (oracle {r["oracle_m"] or 0:.0f} m); {len(r["repairs"])} repair(s) '
+                    f'(map patches), {r["handoffs"]} handoff(s), {len(r["assisted"])} operator-confirmed edge(s)')
+            rec.claims.append(as_dict(TypedClaim(claim_id=cid, claim_type='protocol', statement=stmt,
+                                                 evidence_ids=[src], risk_tier=tier)))
+            bad = [e for e in r['edges'] if e not in admitted and e not in r['assisted']]
+            for oid, checker, ok, desc, msg in (
+                    ('R1', 'route_admission', not bad,
+                     'every traversed edge has an Act gate in this receipt or an operator confirmation',
+                     'R1 PASS' if not bad else f'R1 FAIL: edges {bad[:5]} traversed without admission'),
+                    ('R2', 'route_connectivity', reached, 'the route reaches its goal on the patched map',
+                     'R2 PASS' if reached else 'R2 FAIL: no map route remains')):
+                chk_id = f'{checker}@{cid}'
+                rec.obligations.append(as_dict(VerificationObligation(
+                    obligation_id=f'{oid}@{cid}', claim_id=cid, checker_id=chk_id, description=desc)))
+                rec.checker_results.append(as_dict(CheckerResult(
+                    checker_id=chk_id, checker_kind=CheckerKind.PROTOCOL, passed=bool(ok), message=msg,
+                    scope=f'route {r["pair"]}', input_contract={'condition': cond, 'route': r['pair']})))
+            met = reached and not bad
+            if r['handoffs'] or not reached:
+                outcome = ActionOutcome.HAND_OFF
+                why = (f'{r["handoffs"]} handoff(s): no admissible route remained; operator confirmed '
+                       f'{len(r["assisted"])} edge(s)' if reached else 'no map route to the goal remains')
+            elif r['repairs']:
+                outcome, why = ActionOutcome.REPAIR, f'replanned around {len(r["repairs"])} removed edge(s); goal reached'
+            else:
+                outcome, why = ActionOutcome.ACT, 'map plan admitted edge by edge; goal reached'
+            if outcome == ActionOutcome.ACT and not met:
+                outcome, why = ActionOutcome.HAND_OFF, why + '; R1 failed'
+            rec.action_gates.append(as_dict(ActionGate(claim_id=cid, risk_tier=tier, outcome=outcome, reason=why,
+                                                       obligations_met=bool(met), fail_closed=True)))
+            rec.warrants.append(as_dict(BoundedWarrant(
+                claim_id=cid, supports=f'the simulated route outcome over cached edge decisions ({cond})',
+                excludes='; '.join(UNWARRANTED), calibration=None,
+                assumptions=['decisions do not depend on travel direction', 'operator answers from the GND label',
+                             'edges without frames are excluded from the route graph'])))
     out = rec.to_dict()
     out['schema_note'] = 'claims are per (edge, condition); see src/receipt.py'
     out['unwarranted_claims'] = UNWARRANTED

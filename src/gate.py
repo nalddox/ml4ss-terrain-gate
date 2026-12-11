@@ -15,7 +15,7 @@ Decision per frame:
   Act     if O1-O3 all hold.
   Defer   otherwise (the A2 "acquire" action: take the next, closer frame).
 When no frames remain the edge is not admitted: Repair (removed from the route; the planner replans). Handoff
-(no admissible route remains) is a route-level outcome and is evaluated with the planner, not here.
+(no admissible route remains) is a route-level outcome and is evaluated with the planner (src/route.py), not here.
 Invariant I1: an edge is admitted only on a frame where every obligation for its (escalated) tier holds.
 """
 from __future__ import annotations

@@ -2871,6 +2871,2764 @@
    }
   }
  },
+ "route": {
+  "none": {
+   "stale_pairs": 88,
+   "policies": {
+    "b0_map": {
+     "all": {
+      "repair_success": {
+       "mean": 0.49000000000000005,
+       "std": 5.551115123125783e-17,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.44000000000000006,
+       "std": 5.551115123125783e-17,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.0373516925735309,
+       "std": 0.0,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "detour": null,
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b2_veto": {
+     "all": {
+      "repair_success": {
+       "mean": 0.722,
+       "std": 0.05801723881744115,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.20800000000000002,
+       "std": 0.05801723881744115,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.929,
+       "std": 0.0020000000000000018,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 13.155000000000001,
+       "std": 0.8176307234931912,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 19.675,
+       "std": 1.1863220473379066,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.1254686552215025,
+       "std": 0.12025006452404462,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.675,
+       "std": 0.07693777672641254,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.325,
+       "std": 0.07693777672641253,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 17.03181818181818,
+       "std": 1.03246375479175,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 24.597727272727273,
+       "std": 1.2237871378134704,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.0118250081155873,
+       "std": 0.11101515118155218,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_tmc": {
+     "all": {
+      "repair_success": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 29.714000000000006,
+       "std": 2.9272519536247645,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 38.400999999999996,
+       "std": 2.9776876934964136,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.743640775873963,
+       "std": 0.06574829779264835,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 37.77272727272727,
+       "std": 3.4156376532812147,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 47.913636363636364,
+       "std": 3.5031169709840837,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.8048694821269993,
+       "std": 0.034971339231707026,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_tmc_cal": {
+     "all": {
+      "repair_success": {
+       "mean": 0.8940000000000001,
+       "std": 0.0020000000000000018,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.036000000000000004,
+       "std": 0.0019999999999999987,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 31.315000000000005,
+       "std": 2.817873311559624,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 40.106,
+       "std": 3.0226799367448756,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.670393703083528,
+       "std": 0.06005441898932497,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.9181818181818182,
+       "std": 0.004545454545454542,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.08181818181818182,
+       "std": 0.004545454545454547,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 39.40681818181819,
+       "std": 3.3108995431942616,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 49.559090909090905,
+       "std": 3.5847357752716444,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.737577809228835,
+       "std": 0.04634884187599595,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed": {
+     "all": {
+      "repair_success": {
+       "mean": 0.9200000000000002,
+       "std": 0.007071067811865481,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.01,
+       "std": 0.007071067811865475,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 16.405,
+       "std": 0.637393128296814,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 23.802,
+       "std": 0.6763845060318874,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.082192147908427,
+       "std": 0.01828716564298779,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.9840909090909091,
+       "std": 0.013636363636363624,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.015909090909090907,
+       "std": 0.013636363636363636,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 22.49545454545455,
+       "std": 0.8336170315989825,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 31.515909090909087,
+       "std": 0.9858922208205025,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.9676783163570302,
+       "std": 0.021072869722626456,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed_noage": {
+     "all": {
+      "repair_success": {
+       "mean": 0.925,
+       "std": 0.006324555320336764,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.005,
+       "std": 0.006324555320336759,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.929,
+       "std": 0.0020000000000000018,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 15.060999999999998,
+       "std": 0.7699116832468516,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 22.138,
+       "std": 0.8341738427929758,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.1720547528289957,
+       "std": 0.016871815480341498,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.9886363636363636,
+       "std": 0.01437398936440171,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.011363636363636364,
+       "std": 0.014373989364401724,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 20.561363636363637,
+       "std": 1.0972024907851443,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 29.456818181818182,
+       "std": 1.1685310761948349,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.062645675057559,
+       "std": 0.019643035267381176,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed_notemporal": {
+     "all": {
+      "repair_success": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 29.21,
+       "std": 2.287695346850188,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 38.035000000000004,
+       "std": 2.36479174558776,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.7300541022543297,
+       "std": 0.05011006708379196,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 36.99318181818182,
+       "std": 3.0631490710386524,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 47.30454545454545,
+       "std": 3.1344065039862663,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.7809262489292634,
+       "std": 0.050008065277076255,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed_dempster": {
+     "all": {
+      "repair_success": {
+       "mean": 0.9259999999999999,
+       "std": 0.008000000000000007,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.004,
+       "std": 0.008,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 17.935,
+       "std": 1.2707910921941499,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 25.679000000000002,
+       "std": 1.7105683266096088,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.0622139523117675,
+       "std": 0.043272041669239814,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.9931818181818182,
+       "std": 0.013636363636363624,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.006818181818181818,
+       "std": 0.013636363636363636,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 24.895454545454545,
+       "std": 1.8756734327825517,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 34.32727272727273,
+       "std": 2.2717884424551342,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.9765897408287523,
+       "std": 0.03411961381024582,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    }
+   }
+  },
+  "map_flip": {
+   "stale_pairs": 118,
+   "policies": {
+    "b0_map": {
+     "all": {
+      "repair_success": {
+       "mean": 0.34,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.59,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.046675935177956,
+       "std": 0.0,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "detour": null,
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b2_veto": {
+     "all": {
+      "repair_success": {
+       "mean": 0.5449999999999999,
+       "std": 0.06395310782127792,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.385,
+       "std": 0.06395310782127792,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.929,
+       "std": 0.0020000000000000018,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 13.794999999999998,
+       "std": 1.0534752014167208,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 22.103999999999996,
+       "std": 1.4995212569350262,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.2852391463640047,
+       "std": 0.177823280816046,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.5237288135593221,
+       "std": 0.07718845787617423,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.47627118644067795,
+       "std": 0.07718845787617425,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 17.393220338983053,
+       "std": 1.4972981507936245,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 27.3135593220339,
+       "std": 2.0419684528194066,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.220817363129918,
+       "std": 0.1372161895771055,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_tmc": {
+     "all": {
+      "repair_success": {
+       "mean": 0.825,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.10500000000000001,
+       "std": 1.3877787807814457e-17,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 31.058,
+       "std": 2.7945636510911678,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 41.396,
+       "std": 2.7862652422194123,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.8425185104992128,
+       "std": 0.06012443387727611,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.8220338983050848,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.17796610169491525,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 38.59830508474576,
+       "std": 3.078017434052655,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 50.905084745762714,
+       "std": 3.0088608011812044,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.8756612466207727,
+       "std": 0.03758043678430899,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_tmc_cal": {
+     "all": {
+      "repair_success": {
+       "mean": 0.8550000000000001,
+       "std": 0.010000000000000009,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.07500000000000001,
+       "std": 0.009999999999999998,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 32.65,
+       "std": 2.6196965473123024,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 43.039,
+       "std": 2.770179416572146,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.7731300588730712,
+       "std": 0.06513358191649549,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.8728813559322035,
+       "std": 0.01694915254237288,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.1271186440677966,
+       "std": 0.016949152542372874,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 40.54237288135594,
+       "std": 2.8290212270556205,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 52.803389830508465,
+       "std": 2.97940551535627,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.8161495712870128,
+       "std": 0.05317581665075607,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed": {
+     "all": {
+      "repair_success": {
+       "mean": 0.8939999999999999,
+       "std": 0.04409081537009725,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.036,
+       "std": 0.04409081537009721,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 31.744,
+       "std": 1.4342084925142504,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 42.35,
+       "std": 1.648657029221056,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.830499430355858,
+       "std": 0.05867205361027381,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.9389830508474576,
+       "std": 0.07473019554253765,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.061016949152542375,
+       "std": 0.07473019554253764,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 40.16271186440678,
+       "std": 1.6471873252482514,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 52.80677966101695,
+       "std": 1.8256794432414158,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.84054309769803,
+       "std": 0.0588219057805793,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed_noage": {
+     "all": {
+      "repair_success": {
+       "mean": 0.845,
+       "std": 0.03962322551231791,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.085,
+       "std": 0.0396232255123179,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.929,
+       "std": 0.0020000000000000018,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 16.812,
+       "std": 0.8335742318474099,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 25.764999999999997,
+       "std": 0.9034655499796332,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.315627788844317,
+       "std": 0.03900204895747331,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.8576271186440678,
+       "std": 0.06638357975446146,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.1423728813559322,
+       "std": 0.06638357975446149,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 22.19322033898305,
+       "std": 1.067761635154945,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 33.30169491525424,
+       "std": 1.158342831584873,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.2384652493112536,
+       "std": 0.05088962362683765,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed_notemporal": {
+     "all": {
+      "repair_success": {
+       "mean": 0.8319999999999999,
+       "std": 0.014000000000000012,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.098,
+       "std": 0.013999999999999997,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 39.29299999999999,
+       "std": 1.0883776917963723,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 49.348,
+       "std": 1.062000941619167,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.555037674400459,
+       "std": 0.04462524489965272,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.8338983050847457,
+       "std": 0.023728813559322014,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.16610169491525423,
+       "std": 0.02372881355932203,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 48.079661016949146,
+       "std": 1.264111384588316,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 59.94745762711864,
+       "std": 1.2129057988460836,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.6310631369075175,
+       "std": 0.05074163436266811,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed_dempster": {
+     "all": {
+      "repair_success": {
+       "mean": 0.8939999999999999,
+       "std": 0.04409081537009725,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.036,
+       "std": 0.04409081537009721,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 32.436,
+       "std": 0.8783302340236265,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 43.052,
+       "std": 1.0718936514412238,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.8055517093284794,
+       "std": 0.032464530572456136,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.9389830508474576,
+       "std": 0.07473019554253765,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.061016949152542375,
+       "std": 0.07473019554253764,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 41.02881355932203,
+       "std": 1.0444116757046416,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 53.681355932203395,
+       "std": 1.2027642202885975,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.8174737538647299,
+       "std": 0.03571159069320436,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    }
+   }
+  },
+  "adversarial": {
+   "stale_pairs": 118,
+   "policies": {
+    "b0_map": {
+     "all": {
+      "repair_success": {
+       "mean": 0.34,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.59,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.046675935177956,
+       "std": 0.0,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "detour": null,
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b2_veto": {
+     "all": {
+      "repair_success": {
+       "mean": 0.52,
+       "std": 0.08619744775803981,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.41000000000000003,
+       "std": 0.08619744775803981,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.929,
+       "std": 0.0020000000000000018,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 13.928999999999998,
+       "std": 1.3456983317222326,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 22.172,
+       "std": 1.782584079363439,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.219858781405984,
+       "std": 0.18104721397428214,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.4915254237288136,
+       "std": 0.12466559693853077,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.5084745762711865,
+       "std": 0.12466559693853081,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 17.596610169491523,
+       "std": 1.875388306052229,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 27.420338983050847,
+       "std": 2.435732984914527,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.1457181056623567,
+       "std": 0.15840381415340893,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_tmc": {
+     "all": {
+      "repair_success": {
+       "mean": 0.5650000000000001,
+       "std": 0.031464265445104535,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.365,
+       "std": 0.03146426544510454,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 30.562,
+       "std": 2.6698494339569048,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 40.702,
+       "std": 2.6526450949948037,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.778305733957915,
+       "std": 0.05554814834827665,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.5627118644067797,
+       "std": 0.04566845283155077,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.43728813559322044,
+       "std": 0.045668452831550764,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 37.757627118644066,
+       "std": 2.8616103087810605,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 49.73220338983051,
+       "std": 2.773539145384396,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.8437591652141934,
+       "std": 0.035403148522190106,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_tmc_cal": {
+     "all": {
+      "repair_success": {
+       "mean": 0.542,
+       "std": 0.064,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.388,
+       "std": 0.064,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 32.319,
+       "std": 2.4939033662112897,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 42.528,
+       "std": 2.5930302736373902,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.6823024553504389,
+       "std": 0.04551665944454414,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.5406779661016949,
+       "std": 0.0879724696431253,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.4593220338983051,
+       "std": 0.08797246964312529,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 39.981355932203385,
+       "std": 2.6115415720147714,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 51.94067796610169,
+       "std": 2.673279529256113,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.7244206710122438,
+       "std": 0.02848359152494622,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed": {
+     "all": {
+      "repair_success": {
+       "mean": 0.8210000000000001,
+       "std": 0.0406693988153255,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.10900000000000001,
+       "std": 0.040669398815325504,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 31.512999999999998,
+       "std": 1.4189277641937945,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 42.001,
+       "std": 1.6385218948796514,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.8159883507790546,
+       "std": 0.06248952742937161,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.8152542372881356,
+       "std": 0.06893118443275513,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.1847457627118644,
+       "std": 0.0689311844327551,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 39.771186440677965,
+       "std": 1.6235041067401481,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 52.21525423728813,
+       "std": 1.811836660059303,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.8166799800757,
+       "std": 0.06372509571459206,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed_noage": {
+     "all": {
+      "repair_success": {
+       "mean": 0.627,
+       "std": 0.05912698199637794,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.30300000000000005,
+       "std": 0.05912698199637792,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.929,
+       "std": 0.0020000000000000018,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 16.535999999999998,
+       "std": 0.7902619818768962,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 25.378000000000004,
+       "std": 0.8356590213717549,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.2640592439389127,
+       "std": 0.04771433051601417,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.5881355932203389,
+       "std": 0.07553315239036337,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.4118644067796611,
+       "std": 0.07553315239036336,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 21.716949152542377,
+       "std": 0.9977653860425311,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 32.62372881355932,
+       "std": 1.0319598387906184,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.1946986892217843,
+       "std": 0.06856154321773862,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed_notemporal": {
+     "all": {
+      "repair_success": {
+       "mean": 0.775,
+       "std": 0.01341640786499875,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.15500000000000003,
+       "std": 0.013416407864998738,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 38.846,
+       "std": 1.015570775475544,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 48.732,
+       "std": 1.010141574236006,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.5242144045022616,
+       "std": 0.037815909279208595,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.7423728813559322,
+       "std": 0.01902537654291833,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.25762711864406784,
+       "std": 0.019025376542918346,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 47.32203389830509,
+       "std": 1.1383977511468235,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 58.90338983050848,
+       "std": 1.1215370910989584,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.589941502984177,
+       "std": 0.0425278302553067,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed_dempster": {
+     "all": {
+      "repair_success": {
+       "mean": 0.82,
+       "std": 0.012247448713915848,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.10999999999999999,
+       "std": 0.012247448713915886,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 32.18,
+       "std": 0.8662851724461176,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 42.664,
+       "std": 1.0625177645573751,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.806177212823685,
+       "std": 0.02566660452237509,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.8135593220338982,
+       "std": 0.0207583876507049,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.1864406779661017,
+       "std": 0.02075838765070491,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 40.594915254237286,
+       "std": 1.029895000268054,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 53.023728813559316,
+       "std": 1.191362671817468,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.8199210897869595,
+       "std": 0.025473231204640946,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    }
+   }
+  },
+  "missing_lidar": {
+   "stale_pairs": 88,
+   "policies": {
+    "b0_map": {
+     "all": {
+      "repair_success": {
+       "mean": 0.49000000000000005,
+       "std": 5.551115123125783e-17,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.44000000000000006,
+       "std": 5.551115123125783e-17,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.0373516925735309,
+       "std": 0.0,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "detour": null,
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b2_veto": {
+     "all": {
+      "repair_success": {
+       "mean": 0.728,
+       "std": 0.03906404996924921,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.202,
+       "std": 0.039064049969249226,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.929,
+       "std": 0.0020000000000000018,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 13.344999999999999,
+       "std": 0.9225399720337323,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 20.003999999999998,
+       "std": 1.3397999850723987,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.227274698547211,
+       "std": 0.08288721032527918,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.690909090909091,
+       "std": 0.06833316535624048,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.30909090909090914,
+       "std": 0.06833316535624048,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.9977272727272727,
+       "std": 0.004545454545454541,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 17.34318181818182,
+       "std": 1.2315455921136436,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 25.102272727272727,
+       "std": 1.5302561498969776,
+       "n": 5
+      },
+      "detour": {
+       "mean": 2.09875037991881,
+       "std": 0.16971502834065244,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_tmc": {
+     "all": {
+      "repair_success": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 32.404999999999994,
+       "std": 2.985935364337278,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 41.301,
+       "std": 3.178445217397966,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.6347703642980105,
+       "std": 0.03972268779258813,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 41.45681818181818,
+       "std": 3.4140902736591805,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 51.93181818181817,
+       "std": 3.6451456454934,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.6915599632377365,
+       "std": 0.048745325582370116,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_tmc_cal": {
+     "all": {
+      "repair_success": {
+       "mean": 0.907,
+       "std": 0.019131126469709006,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.023,
+       "std": 0.019131126469708992,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 33.662,
+       "std": 2.1933549644323405,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 42.595,
+       "std": 2.375426277534203,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.565491457379353,
+       "std": 0.04843240279634768,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 0.9477272727272726,
+       "std": 0.043479832885702265,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.05227272727272727,
+       "std": 0.04347983288570225,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 42.904545454545456,
+       "std": 2.5900975603055616,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 53.41590909090909,
+       "std": 2.7696667162328876,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.6435644501217959,
+       "std": 0.05203782256430334,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed": {
+     "all": {
+      "repair_success": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 27.149,
+       "std": 0.5847170255773303,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 35.518,
+       "std": 0.8439407562145581,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.781353386853943,
+       "std": 0.0688972259298286,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 36.37727272727273,
+       "std": 0.7262208301989678,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 46.718181818181826,
+       "std": 1.0903028618592694,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.7310077584881411,
+       "std": 0.07103145083166305,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed_noage": {
+     "all": {
+      "repair_success": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 25.549,
+       "std": 1.5774327243974626,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 33.721000000000004,
+       "std": 1.5720477091996927,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.8650490037340437,
+       "std": 0.10380289699925425,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 34.268181818181816,
+       "std": 2.0088723657361074,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 44.481818181818184,
+       "std": 1.9858955138011505,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.791672069630663,
+       "std": 0.09483764026018529,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed_notemporal": {
+     "all": {
+      "repair_success": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 31.492,
+       "std": 2.2686022128173993,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 40.714999999999996,
+       "std": 2.4616925071990625,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.6630464202747466,
+       "std": 0.051020840942977284,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 40.218181818181826,
+       "std": 3.0648247627631626,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 51.018181818181816,
+       "std": 3.290157184318199,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.712267447589845,
+       "std": 0.050074689062180856,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    },
+    "b3_proposed_dempster": {
+     "all": {
+      "repair_success": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 0.93,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 28.790999999999997,
+       "std": 1.4483038355262343,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 37.385000000000005,
+       "std": 2.018766950393234,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.7153765546418018,
+       "std": 0.06029248446665873,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.07,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     },
+     "stale": {
+      "repair_success": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "false_admission": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "handoff": {
+       "mean": 1.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "assists_per_route": {
+       "mean": 38.252272727272725,
+       "std": 1.5797890590437653,
+       "n": 5
+      },
+      "repairs_per_route": {
+       "mean": 48.70681818181818,
+       "std": 1.9306868344950607,
+       "n": 5
+      },
+      "detour": {
+       "mean": 1.6994345608394315,
+       "std": 0.06649124507061059,
+       "n": 5
+      },
+      "failed": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      },
+      "i2_violations": {
+       "mean": 0.0,
+       "std": 0.0,
+       "n": 5
+      }
+     }
+    }
+   }
+  }
+ },
  "c1": {
   "rows": 20502,
   "resolved": 0.4283972295385816,
@@ -3032,5 +5790,13 @@
     ]
    }
   }
+ },
+ "route_setup": {
+  "nodes": 893,
+  "arcs": 949,
+  "edges": 761,
+  "excluded_unscored_edges": 162,
+  "pairs": 200,
+  "min_dist_m": 100.0
  }
 }

@@ -75,6 +75,7 @@ gate:
   tau_u: 0.2
   tau_repair: 0.5
 policies: [b0_map, b2_veto, b3_tmc, b3_tmc_cal, b3_proposed, b3_proposed_noage, b3_proposed_notemporal, b3_proposed_dempster]
+route: {pairs: 200, min_dist_m: 100.0}   # src/route.py: start-goal pairs (seeded by seed) over the scored edges
 receipt_policy: b3_proposed
 injections: [none, map_flip, adversarial, missing_lidar]
 injection_params:

@@ -31,6 +31,7 @@ import yaml
 
 from src import gate as G
 from src import metrics as M
+from src import route as R
 from src.checkers import FAIL, PASS, UNRESOLVED, CheckResult, c1_step_height, c2_conflict
 from src.corruption import camera_swap, lidar_dropout, map_flip
 from src.cv import Fold, fixed_split_fold, location_folds
@@ -346,6 +347,16 @@ def run(cfg, cfg_path, device='cpu'):
                    c1=M.c1_summary(c1, yy, test_all[3]), seeds={})
     receipt_conditions, first = {}, True
     pols = [p for p in cfg['policies'] if p in ('b0_map', 'b2_veto') or gated_method(p)]
+    rgraph, pairs = None, []
+    rc = cfg.get('route')
+    if rc and 'b0_map' in pols and (ROOT / cfg['data']['cache_dir'] / 'edges.json').exists():
+        with timer.stage('route'):              # route graph over the scored edges (edges without frames fail closed)
+            table = load_edges(cfg['data']['cache_dir'])['edges']
+            rgraph = R.RouteGraph(table, np.unique(edges_s), {int(e): int(l) for e, l in zip(edges_s, yy)})
+            pairs = R.sample_pairs(rgraph, rc['pairs'], rc['min_dist_m'], rc.get('seed', cfg['seed']))
+        results['route_setup'] = dict(nodes=len(rgraph.xy), arcs=rgraph.n_arcs, edges=len(rgraph.edges),
+                                      excluded_unscored_edges=len(table) - len(rgraph.edges), pairs=len(pairs),
+                                      min_dist_m=rc['min_dist_m'])
     receipt_policy = cfg.get('receipt_policy', next((p for p in ('b3_proposed', 'b3_tmc') if p in pols), None))
     for seed in cfg['seeds']:
         views = {}
@@ -389,7 +400,7 @@ def run(cfg, cfg_path, device='cpu'):
                     dec = run_policies(v['pred'], v['c1'], v['ctx'], yy, v['x'][2].numpy(), meta, gcs, pols, fold_edges)
                     for name, ds in dec.items():
                         v['decisions'][name] += ds
-        seed_res = dict(gate=gate_info, task={}, policy={})
+        seed_res = dict(gate=gate_info, task={}, policy={}, route={})
         for cond, v in views.items():
             with timer.stage('evaluate'):
                 seed_res['task'][cond] = {n: M.task_metrics(p['probs'], yy) for n, p in v['pred'].items()}
@@ -399,6 +410,13 @@ def run(cfg, cfg_path, device='cpu'):
                             if key in p:
                                 seed_res['task'][cond][n][f'stale_auroc_{key}'] = M.auroc(p[key], v['ctx']['flipped'])
                 seed_res['policy'][cond] = {p: M.policy_metrics(d, v['ctx'], yy) for p, d in v['decisions'].items()}
+            routes = None
+            if pairs:
+                with timer.stage('route'):
+                    routes = R.run_routes(rgraph, pairs, v['decisions'])
+                    stale = [r.pair for r in routes['b0_map'] if r.hazard_edges]
+                    seed_res['route'][cond] = dict(stale_pairs=len(stale),
+                                                   policies={p: R.route_metrics(rs, stale) for p, rs in routes.items()})
             if first and receipt_policy in v['decisions']:
                 tp = v['pred'][gated_method(receipt_policy)]
                 ops = {i: dict(b_trav=float(tp['b'][i, 0]), b_haz=float(tp['b'][i, 1]), u=float(tp['u'][i]),
@@ -408,6 +426,11 @@ def run(cfg, cfg_path, device='cpu'):
                                                 injected=v['desc'])
                 (out_dir / f'decisions_{cond}.json').write_text(json.dumps(
                     {p: [M.decision_dict(d) for d in ds] for p, ds in v['decisions'].items()}, indent=1, default=float))
+                if routes is not None:
+                    (out_dir / f'routes_{cond}.json').write_text(json.dumps(
+                        {p: [R.route_dict(r) for r in rs] for p, rs in routes.items()}, indent=1))
+                    receipt_conditions[cond]['routes'] = [R.route_dict(r) for r in routes[receipt_policy]]
+                    receipt_conditions[cond]['routes_ref'] = f'{cfg["out"]}/routes_{cond}.json#{receipt_policy}'
         results['seeds'][str(seed)] = seed_res
         first = False
     with timer.stage('receipt'):

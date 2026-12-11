@@ -23,6 +23,8 @@ from src.run import peak_rss_mb, run
 TASK_KEYS = ['ece', 'nll', 'auroc', 'hazard_f1', 'stale_auroc_conflict', 'stale_auroc_u']
 POLICY_KEYS = ['false_admission', 'unnecessary_rejection', 'rejected_by_exhaustion', 'act_rate', 'mean_frames_used',
                'median_decision_range_m', 'failure_detection', 'flipped_flagged_by_c2', 'invariant_violations']
+ROUTE_KEYS = ['repair_success', 'false_admission', 'handoff', 'assists_per_route', 'repairs_per_route', 'detour',
+              'failed', 'i2_violations']
 
 
 def agg(values):
@@ -49,7 +51,14 @@ def aggregate(results):
             k = sum(s['policy'][cond][p]['false_admission_k'] for s in seeds)
             n = sum(s['policy'][cond][p]['hazard_edges'] for s in seeds)
             policy[cond][p]['false_admission_pooled'] = dict(k=k, n=n, wilson95=wilson(k, n))
-    return task, policy
+    route = {}
+    for cond in seeds[0].get('route', {}):
+        r0 = seeds[0]['route'][cond]
+        route[cond] = dict(stale_pairs=r0['stale_pairs'], policies={
+            p: {sub: {k: agg([s['route'][cond]['policies'][p][sub].get(k) for s in seeds]) for k in ROUTE_KEYS}
+                for sub in ('all', 'stale') if r0['policies'][p][sub]}
+            for p in r0['policies']})
+    return task, policy, route
 
 
 def fmt(a, digits=3):
@@ -58,7 +67,7 @@ def fmt(a, digits=3):
     return f'{a["mean"]:.{digits}f}' + (f' ± {a["std"]:.{digits}f}' if a['n'] > 1 else '')
 
 
-def tables(task, policy, results):
+def tables(task, policy, results, route=None):
     lines = ['## Task performance (test rows; mean ± std over seeds)', '']
     for cond, methods in task.items():
         lines += [f'**Condition: {cond}**', '', '| method | ECE | NLL | AUROC | hazard F1 | stale AUROC (K) | stale AUROC (u) |',
@@ -82,6 +91,26 @@ def tables(task, policy, results):
                          f'{fmt(r.get("median_decision_range_m"), 1)} | {fmt(r.get("failure_detection"))} | '
                          f'{fmt(r.get("flipped_flagged_by_c2"))} | {fmt(r.get("invariant_violations"), 0)} |')
         lines.append('')
+    if route:
+        rs = results.get('route_setup', {})
+        lines += ['## Route behaviour (simulated routes; mean ± std over seeds)', '',
+                  f'Graph: {rs.get("edges")} scored edges, {rs.get("nodes")} nodes, {rs.get("arcs")} arcs '
+                  f'({rs.get("excluded_unscored_edges")} edges without frames excluded, fail closed). '
+                  f'{rs.get("pairs")} start-goal pairs >= {rs.get("min_dist_m")} m apart in the largest '
+                  'GND-traversable component. Stale route: the initial map plan crosses a GND hazard edge. '
+                  'Handoff: no admissible route remained and the (simulated, always correct) operator was asked.', '']
+        for cond, rc in route.items():
+            lines += [f'**Condition: {cond}** ({rc["stale_pairs"]} stale routes)', '',
+                      '| policy | repair success | route false admission | stale-route false admission | handoff | '
+                      'operator assists / route | repairs / route | detour | failed | I2 violations |',
+                      '|---|---|---|---|---|---|---|---|---|---|']
+            for p, r in rc['policies'].items():
+                a, st = r['all'], r.get('stale', {})
+                lines.append(f'| {p} | {fmt(a.get("repair_success"))} | {fmt(a.get("false_admission"))} | '
+                             f'{fmt(st.get("false_admission"))} | {fmt(a.get("handoff"))} | '
+                             f'{fmt(a.get("assists_per_route"), 1)} | {fmt(a.get("repairs_per_route"), 1)} | '
+                             f'{fmt(a.get("detour"), 2)} | {fmt(a.get("failed"))} | {fmt(a.get("i2_violations"), 0)} |')
+            lines.append('')
     c1 = results['c1']
     lines += ['## Checker C1 on test rows', '',
               f'resolved {c1["resolved"]:.3f} (within 5 m: {c1["resolved_within_5m"]}); '
@@ -128,10 +157,11 @@ def main(argv=None):
     copy_to = cfg.get('receipt_copy', 'experiments/receipt.json')    # validated by the reproduction gate
     if copy_to:
         shutil.copyfile(out / 'receipt.json', ROOT / copy_to)
-    task, policy = aggregate(results)
-    (out / 'metrics.json').write_text(json.dumps(dict(task=task, policy=policy, c1=results['c1'],
-                                                      counts=results['counts']), indent=1))
-    md = tables(task, policy, results)
+    task, policy, route = aggregate(results)
+    (out / 'metrics.json').write_text(json.dumps(dict(task=task, policy=policy, route=route, c1=results['c1'],
+                                                      counts=results['counts'],
+                                                      route_setup=results.get('route_setup')), indent=1))
+    md = tables(task, policy, results, route)
     (out / 'tables.md').write_text(md + '\n')
     compute_path = out / 'compute.json'
     compute = json.loads(compute_path.read_text()) if compute_path.exists() else {}
