@@ -35,8 +35,8 @@ KIND = {'none': 0, 'curb': 1, 'stairs': 2}
 SPLITS = ['train', 'cal', 'test', 'buffer']
 
 
-def camera_tokens(frame_ids, work, batch=32, threads=4):
-    """[n, 12, 16, 384] patch grid and [n, 384] CLS for each frame (float16)."""
+def camera_tokens(paths, batch=32, threads=4):
+    """[n, 12, 16, 384] patch grid and [n, 384] CLS for each frame image path (float16)."""
     import timm
     import torch
     from PIL import Image
@@ -48,12 +48,12 @@ def camera_tokens(frame_ids, work, batch=32, threads=4):
                               num_classes=0).eval()
     mean = np.array([0.485, 0.456, 0.406], np.float32)
     std = np.array([0.229, 0.224, 0.225], np.float32)
-    grids = np.zeros((len(frame_ids), 12, 16, 384), np.float16)
-    cls = np.zeros((len(frame_ids), 384), np.float16)
-    for s in range(0, len(frame_ids), batch):
+    grids = np.zeros((len(paths), 12, 16, 384), np.float16)
+    cls = np.zeros((len(paths), 384), np.float16)
+    for s in range(0, len(paths), batch):
         imgs = []
-        for k in frame_ids[s:s + batch]:
-            raw = np.asarray(Image.open(work / 'frames' / f'{k:05d}.jpg'), np.float32) / 255
+        for path in paths[s:s + batch]:
+            raw = np.asarray(Image.open(path), np.float32) / 255
             und = np.stack([ndimage.map_coordinates(raw[..., c], [sy, sx], order=1, mode='constant')
                             for c in range(3)], -1)
             imgs.append(((und - mean) / std).transpose(2, 0, 1))
@@ -122,19 +122,21 @@ def build(cfg, work=gnd_io.WORK):
 
     g = json.loads((work / 'graph.json').read_text())
     edges = {e['edge']: {**e, 'poly': np.array(e['poly'])} for e in g['edges']}
-    frames = list(csv.DictReader(open(work / 'frames.csv')))
+    fr_all = graph.read_sessions(cfg)
+    frames = fr_all['rows']
     assoc = list(csv.DictReader(open(work / 'assoc.csv')))
     assoc = [a for a in assoc if edges[int(a['edge'])]['split'] in SPLITS]
     used = sorted({int(a['i']) for a in assoc})
     pos = {i: n for n, i in enumerate(used)}
 
-    grids, cls, K_out = camera_tokens([int(frames[i]['k']) for i in used], work,
+    grids, cls, K_out = camera_tokens([fr_all['work'][i] / 'frames' / f'{int(frames[i]["k"]):05d}.jpg' for i in used],
                                       threads=cfg.get('threads', 4))
     timings['camera_s'] = time.time() - t0
 
     t1 = time.time()
     rows = {s: dict(x0=[], x1=[], x2=[], mask=[], y=[], edge=[], range_m=[], location=[], map_age_y=[],
-                    osm_tier=[], frame=[], t=[], bearing_deg=[], hazard_kind=[], cam_projected=[], c1=[], c1_n=[])
+                    osm_tier=[], frame=[], session=[], t=[], bearing_deg=[], hazard_kind=[], cam_projected=[], c1=[],
+                    c1_n=[])
             for s in SPLITS}
     blocks = sorted({tuple(e['block']) for e in edges.values()})
     by_frame = {}
@@ -142,11 +144,12 @@ def build(cfg, work=gnd_io.WORK):
         by_frame.setdefault(int(a['i']), []).append(a)
     for i in used:
         fr = frames[i]
+        g_id, ses = int(fr_all['g'][i]), int(fr_all['session'][i])
         yaw = float(fr['yaw'])
         robot = np.array([float(fr['x']), float(fr['y'])])
         Rl = gnd_io.quat_to_matrix([float(fr[k]) for k in ('lqx', 'lqy', 'lqz', 'lqw')])
         tl = np.array([float(fr[k]) for k in ('lx', 'ly', 'lz')])
-        scan = np.load(work / 'scans' / f'{int(fr["k"]):05d}.npy')
+        scan = np.load(fr_all['work'][i] / 'scans' / f'{int(fr["k"]):05d}.npy')
         scan = scan[np.linalg.norm(scan[:, :2], axis=1) >= self_r]      # self-filter: robot body and mount returns
         scan = scan @ Rl.T + tl
         near = np.linalg.norm(scan[:, :2] - robot, axis=1) < 3.0
@@ -164,7 +167,7 @@ def build(cfg, work=gnd_io.WORK):
             rng_m = float(a['range_m'])
             xl = lidar_descriptor(pts, ground_z, rng_m)
             strip = pts[graph.poly_dist(pts[:, :2], e['poly'])[0] <= c1_buf] if len(pts) else pts
-            rng = np.random.default_rng((cfg['seed'], int(fr['k']), int(e['edge'])))   # order-independent subsample
+            rng = np.random.default_rng((cfg['seed'], g_id, int(e['edge'])))   # order-independent subsample
             crop = strip if len(strip) <= c1_max else strip[np.sort(rng.choice(len(strip), c1_max, replace=False))]
             c1 = (crop - np.array([c[0], c[1], ground_z])).astype(np.float16)
             r = rows[e['split']]
@@ -172,14 +175,14 @@ def build(cfg, work=gnd_io.WORK):
             r['mask'].append([True, len(pts) >= f.get('lidar_min_points', 10), True])
             r['y'].append(e['label']); r['edge'].append(e['edge']); r['range_m'].append(rng_m)
             r['location'].append(blocks.index(tuple(e['block']))); r['map_age_y'].append(e['map_age_y'])
-            r['osm_tier'].append(e['tier']); r['frame'].append(int(fr['k'])); r['t'].append(float(fr['t_cam']))
+            r['osm_tier'].append(e['tier']); r['frame'].append(g_id); r['session'].append(ses); r['t'].append(float(fr['t_cam']))
             r['bearing_deg'].append(float(a['bearing_deg'])); r['hazard_kind'].append(KIND[e['hazard_kind']])
             r['cam_projected'].append(projected); r['c1'].append(c1); r['c1_n'].append(len(c1))
     timings['lidar_map_s'] = time.time() - t1
 
     dtypes = dict(x0=np.float32, x1=np.float32, x2=np.float32, mask=bool, y=np.int64, edge=np.int64,
                   range_m=np.float32, location=np.int64, map_age_y=np.float32, osm_tier=np.int64,
-                  frame=np.int64, t=np.float64, bearing_deg=np.float32, hazard_kind=np.int64, cam_projected=bool)
+                  frame=np.int64, session=np.int64, t=np.float64, bearing_deg=np.float32, hazard_kind=np.int64, cam_projected=bool)
     arrays, c1 = {}, {}
     for s in SPLITS:
         order = np.lexsort((-np.array(rows[s]['range_m']), np.array(rows[s]['edge'])))  # by edge, far->near
@@ -193,7 +196,7 @@ def build(cfg, work=gnd_io.WORK):
     meta = dict(views=VIEWS, input_dims=[arrays['train_x0'].shape[1], arrays['train_x1'].shape[1],
                                          arrays['train_x2'].shape[1]],
                 classes=cfg['labels']['classes'], splits=SPLITS, map_tags=graph.MAP_TAGS,
-                hazard_kind=KIND, counts={s: dict(rows=int(len(arrays[f'{s}_y'])),
+                hazard_kind=KIND, sessions=fr_all['names'], frame_id_stride=gnd_io.FRAME_ID_STRIDE, counts={s: dict(rows=int(len(arrays[f'{s}_y'])),
                                                    hazard_rows=int(arrays[f'{s}_y'].sum()),
                                                    edges=int(len(np.unique(arrays[f'{s}_edge']))),
                                                    hazard_edges=int(len(np.unique(
@@ -202,7 +205,9 @@ def build(cfg, work=gnd_io.WORK):
                 backbone='timm/vit_small_patch14_dinov2.lvd142m (frozen)',
                 params=dict(cam_height_m=cam_h, lidar_buffer_m=buf, c1_max_points=c1_max, c1_buffer_m=c1_buf, lidar_self_filter_m=self_r),
                 graph_report=g['report'], timings_s=timings,
-                sources={'graph.json': file_sha(work / 'graph.json'), 'frames.csv': file_sha(work / 'frames.csv'),
+                sources={'graph.json': file_sha(work / 'graph.json'),
+                         **{f'frames.csv:{n}': file_sha(ses['work'] / 'frames.csv')
+                            for n, ses in zip(fr_all['names'], gnd_io.sessions(cfg))},
                          'assoc.csv': file_sha(work / 'assoc.csv'),
                          'map_registration.json': file_sha(gnd_io.GND_CFG / 'map_registration.json'),
                          'osm': file_sha(gnd_io.ROOT / cfg['graph_build']['osm'])})

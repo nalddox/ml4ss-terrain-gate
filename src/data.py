@@ -10,7 +10,8 @@ Layout, same as ECE 532 A2 plus a mask and per-row context:
       {split}_location  int64   [N]        location id used for the by-location split
       {split}_map_age_y float32 [N]        age of the edge's map label in years (drives the map discount)
       {split}_osm_tier  int64   [N]        risk tier from OSM context before arrival (0 T0, 1 T1, 2 T2)
-      {split}_frame     int64   [N]        2 Hz frame index k (data/gnd/frames/<k>.jpg)
+      {split}_frame     int64   [N]        cached frame id = session * 10000 + 2 Hz slot k (<session work>/frames/<k>.jpg)
+      {split}_session   int64   [N]        recording session index (metadata 'sessions': 0 north, 1 south)
       {split}_t         float64 [N]        camera timestamp of the frame (Unix s)
       {split}_bearing_deg float32 [N]      bearing of the edge's closest point from the robot heading
       {split}_hazard_kind int64 [N]        0 none, 1 curb, 2 stairs (reporting only; the class is binary)
@@ -30,7 +31,7 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTEXT_KEYS = ('edge', 'range_m', 'location', 'map_age_y', 'osm_tier', 'frame', 't', 'bearing_deg', 'hazard_kind',
+CONTEXT_KEYS = ('edge', 'range_m', 'location', 'map_age_y', 'osm_tier', 'frame', 'session', 't', 'bearing_deg', 'hazard_kind',
                 'cam_projected')
 
 

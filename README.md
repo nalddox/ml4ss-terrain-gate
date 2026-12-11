@@ -5,7 +5,8 @@ route edge it fuses camera, LiDAR and map evidence into a calibrated opinion (be
 edge is traversable, and a fail-closed gate decides to **act**, **defer** (take a closer frame), or **repair**
 (drop the edge and replan). Every decision is written to a machine-readable receipt.
 
-Data: [GND](https://cs.gmu.edu/~xiao/Research/GND/) (CC0), UMD map 3 (McKeldin Mall), north session. Map
+Data: [GND](https://cs.gmu.edu/~xiao/Research/GND/) (CC0), UMD map 3 (McKeldin Mall), north and south sessions
+pooled into one edge graph (an edge seen on both drives is one edge with frames from both). Map
 prior: OpenStreetMap (ODbL, `data/osm/`).
 
 ## Setup (CPU only, no GPU or paid API)
@@ -29,7 +30,7 @@ python -m utilities.verification.validate --strict experiments/receipt.json
 
 **Evaluation protocol.** `config/cpu.yaml` uses 5-fold location cross-validation (`src/cv.py`). The 80 m location
 blocks are dealt into folds balanced by hazard count. Training and calibration edges within 3 m of a held-out block
-are dropped, so all 432 cached edges (63 hazard) are scored exactly once. `config/smoke.yaml` uses the cache's
+are dropped, so all 761 cached edges (86 hazard) are scored exactly once. `config/smoke.yaml` uses the cache's
 fixed train/cal/test split.
 
 Outputs go under `experiments/<smoke|cpu>/`:
@@ -45,11 +46,15 @@ Outputs go under `experiments/<smoke|cpu>/`:
 ## Rebuilding the cache from the bags (one-time, optional)
 
 This needs the GND bags `UMD_map3_1_mckeldin_north_chunk04..14.bag` and `UMD_map3.png` in
-`data/umd-north-campus/`, plus the SLAM release in `data/3_1_0822_mckeldin_north/`.
+`data/umd-north-campus/`, `UMD_map3_2_mckeldin_south_chunk04..13.bag` in `data/umd-south-campus/`, and the SLAM
+releases in `data/3_1_0822_mckeldin_north/` and `data/3_2_0822_mckeldin_south/` (paths in `data.sessions`).
+Poses are expressed in the north SLAM frame; the south session is mapped into it by the pinned rigid transform
+`config/gnd/south_to_north.json`.
 
 ```bash
-python -m src.build_cache --config config/cpu.yaml --stage extract   # bags -> data/gnd/ (2 Hz frames, scans, poses, GPS)
-python -m src.build_cache --config config/cpu.yaml --stage graph     # OSM edges, association, GND labels, split
+python -m src.build_cache --config config/cpu.yaml --stage extract --session north   # bags -> data/gnd/
+python -m src.build_cache --config config/cpu.yaml --stage extract --session south   # bags -> data/gnd_south/
+python -m src.build_cache --config config/cpu.yaml --stage graph     # OSM edges over both drives, association, labels, split
 HF_HUB_OFFLINE=1 python -m src.build_cache --config config/cpu.yaml --stage features   # frozen features -> data/cache/
 ```
 

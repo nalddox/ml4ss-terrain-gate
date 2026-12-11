@@ -1,0 +1,7 @@
+{
+ "description": "Rigid transform taking UMD map 3 south-session SLAM coordinates into the north-session SLAM frame (both sessions start at the SLAM origin): p_north = R(rot_deg) p_south + t. Applied to the full 4x4 SLAM poses (rotation about z).",
+ "rot_deg": 22.5,
+ "t": [0.5, -0.5, 0.0],
+ "check": "composed with map_registration.json, 100% of south SLAM positions land on walkway/stairs/road pixels of UMD_map3.png (north: 99.0%); -22.5 deg: 37.7%, 0 deg: 30.9%",
+ "method": "found 2026-11-29 by a rotation/offset search about the shared start; re-verified 2026-12-11"
+}

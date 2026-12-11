@@ -1,14 +1,17 @@
 """Bag -> cache adapter (layer 0 + layer 1). Needs the raw GND bags; run once, the grader does not.
 
-Stages (each reads the previous stage's outputs from data/gnd/):
-  extract   bags -> data/gnd/frames/<k>.jpg (raw camera), data/gnd/scans/<k>.npy (LiDAR xyz, sensor
-            frame, float32), data/gnd/frames.csv (one row per 1/rate_hz grid slot inside the SLAM
-            window, with interpolated poses), data/gnd/gps.csv (all fixes in the window).
-  graph     OSM -> edge graph in the SLAM frame, frame->edge association, labels, tiers, split
-            (src/graph.py).
+Stages (each reads the previous stage's outputs from the session work dirs, data/gnd/ and data/gnd_south/):
+  extract   one session's bags -> <work>/frames/<k>.jpg (raw camera), <work>/scans/<k>.npy (LiDAR xyz, sensor
+            frame, float32), <work>/frames.csv (one row per 1/rate_hz grid slot inside the SLAM window, with
+            poses interpolated and expressed in the reference (north) SLAM frame), <work>/gps.csv (all fixes in
+            the window).
+  graph     OSM -> one edge graph over every session's trajectory in the reference SLAM frame, frame->edge
+            association, labels, tiers, split (src/graph.py) -> data/gnd/.
   features  frozen camera / LiDAR / map features -> data/cache/ (src/features.py).
 
-  python -m src.build_cache --config config/cpu.yaml --stage extract [--limit-bags N]
+  python -m src.build_cache --config config/cpu.yaml --stage extract --session south [--limit-bags N]
+  python -m src.build_cache --config config/cpu.yaml --stage graph
+  python -m src.build_cache --config config/cpu.yaml --stage features
 """
 from __future__ import annotations
 
@@ -23,21 +26,15 @@ import yaml
 from src import gnd_io
 
 
-def parse_chunks(spec):
-    """'[chunk04..chunk14]' style config -> (4, 14)."""
-    s = spec[0] if isinstance(spec, list) else spec
-    a, b = str(s).replace('chunk', '').split('..')
-    return int(a), int(b)
-
-
-def extract(cfg, limit_bags=None, out=gnd_io.WORK):
+def extract(cfg, session, limit_bags=None):
     from PIL import Image
     from rosbags.highlevel import AnyReader
 
+    ses = {s['name']: s for s in gnd_io.sessions(cfg)}[session]
+    out = ses['work']
     rate = float(cfg['data']['rate_hz'])
-    first, last = parse_chunks(cfg['data']['bags'])
-    bags = gnd_io.bag_paths(first, last)[:limit_bags]
-    at, t0, t1 = gnd_io.pose_interpolator()
+    bags = gnd_io.bag_paths(*ses['chunks'], bag_dir=ses['bag_dir'])[:limit_bags]
+    at, t0, t1 = gnd_io.pose_interpolator(ses['slam_dir'], ses['to_ref'])
     max_range = float(cfg['data'].get('scan_max_range_m', 25.0))
     (out / 'frames').mkdir(parents=True, exist_ok=True)
     (out / 'scans').mkdir(parents=True, exist_ok=True)
@@ -102,11 +99,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='Build the GND cache from bags (one-time).')
     ap.add_argument('--config', default='config/cpu.yaml')
     ap.add_argument('--stage', choices=['extract', 'graph', 'features'], required=True)
+    ap.add_argument('--session', default=None, help='extract: session name from data.sessions (default: first)')
     ap.add_argument('--limit-bags', type=int, default=None)
     args = ap.parse_args(argv)
     cfg = yaml.safe_load(Path(args.config).read_text())
     if args.stage == 'extract':
-        extract(cfg, args.limit_bags)
+        extract(cfg, args.session or gnd_io.sessions(cfg)[0]['name'], args.limit_bags)
     elif args.stage == 'graph':
         from src import graph
         graph.build(cfg)

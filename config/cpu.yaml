@@ -4,10 +4,12 @@ seed: 0
 device: cpu
 threads: 4
 data:
-  campus: gnd_umd_map3_north
-  bags: [chunk04..chunk14]
-  heldout: {campus: gnd_gtown,
-            bags: [GTown2_chunk01]}
+  campus: gnd_umd_map3                # north + south sessions pooled into one edge graph (north SLAM frame)
+  sessions:                      # used only by src.build_cache; the first session is the reference frame
+    - {name: north, bag_dir: data/umd-north-campus, slam_dir: data/3_1_0822_mckeldin_north,
+       bags: [chunk04..chunk14], work: data/gnd}
+    - {name: south, bag_dir: data/umd-south-campus, slam_dir: data/3_2_0822_mckeldin_south,
+       bags: [chunk04..chunk13], work: data/gnd_south, to_ref: config/gnd/south_to_north.json}
   max_frames: null
   rate_hz: 2
   cache_dir: data/cache
