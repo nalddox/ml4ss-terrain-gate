@@ -18,11 +18,16 @@ import numpy as np
 import yaml
 
 from src.data import ROOT
+from src.metrics import COVERAGE
 from src.run import peak_rss_mb, run
 
-TASK_KEYS = ['ece', 'nll', 'auroc', 'hazard_f1', 'stale_auroc_conflict', 'stale_auroc_u']
+M_COVERAGE = COVERAGE.tolist()
+
+TASK_KEYS = ['ece', 'nll', 'auroc', 'auroc_stairs', 'auroc_curb', 'hazard_f1', 'aurc', 'stale_auroc_conflict',
+             'stale_auroc_u']
 POLICY_KEYS = ['false_admission', 'unnecessary_rejection', 'rejected_by_exhaustion', 'act_rate', 'mean_frames_used',
-               'median_decision_range_m', 'failure_detection', 'flipped_flagged_by_c2', 'invariant_violations']
+               'median_decision_range_m', 'failure_detection', 'flipped_flagged_by_c2', 'invariant_violations',
+               'checker_coverage', 'unnecessary_deferral']
 ROUTE_KEYS = ['repair_success', 'false_admission', 'handoff', 'assists_per_route', 'repairs_per_route', 'detour',
               'failed', 'i2_violations']
 
@@ -44,6 +49,21 @@ def aggregate(results):
         policy[cond] = {p: {k: agg([s['policy'][cond][p].get(k) for s in seeds]) for k in POLICY_KEYS
                             if any(k in s['policy'][cond][p] for s in seeds)}
                         for p in seeds[0]['policy'][cond]}
+    # curves: risk-coverage averaged over seeds; reliability bins pooled over seeds (count-weighted)
+    for cond in task:
+        for m in task[cond]:
+            rc = [s['task'][cond][m]['risk_coverage'] for s in seeds if 'risk_coverage' in s['task'][cond][m]]
+            if rc:
+                task[cond][m]['risk_coverage'] = dict(coverage=M_COVERAGE, risk=np.mean(rc, 0).tolist())
+            rel = [s['task'][cond][m]['reliability'] for s in seeds if 'reliability' in s['task'][cond][m]]
+            if rel:
+                bins = []
+                for b in range(len(rel[0])):
+                    n = sum(r[b]['count'] for r in rel)
+                    bins.append(dict(count=n, confidence=sum(r[b]['count'] * (r[b]['confidence'] or 0) for r in rel) / n
+                                     if n else None,
+                                     accuracy=sum(r[b]['count'] * (r[b]['accuracy'] or 0) for r in rel) / n if n else None))
+                task[cond][m]['reliability'] = bins
     # pooled false admission over seeds with its Wilson interval (edges x seeds)
     from src.metrics import wilson
     for cond in policy:
@@ -70,25 +90,29 @@ def fmt(a, digits=3):
 def tables(task, policy, results, route=None):
     lines = ['## Task performance (test rows; mean ± std over seeds)', '']
     for cond, methods in task.items():
-        lines += [f'**Condition: {cond}**', '', '| method | ECE | NLL | AUROC | hazard F1 | stale AUROC (K) | stale AUROC (u) |',
-                  '|---|---|---|---|---|---|---|']
+        lines += [f'**Condition: {cond}**', '', '| method | ECE | NLL | AUROC | AUROC stairs | AUROC curb | hazard F1 | '
+                  'AURC | stale AUROC (K) | stale AUROC (u) |', '|---|---|---|---|---|---|---|---|---|---|']
         for m, r in methods.items():
             lines.append(f'| {m} | {fmt(r.get("ece"))} | {fmt(r.get("nll"))} | {fmt(r.get("auroc"))} | '
-                         f'{fmt(r.get("hazard_f1"))} | {fmt(r.get("stale_auroc_conflict"))} | {fmt(r.get("stale_auroc_u"))} |')
+                         f'{fmt(r.get("auroc_stairs"))} | {fmt(r.get("auroc_curb"))} | {fmt(r.get("hazard_f1"))} | '
+                         f'{fmt(r.get("aurc"))} | {fmt(r.get("stale_auroc_conflict"))} | {fmt(r.get("stale_auroc_u"))} |')
         lines.append('')
     lines += ['## Policy behaviour (test edges; mean ± std over seeds)', '']
     for cond, pols in policy.items():
         lines += [f'**Condition: {cond}**', '',
                   '| policy | false admission | pooled FA [Wilson 95%] | unnecessary rejection | (by exhaustion) | '
-                  'act rate | frames used | decision range m | failure detection | flagged by C2 | I1 violations |',
-                  '|---|---|---|---|---|---|---|---|---|---|---|']
+                  'unnecessary deferral | act rate | frames used | decision range m | checker coverage | '
+                  'failure detection | flagged by C2 | I1 violations |',
+                  '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
         for p, r in pols.items():
             fa = r['false_admission_pooled']
             lines.append(f'| {p} | {fmt(r.get("false_admission"))} | {fa["k"]}/{fa["n"]} '
                          f'[{fa["wilson95"][0]:.3f}, {fa["wilson95"][1]:.3f}] | '
                          f'{fmt(r.get("unnecessary_rejection"))} | {fmt(r.get("rejected_by_exhaustion"))} | '
+                         f'{fmt(r.get("unnecessary_deferral"))} | '
                          f'{fmt(r.get("act_rate"))} | {fmt(r.get("mean_frames_used"), 2)} | '
-                         f'{fmt(r.get("median_decision_range_m"), 1)} | {fmt(r.get("failure_detection"))} | '
+                         f'{fmt(r.get("median_decision_range_m"), 1)} | {fmt(r.get("checker_coverage"))} | '
+                         f'{fmt(r.get("failure_detection"))} | '
                          f'{fmt(r.get("flipped_flagged_by_c2"))} | {fmt(r.get("invariant_violations"), 0)} |')
         lines.append('')
     attr = next(iter(results['seeds'].values())).get('attribution')

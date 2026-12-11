@@ -444,7 +444,8 @@ def run(cfg, cfg_path, device='cpu'):
         seed_res = dict(gate=gate_info, task={}, policy={}, route={})
         for cond, v in views.items():
             with timer.stage('evaluate'):
-                seed_res['task'][cond] = {n: M.task_metrics(p['probs'], yy) for n, p in v['pred'].items()}
+                seed_res['task'][cond] = {n: M.task_metrics(p['probs'], yy, v['ctx'].get('hazard_kind'))
+                                          for n, p in v['pred'].items()}
                 if 'flipped' in v['ctx']:            # can the method's conflict / uncertainty flag stale map rows?
                     for n, p in v['pred'].items():
                         for key in ('conflict', 'u'):
