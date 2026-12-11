@@ -33,8 +33,9 @@ contain stairs or a curb. For each edge the robot fuses camera, LiDAR and map ev
 no admissible route remains it hands off to an operator. The proposed fusion discounts the map by label age,
 accumulates evidence over the approach, and keeps view conflict as uncertainty. On \NEdges{} edges (\NHaz{} hazards)
 from two real campus drives, scored by 5-fold location cross-validation, it admits \FAProposedStale{} of \NHazSeeds{}
-hazard-edge decisions under a stale map (TMC \citep{han2023}: \FATMCStale) and \FAProposedAdv{} under adversarial
-camera evidence (TMC: \FATMCAdv). Every decision is written to a strictly valid receipt with counterfactual
+hazard-edge decisions under a stale map (TMC \citep{han2023}: \FATMCStale; calibrated TMC: \FATMCCalStale) and
+\FAProposedAdv{} under adversarial camera evidence (TMC: \FATMCAdv; calibrated: \FATMCCalAdv). Calibrated TMC remains
+the better row-level classifier; the gain is in the gate. Every decision is written to a strictly valid receipt with counterfactual
 attributions; the CPU baseline runs in \WallMin{} minutes.
 \end{abstract}
 
@@ -224,16 +225,21 @@ calibrated TMC do not.}
 
 \subsection{Task performance}
 Table~\ref{tab:task}. Calibration: TMC's evidence saturates (ECE \ECETMCClean); the evidence temperature brings the
-calibrated TMC and the proposed fusion to 0.016--0.026. The proposed fusion has the best stairs AUROC
-(\StairsProposed{} vs \StairsTMC) but a weaker curb AUROC: the age-discounted map adds little
-for curbs, which OSM rarely tags. Under the stale map, uncertainty flags flipped rows only modestly (AUROC
+calibrated TMC and the proposed fusion to 0.016--0.026. \textbf{Calibrated TMC is the best classifier}: lowest ECE
+(\ECETMCCalClean), highest AUROC (\AUROCTMCCalClean{} vs \AUROCProposedClean{} for the proposed fusion) and lowest
+AURC on clean rows, and it stays ahead on the stale map and the adversarial camera. The proposed fusion has the best
+stairs AUROC (\StairsProposed{} vs \StairsTMCCal{} calibrated, \StairsTMC{} TMC) but a weaker curb AUROC
+(\CurbProposed{} vs \CurbTMCCal): the age-discounted map adds little for curbs, which OSM rarely tags. Under the stale map, uncertainty flags flipped rows only modestly (AUROC
 $\approx0.64$); the gain shows up in the gate, not in row-level AUROC.
 
 \subsection{Policy behaviour}
 Table~\ref{tab:policy}, Fig.~\ref{fig:frontier}. On clean data TMC is the most conservative gate (\FATMCClean{}/430
 admitted, UR \URTMCClean); the proposed gate admits more hazards (\FAProposedClean) but rejects fewer traversable
-edges (UR \URProposedClean). Under the stale map it admits \FAProposedStale{} vs \FATMCStale{} for TMC, and under the
-adversarial camera \FAProposedAdv{} vs \FATMCAdv{} (veto: \FAVetoAdv), because the discounted map and the
+edges (UR \URProposedClean). Calibrated TMC admits \FATMCCalClean{} (UR \URTMCCalClean). Under the stale map the proposed gate
+admits \FAProposedStale{} vs \FATMCStale{} for TMC and \FATMCCalStale{} for calibrated TMC, and under the adversarial
+camera \FAProposedAdv{} vs \FATMCAdv{} and \FATMCCalAdv{} (veto: \FAVetoAdv). The adversarial gap is well outside
+the Wilson intervals; the stale-map gap to calibrated TMC is not (intervals overlap slightly, and pooling seeds over
+the same edges makes them optimistic). The gate does better than the classifier metrics suggest because the discounted map and the
 accumulated LiDAR evidence keep it from trusting a single corrupted source. The age discount is the component that
 matters most under attack (removing it: 53 admitted). Removing accumulation lowers clean admissions (4) but raises them
 under attack (32) and rejects more. The Dempster ablation is slightly better than Yager here (5 and 21), so (d) is not
@@ -256,7 +262,7 @@ assists per route (asst.). Stale routes (map plan crosses a hazard): \StaleRoute
 
 \subsection{Repair and handoff}
 Table~\ref{tab:routes}. B0 reaches the goal on stale routes only by crossing the hazard. With the proposed gate,
-\RouteFAProposedAdv{} of routes cross a hazard under the adversarial condition (TMC: \RouteFATMCAdv). The cost of
+\RouteFAProposedAdv{} of routes cross a hazard under the adversarial condition (TMC: \RouteFATMCAdv; calibrated: \RouteFATMCCalAdv). The cost of
 fail-closed rejection is visible at route level: the observed graph is nearly a tree, so \RouteHandoff{} of routes
 need a handoff, with 13--39 operator-confirmed edges each; the proposed gate needs about half the assists of TMC on
 clean data.
@@ -296,8 +302,8 @@ evaluator on stored results takes seconds (Appendix~\ref{app:repro}). No GPU, AP
 \end{itemize}
 
 \textbf{Conclusion.} Treating the map as an age-discounted, never-dogmatic view and accumulating sensor evidence
-over the approach makes an evidential gate robust to stale maps and corrupted camera evidence where TMC is not,
-at the cost of many deferrals that a stronger geometric checker would need to recover.
+over the approach makes an evidential gate robust to stale maps and corrupted camera evidence where TMC and
+calibrated TMC are not, although calibrated TMC remains the better classifier on row-level metrics. This comes at the cost of many deferrals that a stronger geometric checker would need to recover.
 
 \small
 \bibliographystyle{plainnat}

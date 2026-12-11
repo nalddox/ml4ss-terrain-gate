@@ -335,20 +335,20 @@ def column2(slide, H):
 def column3(slide, H):
     x = COLS[2] + PAD
     y = add_header(slide, H, 2, TOP, 'RESULTS: FALSE ADMISSION')
-    for i, (v, lab) in enumerate([(f"{N['FAProposedStale']} vs {N['FATMCStale']}", 'stale map'),
-                                  (f"{N['FAProposedAdv']} vs {N['FATMCAdv']}", 'adversarial')]):
-        stat(slide, x + i * W / 2, y, W / 2, v, f'hazard edges admitted, {lab}\n(proposed vs TMC, of {N["NHazSeeds"]})',
+    for i, (v, lab) in enumerate([(f"{N['FAProposedStale']} vs {N['FATMCCalStale']}", 'stale map'),
+                                  (f"{N['FAProposedAdv']} vs {N['FATMCCalAdv']}", 'adversarial')]):
+        stat(slide, x + i * W / 2, y, W / 2, v, f'hazard edges admitted, {lab}\n(proposed vs calibrated TMC, of {N["NHazSeeds"]})',
              f'Stat FA {lab}')
     y = picture(slide, FIG / 'poster_policy_frontier.png', x, y + 3.0, W,
                 'False admission against unnecessary rejection for each gate policy under stale map and '
                 'adversarial conditions; the proposed gate has the lowest false admission among the main methods.')
     y = textbox(slide, x, y, W, None, [
         f'- **Routes** (200 simulated, adversarial): route false admission **{N["RouteFAProposedAdv"]}** '
-        f'proposed vs **{N["RouteFATMCAdv"]}** TMC',
+        f'proposed vs **{N["RouteFATMCCalAdv"]}** calibrated TMC',
         f'- **Cost:** unnecessary rejection stays high (0.67–0.84); {int(float(N["RouteHandoff"]) * 100)}% of '
         'routes need an operator',
     ], name='Route text').bottom_in
-    y = add_header(slide, H, 2, y + 0.6, 'WHY THIS DECISION? (A3)')
+    y = add_header(slide, H, 2, y + 0.25, 'WHY THIS DECISION? (A3)')
     box(slide, x, y + 0.05, W, 2.9, [
         'Edge 246: stairs, stale map says “walkway”',
         'Rejected (repair) because of **{LiDAR}**: had LiDAR reported the edge clear, the gate would have '
@@ -357,13 +357,14 @@ def column3(slide, H):
     y = textbox(slide, x, y + 3.1, W, None, [
         'Smallest counterfactual source sets that flip each decision. The **map** is the most common blocker '
         '(74% of clean rejections); C2 is never decisive alone.'], size=28, name='A3 text').bottom_in
-    y = add_header(slide, H, 2, y + 0.6, 'LIMITATIONS')
+    y = add_header(slide, H, 2, y + 0.25, 'LIMITATIONS')
     y = textbox(slide, x, y, W, None, [
         '- C1 is weak: fails on 11% of hazard vs 9% of traversable rows',
         '- One campus; Georgetown held out as future work',
-        '- Calibrated TMC is the better classifier on clean data',
+        '- Calibrated TMC is the better classifier (ECE, AUROC); the gain is in the gate',
+        '- Stale-map gap to calibrated TMC is within overlapping intervals',
     ], size=28, name='Limitations', after=4).bottom_in
-    y = add_header(slide, H, 2, y + 0.6, 'REFERENCES')
+    y = add_header(slide, H, 2, y + 0.25, 'REFERENCES')
     textbox(slide, x, y, W, None, [
         'Han et al., Trusted multi-view classification with dynamic evidential fusion, TPAMI 2023 · '
         'Liang et al., GND: Global Navigation Dataset, ICRA 2025 · Yager, On the Dempster-Shafer framework '
