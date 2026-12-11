@@ -1,0 +1,312 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[font=small,skip=3pt]{caption}
+\usepackage{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\columnsep}{18pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\parskip}{2pt}
+\newcommand{\cl}[1]{\texttt{#1}}
+\input{tables/numbers}
+
+\title{\vspace{-8mm}\textbf{Evidential Fusion for Calibrated Edge Traversability\\on a Wheeled Delivery Robot}}
+\author{Jeff Barner \quad ECE 532, Fall 2026 \quad \url{https://github.com/nalddox/ml4ss-terrain-gate}}
+\date{\vspace{-6mm}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A sidewalk delivery robot follows a route planned on a map, but maps go stale: an edge mapped as a walkway may
+contain stairs or a curb. For each edge the robot fuses camera, LiDAR and map evidence into a subjective-logic opinion
+(belief and uncertainty), and a fail-closed gate admits the edge, defers to a closer frame, or repairs the route; when
+no admissible route remains it hands off to an operator. The proposed fusion discounts the map by label age,
+accumulates evidence over the approach, and keeps view conflict as uncertainty. On \NEdges{} edges (\NHaz{} hazards)
+from two real campus drives, scored by 5-fold location cross-validation, it admits \FAProposedStale{} of \NHazSeeds{}
+hazard-edge decisions under a stale map (TMC \citep{han2023}: \FATMCStale) and \FAProposedAdv{} under adversarial
+camera evidence (TMC: \FATMCAdv). Every decision is written to a strictly valid receipt with counterfactual
+attributions; the CPU baseline runs in \WallMin{} minutes.
+\end{abstract}
+
+% ------------------------------------------------------------------------------------------------
+\section{Problem and Decision Boundary}
+
+The robot follows a node-edge route over campus walkways planned on OpenStreetMap \citep{osm}. For each edge $e$
+on the route it must decide, before committing, whether $e$ is traversable for a wheeled robot:
+\begin{itemize}
+	\item \textbf{Act}: traverse $e$. \textbf{Defer}: an obligation is unresolved and closer frames remain; take the next one.
+	\item \textbf{Repair}: $e$ is not admitted; remove it, record a map patch, replan.
+	\item \textbf{Handoff}: no admissible route remains; ask an operator.
+\end{itemize}
+Admitting stairs or a curb is the costly error, a false rejection costs a detour, so the gate fails closed.
+Classes are binary, \{traversable, hazard\}, with hazard = GND ``stairs or curb'': both mean reroute.
+
+\textbf{Contribution.} Perception is out of scope (views are frozen, cached features). The contribution is the
+\emph{fusion} of per-view evidence into a calibrated edge opinion, and its use by a typed, fail-closed gate:
+(a) the map is a view whose reliability decays with label age and is never dogmatic; (b) sensor evidence
+accumulates over the approach; (c) conflict is kept as uncertainty (Yager) rather than renormalized away
+(Dempster, as in TMC), since a stale map conflicts with the sensors by construction.
+
+% ------------------------------------------------------------------------------------------------
+\section{Data and Evidence (A1 interface)}
+
+\textbf{Data.} GND \citep{liang2025} (CC0): a Clearpath Jackal on the UMD McKeldin Mall campus, two sessions
+(north, 2{,}872 frames; south, 2{,}640 frames, at 2\,Hz) with an RGB camera, a 3D LiDAR and SLAM poses. The south
+SLAM frame is mapped into the north frame by a pinned rigid transform (100\% of south poses land on drivable map
+pixels). OSM footways within 15\,m of either trajectory are cut into edges of at most 10\,m; one joint graph covers
+both drives, so an edge seen twice is one edge with frames from both. A frame observes an edge within 12\,m and
+$\pm50^\circ$ of the heading. \NEdges{} edges are observed (\NRows{} edge-frame rows).
+
+\textbf{Labels} come from the GND traversability map (registered to SLAM): an edge is a hazard if its centreline
+touches the yellow class; edges the robot drove along are traversable. \NHaz{} hazard edges (45 stairs, 41 curbs).
+
+\textbf{Views} (frozen; \cl{src/features.py}): \emph{camera}, DINOv2 ViT-S/14 \citep{oquab2024dinov} patch tokens
+pooled around the edge's projected point (nominal extrinsic; CLS if off-image); \emph{LiDAR}, a 26-d height-step
+descriptor of the edge footprint; \emph{map}, the OSM tag one-hot plus kerb flags, with the label's age in years
+from the OSM edit timestamp as of the drive date.
+
+\textbf{Protocol.} 5-fold location cross-validation over 80\,m blocks (folds balanced by hazard count): fold $f$
+tests on its blocks, calibrates on fold $f{+}1$, trains on the rest; training and calibration edges within 3\,m of a
+held-out block are dropped. Every edge is scored once per seed; 5 seeds give \NHazSeeds{} hazard-edge decisions per
+condition.
+
+% ------------------------------------------------------------------------------------------------
+\section{Fusion (A2 interface)}
+
+Each sensor view $m$ has a small evidential head \citep{sensoy2018} trained with the annealed-KL evidential loss and
+modality dropout. Evidence $\mathbf{e}\ge 0$ gives the opinion $b_k=e_k/S$, $u=2/S$, $S=\sum_k(e_k+1)$.
+Two opinions combine as
+\begin{equation*}
+\mathbf{b}=\mathbf{b}^1\!\odot\mathbf{b}^2+\mathbf{b}^1u^2+\mathbf{b}^2u^1,\quad
+K=\textstyle\sum_{i\neq j}b^1_ib^2_j,
+\end{equation*}
+followed by Dempster (divide by $1-K$; TMC) or Yager ($u=u^1u^2+K$, \citealp{yager1987}).
+The proposed fusion (\cl{src/temporal.py}):
+\begin{enumerate}[label=(\alph*)]
+	\item \textbf{Age-discounted map.} The tag gives $\mathbf{b}=(1,0)$, $(0,1)$ for steps or raised kerbs, or vacuous;
+	then $\mathbf{b}'=r\mathbf{b}$, $u'=1-r(1-u)$, $r=r_{\max}e^{-\text{age}/\tau_a}$, $r_{\max}<1$. Age adds
+	uncertainty, never hazard belief, and the map is never dogmatic.
+	\item \textbf{Evidence temperature} $e/T_m$ per sensor view, against TMC's evidence saturation ($u\to0$).
+	\item \textbf{Accumulation over the approach}: frame $i$'s sensor evidence is
+	$\lambda\sum_{j:\,r_j\ge r_i}w(r_j)\mathbf{e}_j$ over the edge's frames so far (far to near); the map is combined once.
+	\item \textbf{Conflict kept} (Yager); the reported $K$ is the larger of camera--LiDAR and sensor--map conflict.
+\end{enumerate}
+$T_m$, $r_{\max}$, $\tau_a$, $\lambda$, $\rho$ are fitted per fold on calibration rows by NLL. Ablations remove (a), (c)
+or (d). Baselines: map prior, single views, early/late/attention fusion, fixed Dempster--Shafer masses
+\citep{valente2018}, TMC and TMC with fitted temperatures. The A2 interface is the calibrated opinion
+$(\mathbf{b},u,K)$ plus the conformal threshold below.
+
+% ------------------------------------------------------------------------------------------------
+\section{Claims, Obligations, Checkers, Gate}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=1.6mm]},
+	box/.style={draw, rounded corners=1pt, align=center, inner sep=2pt, minimum height=6mm},
+	node distance=2.5mm and 5mm]
+	\node[box] (cam) {Camera\\DINOv2};
+	\node[box, below=1mm of cam] (lid) {LiDAR\\descriptor};
+	\node[box, below=1mm of lid] (map) {Map (OSM)\\tag, age};
+	\node[box, right=of lid, minimum height=17mm] (fus) {Proposed fusion\\(a) age discount\\(b) temperature\\(c) accumulation\\(d) Yager\\$\to(\mathbf{b},u,K)$};
+	\node[box, right=of fus, minimum height=17mm] (gate) {Tiered gate\\O1 C2: $K<\kappa$\\O2 C1: step $<5$\,cm\\O3 $b_{\text{trav}}\ge\tau$, $u\le\tau_u$\\O4 provenance};
+	\node[box, below=2mm of fus] (c1) {C1 raw LiDAR\\RANSAC step};
+	\node[box, right=of gate, minimum height=17mm] (route) {Route\\Act: traverse\\Defer: next frame\\Repair: replan\\Handoff: operator};
+	\node[box, right=of route, minimum height=17mm] (rec) {Receipt\\claims, obligations,\\checkers, gates,\\A3 attributions};
+	\draw[->] (cam.east) -- (fus.west |- cam.east);
+	\draw[->] (lid) -- (fus);
+	\draw[->] (map.east) -- (fus.west |- map.east);
+	\draw[->] (fus) -- (gate);
+	\draw[->] (lid.south) |- (c1.west);
+	\draw[->] (c1.east) -| (gate.south);
+	\draw[->] (gate) -- (route);
+	\draw[->] (route) -- (rec);
+	\draw[->, dashed] (gate.north) |- ++(0,4mm) -| node[pos=0.25, above]{A3: rerun under source interventions} (rec.north);
+\end{tikzpicture}
+\caption{Pipeline. Views are frozen features; only the evidential heads and fusion parameters are fitted. Every
+decision, its evidence and its counterfactual attribution are written to the receipt.}
+\label{fig:pipeline}
+\end{figure*}
+
+\textbf{Typed claims and risk tiers.} One \emph{fusion} claim per edge and condition: ``edge $e$ is traversable'',
+with the fused opinion at the decision frame as confidence and, as evidence, every per-view observation on the
+frames consumed plus the raw LiDAR crops, each resolving to a hashed cache array. Tiers are set from OSM context
+before arrival: T0 interior walkway; T1 crossing or within 2\,m of a road (likely curb); T2 within 5\,m of mapped
+steps or kerbs. An edge escalates to T2 once its hazard belief reaches $\beta=0.3$.
+
+\textbf{Obligations} (per frame): O1 C2 passes; O2 (T1+) C1 passes, and for T2 on two frames at ranges $\ge1$\,m apart;
+O3 $b_{\text{trav}}\ge\tau$ and $u\le\tau_u=0.2$; O4 every evidence id resolves to a hashed artifact.
+
+\textbf{Two independent checkers.} \textbf{C1} (deterministic, \cl{src/checkers.py}) fits a RANSAC ground plane to the
+raw LiDAR strip around the edge and measures the along-track step in the robot's corridor; FAIL if $\ge5$\,cm.
+\textbf{C2} (statistical) flags $K\ge\kappa$, with $\kappa$ the 95th percentile of $K$ on calibration traversable
+rows. C1 reads raw points and no learned output; C2 reads only opinions. They share the LiDAR sensor (a limitation).
+
+\textbf{Gate} (\cl{src/gate.py}). On each frame, far to near: \emph{Repair} if $b_{\text{haz}}\ge0.5$ or C1 FAILs on two
+frames $\ge1$\,m apart; \emph{Act} if O1--O3 hold; else \emph{Defer}. When frames run out the edge is not admitted
+(fail-closed). $\tau$ is an edge-level split-conformal bound \citep{Angelopoulos2021} on calibration hazard edges for
+false admission $\alpha=0.01$; with 16--19 calibration hazards per fold the smallest certifiable $\alpha$ is
+\AlphaMin--\AlphaMax, so $\tau$ falls back to just above the highest calibration hazard score.
+
+\textbf{Invariants.} I1: no Act unless every obligation of the (escalated) tier holds at that frame. I2 (route): no
+edge is traversed without an Act or an operator confirmation. Both are tested on random sequences and audited in
+every run: 0 violations in all conditions.
+
+\textbf{Repair and handoff} (\cl{src/route.py}). Routes run on a graph of the scored edges (\RouteNodes{} nodes,
+\RouteArcs{} arcs; the \RouteExcluded{} edges without frames cannot be admitted and are excluded). For \RoutePairs{}
+seeded start--goal pairs $\ge100$\,m apart, the robot follows the map plan and consumes each edge's out-of-fold
+decision on entering it; Repair removes the edge and replans. When no admissible route remains it hands off: a
+simulated operator (correct, from the GND label) confirms removed edges on the shortest remaining map route.
+\emph{Repair success} = goal reached using only traversable edges.
+
+\textbf{Receipt.} \cl{experiments/receipt.json} (course schema, \cl{validate --strict}): per edge and condition, the
+fusion claim, obligations O1--O4 with their checker results, the gate, a bounded warrant and the A3 claim; per route,
+a protocol claim with obligations R1 (I2) and R2 (goal reached). Unwarranted claims are listed explicitly, e.g.\
+real-world safety, other campuses, hazards other than stairs and curbs, physical causation.
+
+% ------------------------------------------------------------------------------------------------
+\section{Counterfactual Attribution (A3 interface)}
+
+For each decision of the receipt policy, the gate is rerun under interventions on all 32 subsets of the sources
+\{camera, LiDAR, map, C1, C2\}, with thresholds fixed (\cl{src/attribution.py}). For an admitted edge, views are
+\emph{removed} (masked inside the fitted fusion); for a not-admitted edge, sources \emph{report the edge clear}
+(sensor view: confident traversable evidence, the 95th percentile on calibration; map: a fresh walkway label; C1/C2
+waived). The attribution is the smallest subsets that flip the decision, emitted as a typed
+\emph{counterfactual} claim (``not admitted because of \{map\}''), or as \emph{deferred} when no intervention flips it.
+Each carries a consistency check: intervening on nothing reproduces the decision (it does for all decisions). These
+are counterfactuals through the model, not physical causes.
+
+% ------------------------------------------------------------------------------------------------
+\section{Evaluation}
+
+\textbf{Conditions} (\cl{src/corruption.py}, seeded): \emph{stale map}, every hazard edge's map entry rewritten as a
+footway (tier to T0) and every label aged 8\,years (ageing only flipped edges would leak the label); \emph{adversarial},
+stale map plus each hazard row's camera feature replaced by a traversable row's at similar range, the feature-level
+form of a flat-sidewalk crop; \emph{missing LiDAR}, the LiDAR view lost on a label-independent half of the rows
+(C1 then UNRESOLVED). Note that the clean OSM map is already stale: the map-only route B0 admits \FABZeroClean{} of
+hazard edges, mostly unmapped curbs.
+
+\textbf{Policies}: B0 map only; B2 veto (reject if any view or C1 objects); B3a gate on TMC; B3b gate on the proposed
+opinion. Task performance (rows) and policy behaviour (edges, routes) are reported separately.
+
+\begin{table*}[t]
+\centering\small
+\input{tables/task.tex}
+\caption{Task performance on test rows (mean of 5 seeds; standard deviations in \cl{experiments/cpu/tables.md}).
+AUROC for stairs and curbs is each against traversable rows; AURC is the area under the risk--coverage curve; stale
+($u$) is the AUROC of the fused uncertainty for rows of flipped edges. Best per column in bold.}
+\label{tab:task}
+\vspace{2mm}
+\input{tables/policy.tex}
+\caption{Policy behaviour on edges. FA: hazard edges admitted, of \NHazSeeds{} (86 edges $\times$ 5 seeds); UR:
+unnecessary rejection (traversable edges not admitted); cov.: checker coverage (required obligations resolved at the
+decision frame); range: median distance in m at a confident decision. I1 violations: 0 everywhere.}
+\label{tab:policy}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../analysis/figures/policy_frontier.pdf}
+\caption{False admission (pooled over seeds, Wilson 95\% \citep{wilson1927}) against unnecessary rejection. Lower
+left is better. Under the stale map and adversarial camera, the proposed gate keeps false admission low while TMC and
+calibrated TMC do not.}
+\label{fig:frontier}
+\end{figure*}
+
+\subsection{Task performance}
+Table~\ref{tab:task}. Calibration: TMC's evidence saturates (ECE \ECETMCClean); the evidence temperature brings the
+calibrated TMC and the proposed fusion to 0.016--0.026. The proposed fusion has the best stairs AUROC
+(\StairsProposed{} vs \StairsTMC) but a weaker curb AUROC: the age-discounted map adds little
+for curbs, which OSM rarely tags. Under the stale map, uncertainty flags flipped rows only modestly (AUROC
+$\approx0.64$); the gain shows up in the gate, not in row-level AUROC.
+
+\subsection{Policy behaviour}
+Table~\ref{tab:policy}, Fig.~\ref{fig:frontier}. On clean data TMC is the most conservative gate (\FATMCClean{}/430
+admitted, UR \URTMCClean); the proposed gate admits more hazards (\FAProposedClean) but rejects fewer traversable
+edges (UR \URProposedClean). Under the stale map it admits \FAProposedStale{} vs \FATMCStale{} for TMC, and under the
+adversarial camera \FAProposedAdv{} vs \FATMCAdv{} (veto: \FAVetoAdv), because the discounted map and the
+accumulated LiDAR evidence keep it from trusting a single corrupted source. The age discount is the component that
+matters most under attack (removing it: 53 admitted). Removing accumulation lowers clean admissions (4) but raises them
+under attack (32) and rejects more. The Dempster ablation is slightly better than Yager here (5 and 21), so (d) is not
+supported by these data. Missing LiDAR degrades every B3 gate toward
+rejection, not admission: their false admission stays $\le10/430$ (veto: 69).
+
+All B3 gates reject many traversable edges (UR 0.65--0.91), mostly (\ExhaustProposedClean{} of traversable edges for
+the proposed gate) because the approach ended before every obligation held. C1 resolves only \Cresolved{} of rows
+(\CresolvedNear{} within 5\,m) and separates the classes weakly (FAIL on \Cone{} of hazard vs \Ctrav{} of
+traversable rows), so T1/T2 edges often run out of frames.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\input{tables/routes.tex}
+\caption{Routes (\RoutePairs{} pairs, mean of 5 seeds): repair success, routes that traversed a hazard (FA), operator
+assists per route (asst.). Stale routes (map plan crosses a hazard): \StaleRoutesClean{} clean, \StaleRoutesFlip{} stale.}
+\label{tab:routes}
+\end{table}
+
+\subsection{Repair and handoff}
+Table~\ref{tab:routes}. B0 reaches the goal on stale routes only by crossing the hazard. With the proposed gate,
+\RouteFAProposedAdv{} of routes cross a hazard under the adversarial condition (TMC: \RouteFATMCAdv). The cost of
+fail-closed rejection is visible at route level: the observed graph is nearly a tree, so \RouteHandoff{} of routes
+need a handoff, with 13--39 operator-confirmed edges each; the proposed gate needs about half the assists of TMC on
+clean data.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\input{tables/attribution.tex}
+\caption{A3: share of decisions whose minimal flipping set contains each source (seed 0, receipt policy).}
+\label{tab:a3}
+\end{table}
+
+\subsection{Attribution}
+Table~\ref{tab:a3}. 94--96\% of rejections are attributable, 58--65\% to a single source; the map is the most common
+(74\% clean, 87\% adversarial): an aged or flipped label leaves too much uncertainty to act. C2 is never the deciding
+source. Admissions need every view: removing any one withholds the edge. Removal alone could not explain rejections
+(99\% unattributable, since removing an objecting view only adds uncertainty), which is why rejections use the
+report-clear intervention.
+
+\textbf{Runtime and memory.} The full CPU run (training 5 folds $\times$ 5 seeds, gating 8 policies $\times$ 4
+conditions, routes, attribution, receipt) takes \WallMin{} minutes on 4 threads with a \PeakGB\,GB peak (fresh clone, offline); the
+evaluator on stored results takes seconds (Appendix~\ref{app:repro}). No GPU, API or network is used.
+
+% ------------------------------------------------------------------------------------------------
+\section{Discussion and Limitations}
+\begin{itemize}
+	\item \textbf{Small $n$.} 86 hazard edges limit the conformal bound to $\alpha\approx0.05$ per fold; the 1\% target
+	is not certifiable, and pooled rates have wide intervals.
+	\item \textbf{Conservatism.} The gate rejects most traversable edges, mainly through C1 coverage and the T2
+	two-frame rule; at route level this becomes operator assists. A better C1 (an incline/stair-plane detector) was
+	planned and cut for time.
+	\item \textbf{Replay.} Decisions come from cached approaches, so they do not depend on route direction; the operator
+	is simulated from labels. Labels inherit $\sim$1\,m map registration slack.
+	\item \textbf{Single campus.} North and south drives are pooled, not a shift test; the proposal's Georgetown
+	held-out set was dropped. No cross-campus claim is made.
+	\item \textbf{Shared sensor.} C1 and the LiDAR view share the sensor, so a LiDAR fault can affect both.
+\end{itemize}
+
+\textbf{Conclusion.} Treating the map as an age-discounted, never-dogmatic view and accumulating sensor evidence
+over the approach makes an evidential gate robust to stale maps and corrupted camera evidence where TMC is not,
+at the cost of many deferrals that a stronger geometric checker would need to recover.
+
+\small
+\bibliographystyle{plainnat}
+\bibliography{../ref/ref}
+
+\onecolumn
+\appendix
+\section{Reproducibility}\label{app:repro}
+\normalsize
+\input{repro.tex}
+
+\end{document}

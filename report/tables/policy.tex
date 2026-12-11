@@ -1,0 +1,16 @@
+\begin{tabular}{@{}lrrrrrrrrcc@{}}
+\toprule
+ & \multicolumn{2}{c}{Clean} & \multicolumn{2}{c}{Stale map} & \multicolumn{2}{c}{Adversarial} & \multicolumn{2}{c}{Missing LiDAR} & \multicolumn{2}{c}{Clean} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Policy & FA & UR & FA & UR & FA & UR & FA & UR & cov. & range \\
+\midrule
+B0 map only & 290 & 0.03 & 430 & 0.03 & 430 & 0.03 & 290 & 0.03 & -- & -- \\
+B2 veto & 67 & 0.52 & 92 & 0.52 & 103 & 0.52 & 69 & 0.53 & -- & 5.7 \\
+B3a TMC & 5 & 0.79 & 25 & 0.79 & 72 & 0.79 & 1 & 0.84 & 0.52 & 4.1 \\
+B3a TMC, cal. & 15 & 0.82 & 19 & 0.82 & 71 & 0.82 & 10 & 0.85 & 0.53 & 2.7 \\
+\textbf{B3b proposed} & 17 & 0.67 & 7 & 0.84 & 26 & 0.84 & 2 & 0.82 & 0.59 & 2.2 \\
+\quad $-$age & 14 & 0.65 & 22 & 0.65 & 53 & 0.65 & 2 & 0.81 & 0.61 & 1.9 \\
+\quad $-$temporal & 4 & 0.79 & 11 & 0.91 & 32 & 0.91 & 1 & 0.83 & 0.54 & 2.8 \\
+\quad Dempster & 18 & 0.69 & 5 & 0.86 & 21 & 0.86 & 2 & 0.84 & 0.58 & 2.2 \\
+\bottomrule
+\end{tabular}

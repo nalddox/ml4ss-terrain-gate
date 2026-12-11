@@ -33,5 +33,8 @@ step "Receipt (strict)"
 step "Figures (analysis/figures)"
 "$PY" -m analysis.plot_figures --out experiments/cpu
 
+step "Report tables and numbers (report/tables)"
+"$PY" -m analysis.report_tables --out experiments/cpu
+
 step "Result hashes"
 sha256sum experiments/cpu/results.json experiments/cpu/metrics.json experiments/receipt.json
