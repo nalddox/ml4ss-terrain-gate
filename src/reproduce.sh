@@ -31,7 +31,7 @@ step "Receipt (strict)"
 "$PY" -m utilities.verification.validate --strict experiments/receipt.json
 
 step "Figures (analysis/figures)"
-"$PY" -m analysis.plot_figures --out experiments/cpu
+"$PY" -m analysis.plot_figures --poster --out experiments/cpu
 
 step "Report tables and numbers (report/tables)"
 "$PY" -m analysis.report_tables --out experiments/cpu

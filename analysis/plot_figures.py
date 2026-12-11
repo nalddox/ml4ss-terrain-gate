@@ -2,7 +2,8 @@
 
   python -m analysis.plot_figures [--out experiments/cpu]
 
-Writes analysis/figures/{reliability,risk_coverage,policy_frontier,routes}.{pdf,png}:
+Writes analysis/figures/{reliability,risk_coverage,policy_frontier,routes}.{pdf,png}; with --poster, larger-type
+two-panel variants analysis/figures/poster_{reliability,policy_frontier,routes}.{pdf,png} for the 48x36 in poster:
   reliability      reliability diagrams (test rows, bins pooled over seeds) for TMC, calibrated TMC, proposed
   risk_coverage    selective-prediction risk vs coverage (mean over seeds), plus late fusion and the map prior
   policy_frontier  edge-level false admission (pooled over seeds, Wilson 95%) vs unnecessary rejection
@@ -68,8 +69,8 @@ def save(fig, name):
     plt.close(fig)
 
 
-def reliability(task, conds):
-    fig, axes = plt.subplots(1, len(conds), figsize=(7.0, 2.4), sharey=True)
+def reliability(task, conds, name='reliability', h=2.4):
+    fig, axes = plt.subplots(1, len(conds), figsize=(7.0, h), sharey=True)
     for ax, cond in zip(axes, conds):
         ax.plot([0.5, 1], [0.5, 1], color=GRAY, ls='--', lw=1, zorder=1)
         for m in ('tmc', 'tmc_cal', 'proposed'):
@@ -86,11 +87,11 @@ def reliability(task, conds):
         style_axes(ax)
     axes[0].set_ylabel('accuracy')
     bottom_legend(fig, axes[0])
-    save(fig, 'reliability')
+    save(fig, name)
 
 
-def risk_coverage(task, conds):
-    fig, axes = plt.subplots(1, len(conds), figsize=(7.0, 2.4), sharey=True)
+def risk_coverage(task, conds, name='risk_coverage', h=2.4):
+    fig, axes = plt.subplots(1, len(conds), figsize=(7.0, h), sharey=True)
     for ax, cond in zip(axes, conds):
         for m in ('map_only', 'late', 'tmc', 'tmc_cal', 'proposed'):
             rc = task[cond].get(m, {}).get('risk_coverage')
@@ -105,11 +106,11 @@ def risk_coverage(task, conds):
         style_axes(ax)
     axes[0].set_ylabel('error rate (risk)')
     bottom_legend(fig, axes[0])
-    save(fig, 'risk_coverage')
+    save(fig, name)
 
 
-def policy_frontier(policy, conds):
-    fig, axes = plt.subplots(1, len(conds), figsize=(7.0, 2.5), sharey=True)
+def policy_frontier(policy, conds, name='policy_frontier', h=2.5):
+    fig, axes = plt.subplots(1, len(conds), figsize=(7.0, h), sharey=True)
     for ax, cond in zip(axes, conds):
         b0 = policy[cond].get('b0_map', {}).get('false_admission_pooled')
         for p, (label, col, mk, ms, z) in POLICY.items():
@@ -131,11 +132,11 @@ def policy_frontier(policy, conds):
         style_axes(ax)
     axes[0].set_ylabel('false admission (edges)')
     bottom_legend(fig, axes[0], ncol=4)
-    save(fig, 'policy_frontier')
+    save(fig, name)
 
 
-def routes(route, conds):
-    fig, axes = plt.subplots(1, len(conds), figsize=(7.0, 2.5), sharey=True, sharex=True)
+def routes(route, conds, name='routes', h=2.5):
+    fig, axes = plt.subplots(1, len(conds), figsize=(7.0, h), sharey=True, sharex=True)
     for ax, cond in zip(axes, conds):
         for p, (label, col, mk, ms, z) in POLICY.items():
             r = route[cond]['policies'].get(p, {}).get('all')
@@ -151,14 +152,26 @@ def routes(route, conds):
         style_axes(ax)
     axes[0].set_ylabel('route false admission')
     bottom_legend(fig, axes[0], ncol=4)
-    save(fig, 'routes')
+    save(fig, name)
+
+
+def poster(m):
+    """Two-panel variants with type large enough to read at ~2x print scale (placed ~14 in wide)."""
+    with plt.rc_context({'font.size': 11, 'axes.titlesize': 12, 'lines.linewidth': 2.0}):
+        reliability(m['task'], ['none', 'map_flip'], name='poster_reliability', h=4.0)
+        policy_frontier(m['policy'], ['map_flip', 'adversarial'], name='poster_policy_frontier', h=3.6)
+        if m.get('route'):
+            routes(m['route'], ['map_flip', 'adversarial'], name='poster_routes', h=3.3)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--out', default='experiments/cpu')
+    ap.add_argument('--poster', action='store_true', help='also write the poster variants')
     args = ap.parse_args(argv)
     m = json.loads((ROOT / args.out / 'metrics.json').read_text())
+    if args.poster:
+        poster(m)
     task_conds = [c for c in ('none', 'map_flip', 'adversarial') if c in m['task']]
     pol_conds = [c for c in CONDS if c in m['policy']]
     reliability(m['task'], task_conds)
