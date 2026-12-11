@@ -31,6 +31,7 @@ import yaml
 
 from src import gate as G
 from src import metrics as M
+from src import attribution as A
 from src import route as R
 from src.checkers import FAIL, PASS, UNRESOLVED, CheckResult, c1_step_height, c2_conflict
 from src.corruption import camera_swap, lidar_dropout, map_flip
@@ -316,6 +317,35 @@ def run_policies(pred, c1, ctx, y, x_map, meta, gcs, policies, only_edges=None):
     return out
 
 
+def counterfactual_decisions(model, method, policy, std, xt, v, ct, li, t, yy, meta, gcs, fold_edges):
+    """A3: the policy's decisions on this fold's edges under an intervention on every subset of sources
+    (src/attribution.py). Returns {'remove': {subset: [EdgeDecision]}, 'clear': {...}}: 'remove' masks the views
+    inside the fitted fusion; 'clear' sets them to a confident traversable reading. Both waive C1 (PASS) and C2
+    (K = 0) when in the subset."""
+    mt = v['mask'][t]
+    ablated = {}
+    for vp in {A.view_part(s) for s in A.SUBSETS}:
+        m2 = mt.clone()
+        m2[:, list(vp)] = False
+        ablated['remove', vp] = model.rows(std(xt), m2, xt, ct)
+        ablated['clear', vp] = model.rows(std(xt), mt, xt, ct, clear=vp)
+    waived = CheckResult(PASS, None, 'C1 waived (A3 counterfactual)')
+    c1_waived = [waived] * len(yy)
+    out = {'remove': {}, 'clear': {}}
+    for mode in out:
+        for sub in A.SUBSETS:
+            o = ablated[mode, A.view_part(sub)]
+            full = {}
+            for key in ('b', 'u', 'conflict'):
+                arr = np.zeros((len(yy),) + o[key].shape[1:], dtype=o[key].dtype)
+                arr[li] = 0.0 if (key == 'conflict' and 'C2' in sub) else o[key]
+                full[key] = arr
+            dec = run_policies({method: full}, c1_waived if 'C1' in sub else v['c1'], v['ctx'], yy,
+                               v['x'][2].numpy(), meta, gcs, [policy], fold_edges)
+            out[mode][sub] = dec[policy]
+    return out
+
+
 def run(cfg, cfg_path, device='cpu'):
     assert device == 'cpu', 'the CPU baseline is the graded path'
     torch.set_num_threads(cfg.get('threads', 4))
@@ -358,6 +388,9 @@ def run(cfg, cfg_path, device='cpu'):
                                       excluded_unscored_edges=len(table) - len(rgraph.edges), pairs=len(pairs),
                                       min_dist_m=rc['min_dist_m'])
     receipt_policy = cfg.get('receipt_policy', next((p for p in ('b3_proposed', 'b3_tmc') if p in pols), None))
+    attr_method = gated_method(receipt_policy) if receipt_policy and cfg.get('attribution', True) else None
+    if attr_method and not attr_method.startswith('proposed'):
+        attr_method = None                      # source removal needs a fusion that honours the map mask
     for seed in cfg['seeds']:
         views = {}
         for cond in conditions:
@@ -400,6 +433,14 @@ def run(cfg, cfg_path, device='cpu'):
                     dec = run_policies(v['pred'], v['c1'], v['ctx'], yy, v['x'][2].numpy(), meta, gcs, pols, fold_edges)
                     for name, ds in dec.items():
                         v['decisions'][name] += ds
+                if first and attr_method:
+                    with timer.stage('attribution'):
+                        cf = v.setdefault('cf', {mode: {s: [] for s in A.SUBSETS} for mode in ('remove', 'clear')})
+                        for mode, res in counterfactual_decisions(models[attr_method], attr_method, receipt_policy,
+                                                                  std, xt, v, ct, li, t, yy, meta, gcs,
+                                                                  fold_edges).items():
+                            for sub, ds in res.items():
+                                cf[mode][sub] += ds
         seed_res = dict(gate=gate_info, task={}, policy={}, route={})
         for cond, v in views.items():
             with timer.stage('evaluate'):
@@ -410,6 +451,12 @@ def run(cfg, cfg_path, device='cpu'):
                             if key in p:
                                 seed_res['task'][cond][n][f'stale_auroc_{key}'] = M.auroc(p[key], v['ctx']['flipped'])
                 seed_res['policy'][cond] = {p: M.policy_metrics(d, v['ctx'], yy) for p, d in v['decisions'].items()}
+            if 'cf' in v:
+                with timer.stage('attribution'):
+                    labels = {int(e): int(l) for e, l in zip(edges_s, yy)}
+                    attr = A.attribute(v['decisions'][receipt_policy], v['cf']['remove'], v['cf']['clear'])
+                    seed_res.setdefault('attribution', {})[cond] = A.summary(attr, labels)
+                    v['attr'] = attr
             routes = None
             if pairs:
                 with timer.stage('route'):
@@ -426,6 +473,10 @@ def run(cfg, cfg_path, device='cpu'):
                                                 injected=v['desc'])
                 (out_dir / f'decisions_{cond}.json').write_text(json.dumps(
                     {p: [M.decision_dict(d) for d in ds] for p, ds in v['decisions'].items()}, indent=1, default=float))
+                if 'attr' in v:
+                    (out_dir / f'attribution_{cond}.json').write_text(json.dumps(
+                        {str(e): a for e, a in v['attr'].items()}, indent=1))
+                    receipt_conditions[cond]['attribution'] = v['attr']
                 if routes is not None:
                     (out_dir / f'routes_{cond}.json').write_text(json.dumps(
                         {p: [R.route_dict(r) for r in rs] for p, rs in routes.items()}, indent=1))

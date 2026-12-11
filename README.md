@@ -41,6 +41,7 @@ Outputs go under `experiments/<smoke|cpu>/`:
 | `results.json` | Per-seed results |
 | `metrics.json`, `tables.md` | Task metrics and policy metrics, reported separately |
 | `decisions_<condition>.json` | Per-edge gate decisions |
+| `attribution_<condition>.json` | A3: per edge (receipt policy, seed 0), the smallest source sets (camera, LiDAR, map, C1, C2) whose removal flips the gate decision (`src/attribution.py`) |
 | `routes_<condition>.json` | Simulated routes per policy (seed 0): traversed edges, repairs, handoffs, operator assists (`src/route.py`) |
 | `receipt.json` | Receipt; also copied to `experiments/receipt.json` |
 | `compute.json` | Wall time per stage, peak RSS, and the evaluator's own cost |

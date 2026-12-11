@@ -91,6 +91,23 @@ def tables(task, policy, results, route=None):
                          f'{fmt(r.get("median_decision_range_m"), 1)} | {fmt(r.get("failure_detection"))} | '
                          f'{fmt(r.get("flipped_flagged_by_c2"))} | {fmt(r.get("invariant_violations"), 0)} |')
         lines.append('')
+    attr = next(iter(results['seeds'].values())).get('attribution')
+    if attr:
+        lines += ['## A3 attribution (receipt policy, seed 0)', '',
+                  'Share of decisions whose minimal flipping source set contains each source. Admitted edges: the view '
+                  'is removed (masked inside the fusion). Not-admitted edges: the source reports the edge clear (view: '
+                  'confident traversable evidence; map: fresh walkway label; C1/C2: waived). "none": no intervention '
+                  'flips the decision. Counterfactual through the model, not physical causation.', '',
+                  '| condition | decisions | n | camera | lidar | map | C1 | C2 | single source | none | consistent |',
+                  '|---|---|---|---|---|---|---|---|---|---|---|']
+        for cond, a in attr.items():
+            for part in ('not_admitted', 'admitted', 'false_admission'):
+                r = a[part]
+                if not r.get('n'):
+                    continue
+                cells = ' | '.join(f'{r[k]:.2f}' for k in ('camera', 'lidar', 'map', 'C1', 'C2', 'single_source', 'none'))
+                lines.append(f'| {cond} | {part.replace("_", " ")} | {r["n"]} | {cells} | {a["consistent"]} |')
+        lines.append('')
     if route:
         rs = results.get('route_setup', {})
         lines += ['## Route behaviour (simulated routes; mean ± std over seeds)', '',

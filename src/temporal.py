@@ -122,7 +122,7 @@ class ProposedFusion:
         self.use_age, self.temporal, self.rule = use_age, temporal, rule
         self.params = dict(T=[1.0, 1.0], r_max=0.8, tau_a=10.0, lam=1.0, rho=np.inf)
 
-    def _opinions(self, ev, sm, x_map, ctx, p):
+    def _opinions(self, ev, sm, x_map, ctx, p, map_on=None, map_clear=False):
         b, u = op_from_ev(ev / np.asarray(p['T'], dtype=np.float64)[None, :, None])
         sb, su = fuse_views(b, u, sm, self.rule)
         both = sm.all(1)
@@ -130,11 +130,17 @@ class ProposedFusion:
         if self.temporal:
             acc = accumulate(ev_from_op(sb, su), ctx['edge'], ctx['range_m'], p['lam'], p['rho'])
             sb, su = op_from_ev(acc)
+        if map_clear:                           # A3 intervention: a fresh walkway label
+            x_map = np.zeros_like(x_map)
+            x_map[:, self.tags.index('footway')] = 1.0
+            ctx = {**ctx, 'map_age_y': np.zeros(len(x_map))}
         mb, mu = map_opinion(x_map, ctx['map_age_y'], self.tags, p['r_max'], p['tau_a'], self.use_age)
+        map_on = np.ones(len(sm), bool) if map_on is None else np.asarray(map_on, bool)
+        mb, mu = np.where(map_on[:, None], mb, 0.0), np.where(map_on, mu, 1.0)   # masked map -> vacuous
         fb, fu, k_map = combine(sb, su, mb, mu, self.rule)
         view_u = np.stack([u[:, 0], u[:, 1], mu], 1)
         return dict(b=fb, u=fu, conflict=np.maximum(k_cs, k_map), conflict_map=k_map, view_u=view_u,
-                    mask=np.c_[sm, np.ones(len(sm), bool)], probs=expected_probs(fb, fu))
+                    mask=np.c_[sm, map_on], probs=expected_probs(fb, fu))
 
     def fit(self, x, mask, raw, ctx, y):
         ev, sm = _evidence(self.heads, x, mask)
@@ -161,11 +167,27 @@ class ProposedFusion:
                 best = (s, q)
         self.params = {k: (float(v) if np.isscalar(v) else v) for k, v in best[1].items()}
         self.params['cal_nll'] = best[0]
+        # A3 "clear" intervention value per sensor view: the 95th percentile of its traversable-class evidence on
+        # calibration traversable rows where the view is present (raw evidence, before the temperature)
+        self.params['clear_ev'] = [float(np.percentile(ev[(y == 0) & sm[:, v], v, 0], 95))
+                                   if ((y == 0) & sm[:, v]).any() else 0.0 for v in range(ev.shape[1])]
         return self
 
-    def rows(self, x, mask, raw, ctx):
+    def rows(self, x, mask, raw, ctx, clear=()):
+        """Opinions per row; a False map column in mask makes the map view vacuous (A3 source removal). clear:
+        view indices set to a confident 'traversable' reading (A3 intervention): sensor evidence (clear_ev, 0),
+        map a fresh walkway label."""
+        map_on = mask[:, 2].numpy() if mask.shape[1] > 2 else None
+        if map_on is not None:                  # the sensor heads ignore the map column; keep their input valid
+            mask = mask.clone()
+            mask[:, 2] = True
         ev, sm = _evidence(self.heads, x, mask)
-        return self._opinions(ev, sm, raw[2].numpy(), ctx, self.params)
+        for v in clear:
+            if v < ev.shape[1]:
+                ev[:, v] = (self.params.get('clear_ev', [0.0] * ev.shape[1])[v], 0.0)
+                sm = sm.copy()
+                sm[:, v] = True
+        return self._opinions(ev, sm, raw[2].numpy(), ctx, self.params, map_on, map_clear=2 in clear)
 
 
 class TMCCalibrated:

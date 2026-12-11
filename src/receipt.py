@@ -4,6 +4,10 @@ Route claims (one per simulated route of the receipt policy and condition, src/r
 with obligations R1 (every traversed edge was admitted by an Act gate in this receipt or confirmed by the
 operator after a handoff) and R2 (the route reached its goal).
 
+A3 claims (one per edge decision and condition, `<edge claim>:a3`): the minimal sets of sources (camera, LiDAR,
+map views; checkers C1, C2) whose removal would flip the decision, claim_type 'counterfactual', or 'deferred' when
+no removal would admit the edge; obligation: the identity counterfactual reproduces the decision.
+
 One typed claim per (edge, condition): the fused opinion that the edge is traversable, with its evidence
 (every per-view observation on the frames the gate consumed, plus the C1 crops). Obligations O1-O4 each have
 their own checker result, so the validator's fail-closed rules apply per claim. UNRESOLVED results are
@@ -22,6 +26,7 @@ from pathlib import Path
 import numpy as np
 
 from src.checkers import PASS
+from src.attribution import statement as attribution_statement
 from src.gate import ACT
 from utilities.verification.schema import (ActionGate, ActionOutcome, BoundedWarrant, CheckerKind,
                                             CheckerResult, ExecutionReceipt, Observation, RiskTier,
@@ -158,6 +163,21 @@ def build_receipt(run_id, cfg, cfg_path, cache_dir, conditions, ctx, versions_ex
                 calibration=None,
                 assumptions=['frozen features from the cached replay', 'nominal camera extrinsic',
                              'GND map registration (ECE 561, ~1 m slack)'])))
+            a = data.get('attribution', {}).get(int(d.edge))
+            if a is not None:                       # A3: counterfactual source attribution (src/attribution.py)
+                acid = f'{cid}:a3'
+                rec.claims.append(as_dict(TypedClaim(
+                    claim_id=acid, claim_type='counterfactual' if a['sets'] else 'deferred',
+                    statement=attribution_statement(d.edge, a), evidence_ids=evidence, risk_tier=tier)))
+                chk_id = f'cf_consistency@{acid}'
+                rec.obligations.append(as_dict(VerificationObligation(
+                    obligation_id=f'A3@{acid}', claim_id=acid, checker_id=chk_id,
+                    description='removing no source reproduces the factual gate outcome (counterfactual consistency)')))
+                rec.checker_results.append(as_dict(CheckerResult(
+                    checker_id=chk_id, checker_kind=CheckerKind.DETERMINISTIC, passed=bool(a['consistent']),
+                    message=f'identity counterfactual -> {d.outcome if a["consistent"] else "different outcome"}; '
+                            f'minimal flipping sets {a["sets"] or "none"}',
+                    scope=f'edge {d.edge}, 32 source subsets', input_contract={'condition': cond, 'edge': d.edge})))
     for cond, data in conditions.items():
         if not data.get('routes'):
             continue

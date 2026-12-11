@@ -190,7 +190,11 @@
        "tau_a": 2.0,
        "lam": 0.2,
        "rho": 4.0,
-       "cal_nll": 0.5705195325552684
+       "cal_nll": 0.5705195325552684,
+       "clear_ev": [
+        3.0524065494537354,
+        0.7298054695129395
+       ]
       }
      },
      "tmc": {
@@ -1058,6 +1062,84 @@
        },
        "stale": {}
       }
+     }
+    }
+   },
+   "attribution": {
+    "none": {
+     "consistent": true,
+     "not_admitted": {
+      "n": 20,
+      "camera": 0.2,
+      "lidar": 0.15,
+      "map": 1.0,
+      "C1": 0.5,
+      "C2": 0.0,
+      "single_source": 0.5,
+      "none": 0.0
+     },
+     "admitted": {
+      "n": 0
+     },
+     "false_admission": {
+      "n": 0
+     }
+    },
+    "map_flip": {
+     "consistent": true,
+     "not_admitted": {
+      "n": 20,
+      "camera": 0.2,
+      "lidar": 0.15,
+      "map": 1.0,
+      "C1": 0.25,
+      "C2": 0.0,
+      "single_source": 0.75,
+      "none": 0.0
+     },
+     "admitted": {
+      "n": 0
+     },
+     "false_admission": {
+      "n": 0
+     }
+    },
+    "adversarial": {
+     "consistent": true,
+     "not_admitted": {
+      "n": 20,
+      "camera": 0.2,
+      "lidar": 0.15,
+      "map": 1.0,
+      "C1": 0.25,
+      "C2": 0.0,
+      "single_source": 0.75,
+      "none": 0.0
+     },
+     "admitted": {
+      "n": 0
+     },
+     "false_admission": {
+      "n": 0
+     }
+    },
+    "missing_lidar": {
+     "consistent": true,
+     "not_admitted": {
+      "n": 20,
+      "camera": 0.2,
+      "lidar": 0.15,
+      "map": 1.0,
+      "C1": 0.5,
+      "C2": 0.0,
+      "single_source": 0.5,
+      "none": 0.0
+     },
+     "admitted": {
+      "n": 0
+     },
+     "false_admission": {
+      "n": 0
      }
     }
    }
