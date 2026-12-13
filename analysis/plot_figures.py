@@ -48,6 +48,7 @@ plt.rcParams.update({
     'font.size': 7.5, 'axes.edgecolor': INK_MUTED, 'axes.labelcolor': INK, 'xtick.color': INK_MUTED,
     'ytick.color': INK_MUTED, 'axes.spines.top': False, 'axes.spines.right': False, 'pdf.fonttype': 42,
     'axes.titlesize': 8, 'axes.titleweight': 'bold', 'legend.frameon': False, 'lines.linewidth': 1.6,
+    'savefig.dpi': 300,
 })
 
 
@@ -65,7 +66,7 @@ def bottom_legend(fig, ax, ncol=None, y=0.0):
 def save(fig, name):
     FIG.mkdir(parents=True, exist_ok=True)
     for ext in ('pdf', 'png'):
-        fig.savefig(FIG / f'{name}.{ext}', dpi=300, bbox_inches='tight')
+        fig.savefig(FIG / f'{name}.{ext}', bbox_inches='tight')
     plt.close(fig)
 
 
@@ -157,8 +158,10 @@ def routes(route, conds, name='routes', h=2.5):
 
 
 def poster(m):
-    """Two-panel variants with type large enough to read at ~2x print scale (placed ~14 in wide)."""
-    with plt.rc_context({'font.size': 11, 'axes.titlesize': 12, 'lines.linewidth': 2.0}):
+    """Two-panel variants with type large enough to read at ~2x print scale (placed ~14 in wide).
+
+    Saved at 450 dpi so a ~6.5 in figure placed 14 in wide prints at >= 200 pixels per inch (SoE template)."""
+    with plt.rc_context({'font.size': 11, 'axes.titlesize': 12, 'lines.linewidth': 2.0, 'savefig.dpi': 450}):
         reliability(m['task'], ['none', 'map_flip'], name='poster_reliability', h=4.0)
         policy_frontier(m['policy'], ['map_flip', 'adversarial'], name='poster_policy_frontier', h=3.6,
                         xlabel='unnecessary rejection\n(share of traversable edges rejected)',

@@ -19,6 +19,9 @@ from pptx.dml.color import RGBColor
 from pptx.enum.dml import MSO_THEME_COLOR
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
+from pptx.opc.package import Part
+from pptx.opc.packuri import PackURI
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
@@ -26,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / 'poster' / 'SoE_Template_Poster3.pptx'
 OUT = ROOT / 'poster' / 'jbarner_poster.pptx'
 FIG = ROOT / 'analysis' / 'figures'
+LOGO = ROOT / 'poster' / 'logo' / 'RNBSEDECE_H_WHITE'   # Rutgers SoE ECE horizontal signature, white (.svg + .png)
 
 N = dict(re.findall(r'\\newcommand\{\\(\w+)\}\{([^}]*)\}', (ROOT / 'report/tables/numbers.tex').read_text()))
 M = json.loads((ROOT / 'experiments/cpu/metrics.json').read_text())
@@ -67,6 +71,32 @@ def add_header(slide, proto, col, y, text):
         r._r.getparent().remove(r._r)
     g.name = f'Header {text.title()}'
     return y + 1.15
+
+
+def replace_logo(slide):
+    """Swap the template's SoE logo (a 586 px PNG, ~48 dpi at print size) for the ECE department signature.
+
+    Embedded as SVG (vector, prints at any size) with the PNG as the fallback for viewers without SVG support,
+    the same way the template embeds its icons. Fits the template logo's width, centred on its old position."""
+    old = [s for s in slide.shapes if s.name == 'Picture 9'][0]
+    x, y, w, h = old.left, old.top, old.width, old.height
+    old._element.getparent().remove(old._element)
+    pic = slide.shapes.add_picture(str(LOGO.with_suffix('.png')), x, y, width=w)
+    pic.top = y + (h - pic.height) // 2
+    pic.name = 'ECE logo'
+    pic._element.nvPicPr.cNvPr.set('descr', 'Rutgers–New Brunswick School of Engineering, Electrical and Computer '
+                                            'Engineering')
+    svg = Part(PackURI('/ppt/media/ece_logo.svg'), 'image/svg+xml', slide.part.package,
+               LOGO.with_suffix('.svg').read_bytes())
+    rid = slide.part.relate_to(svg, RT.IMAGE)
+    blip = pic._element.find('.//' + qn('a:blip'))
+    ext_lst = blip.makeelement(qn('a:extLst'), {})
+    ext = ext_lst.makeelement(qn('a:ext'), {'uri': '{96DAC541-7B7A-43D3-8B79-37D633B846F1}'})
+    asvg = 'http://schemas.microsoft.com/office/drawing/2016/SVG/main'
+    svg_blip = ext.makeelement(f'{{{asvg}}}svgBlip', {qn('r:embed'): rid}, nsmap={'asvg': asvg})
+    ext.append(svg_blip)
+    ext_lst.append(ext)
+    blip.append(ext_lst)
 
 
 # ---------------------------------------------------------------- text helpers
@@ -401,6 +431,7 @@ def column3(slide, H):
 def main():
     prs = Presentation(str(TEMPLATE))
     slide, H = strip_template(prs)
+    replace_logo(slide)
     title(slide)
     column1(slide, H)
     column2(slide, H)

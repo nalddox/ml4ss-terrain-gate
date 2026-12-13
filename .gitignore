@@ -53,3 +53,6 @@ proposal_submission.sh
 progress_submission.sh
 # Stock ICML example paper (reference only; report.tex uses icml2025.sty)
 report/icml_template.tex
+
+# Logo download package (poster uses poster/logo/)
+poster/RNBSEDECE.zip
