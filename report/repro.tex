@@ -4,8 +4,8 @@ env \cl{ece532-project-fall2026}. CPU only: 4 torch threads, no GPU, no API, no 
 
 \textbf{Reproduction gate} (RFP \S11), from the repository root:
 \begin{verbatim}
-pytest -q                                                    # 92 tests
-python -m src.run --config config/smoke.yaml --device cpu   # ~3 s, 20-edge subset
+pytest -q                                                  # 92 tests
+python -m src.run --config config/smoke.yaml --device cpu # ~3 s, 20-edge subset
 python -m src.evaluate --config config/cpu.yaml --device cpu
 python -m utilities.verification.validate --strict experiments/receipt.json
 \end{verbatim}

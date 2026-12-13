@@ -1,30 +1,50 @@
-\documentclass[10pt,twocolumn]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[a4paper,left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.6cm]{geometry}
-\usepackage{amsmath,amssymb}
+\documentclass{article}
+
+\usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{xcolor}
-\usepackage{natbib}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[accepted]{icml2025}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{enumitem}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
-\usepackage[font=small,skip=3pt]{caption}
-\usepackage{hyperref}
-\setlist{nosep,leftmargin=1.2em}
-\setlength{\columnsep}{18pt}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\parskip}{2pt}
+
+% Course report, not an ICML paper: replace the proceedings notice in the first-column footnote.
+\makeatletter
+\renewcommand{\ICML@appearing}{\textit{ECE 532 Multimodal Agentic Learning for Sensing Systems}, final project
+report, Fall 2026. Code: \url{https://github.com/nalddox/ml4ss-terrain-gate}.}
+% No corresponding-author email: print the affiliation and notice only.
+\renewcommand{\printAffiliationsAndNotice}[1]{%
+{\let\thefootnote\relax\footnotetext{\hspace*{-\footnotesep}#1%
+\textsuperscript{1}\csname @affilname1\endcsname. \ \\ \Notice@String}}}
+\makeatother
+
 \newcommand{\cl}[1]{\texttt{#1}}
 \input{tables/numbers}
 
-\title{\vspace{-8mm}\textbf{Evidential Fusion for Calibrated Edge Traversability\\on a Wheeled Delivery Robot}}
-\author{Jeff Barner \quad ECE 532, Fall 2026 \quad \url{https://github.com/nalddox/ml4ss-terrain-gate}}
-\date{\vspace{-6mm}}
+\icmltitlerunning{Evidential Fusion for Calibrated Edge Traversability}
 
 \begin{document}
-\maketitle
+
+\twocolumn[
+\icmltitle{Evidential Fusion for Calibrated Edge Traversability\\on a Wheeled Delivery Robot}
+
+\begin{icmlauthorlist}
+\icmlauthor{Jeff Barner}{ru}
+\end{icmlauthorlist}
+
+\icmlaffiliation{ru}{Department of Electrical and Computer Engineering, Rutgers University, New Brunswick, NJ, USA}
+
+\icmlkeywords{Evidential fusion, traversability, subjective logic, calibration, robotics}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
 
 \begin{abstract}
 A sidewalk delivery robot follows a route planned on a map, but maps go stale: an edge mapped as a walkway may
@@ -40,7 +60,12 @@ attributions; the CPU baseline runs in \WallMin{} minutes.
 \end{abstract}
 
 % ------------------------------------------------------------------------------------------------
-\section{Problem and Decision Boundary}
+\section{Introduction}\label{sec:intro}
+
+Sidewalk delivery robots plan routes on maps, and maps go stale: a path mapped as a walkway may contain stairs or a
+curb that the map never recorded or that was added after the last edit. The robot therefore has to check each edge
+of its route with its own sensors, and decide when the evidence is strong enough to commit. That decision needs a
+confidence that stays calibrated when one source (often the map) is wrong.
 
 The robot follows a node-edge route over campus walkways planned on OpenStreetMap \citep{osm}. For each edge $e$
 on the route it must decide, before committing, whether $e$ is traversable for a wheeled robot:
@@ -52,63 +77,47 @@ on the route it must decide, before committing, whether $e$ is traversable for a
 Admitting stairs or a curb is the costly error, a false rejection costs a detour, so the gate fails closed.
 Classes are binary, \{traversable, hazard\}, with hazard = GND ``stairs or curb'': both mean reroute.
 
-\textbf{Contribution.} Perception is out of scope (views are frozen, cached features). The contribution is the
+\textbf{Contributions.} Perception is out of scope (views are frozen, cached features). The contribution is the
 \emph{fusion} of per-view evidence into a calibrated edge opinion, and its use by a typed, fail-closed gate:
-(a) the map is a view whose reliability decays with label age and is never dogmatic; (b) sensor evidence
-accumulates over the approach; (c) conflict is kept as uncertainty (Yager) rather than renormalized away
-(Dempster, as in TMC), since a stale map conflicts with the sensors by construction.
+\begin{itemize}
+	\item the map is a view whose reliability decays with label age and is never dogmatic;
+	\item sensor evidence accumulates over the approach;
+	\item conflict is kept as uncertainty (Yager) rather than renormalized away (Dempster, as in TMC), since a stale
+	map conflicts with the sensors by construction;
+	\item an evaluation on two real campus drives that reports task performance and policy behaviour separately, with
+	a strictly valid receipt and counterfactual attribution for every decision.
+\end{itemize}
 
 % ------------------------------------------------------------------------------------------------
-\section{Data and Evidence (A1 interface)}
+\section{Related Work}\label{sec:related}
 
-\textbf{Data.} GND \citep{liang2025} (CC0): a Clearpath Jackal on the UMD McKeldin Mall campus, two sessions
-(north, 2{,}872 frames; south, 2{,}640 frames, at 2\,Hz) with an RGB camera, a 3D LiDAR and SLAM poses. The south
-SLAM frame is mapped into the north frame by a pinned rigid transform (100\% of south poses land on drivable map
-pixels). OSM footways within 15\,m of either trajectory are cut into edges of at most 10\,m; one joint graph covers
-both drives, so an edge seen twice is one edge with frames from both. A frame observes an edge within 12\,m and
-$\pm50^\circ$ of the heading. \NEdges{} edges are observed (\NRows{} edge-frame rows).
+\textbf{Evidential and trusted multi-view fusion.} Evidential deep learning \citep{sensoy2018} places a Dirichlet
+over class probabilities, so a network reports both belief and uncertainty. Trusted multi-view classification (TMC)
+\citep{han2023} gives each view such an opinion and combines them with a reduced Dempster rule; it is our main
+baseline. Dempster's rule renormalizes conflict away, whereas Yager's rule \citep{yager1987} assigns it to
+uncertainty, the behaviour we want when a stale map disagrees with the sensors. Dynamic fusion methods weight
+modalities by estimated quality, with guarantees \citep{zhang2023} or by predicting each modality's confidence
+\citep{cao2024}; they reweight views learned from the training distribution, while our map reliability is tied to
+an observable label age. Hand-set Dempster--Shafer masses for laser and stereo fusion \citep{valente2018} are our
+fixed-mass baseline.
 
-\textbf{Labels} come from the GND traversability map (registered to SLAM): an edge is a hazard if its centreline
-touches the yellow class; edges the robot drove along are traversable. \NHaz{} hazard edges (45 stairs, 41 curbs).
+\textbf{Uncertainty-aware traversability.} EVORA \citep{EVORA2024} learns evidential traction distributions for
+risk-aware off-road planning, and PIETRA \citep{PIETRA2025} falls back on a physics prior when evidential
+uncertainty is high on out-of-distribution terrain. Both estimate terrain properties from onboard sensing; we
+instead decide whether a mapped route edge can be committed to, fusing the map itself as an unreliable view. GND
+\citep{liang2025} supplies the campus drives and the traversability labels.
 
-\textbf{Views} (frozen; \cl{src/features.py}): \emph{camera}, DINOv2 ViT-S/14 \citep{oquab2024dinov} patch tokens
-pooled around the edge's projected point (nominal extrinsic; CLS if off-image); \emph{LiDAR}, a 26-d height-step
-descriptor of the edge footprint; \emph{map}, the OSM tag one-hot plus kerb flags, with the label's age in years
-from the OSM edit timestamp as of the drive date.
-
-\textbf{Protocol.} 5-fold location cross-validation over 80\,m blocks (folds balanced by hazard count): fold $f$
-tests on its blocks, calibrates on fold $f{+}1$, trains on the rest; training and calibration edges within 3\,m of a
-held-out block are dropped. Every edge is scored once per seed; 5 seeds give \NHazSeeds{} hazard-edge decisions per
-condition.
-
-% ------------------------------------------------------------------------------------------------
-\section{Fusion (A2 interface)}
-
-Each sensor view $m$ has a small evidential head \citep{sensoy2018} trained with the annealed-KL evidential loss and
-modality dropout. Evidence $\mathbf{e}\ge 0$ gives the opinion $b_k=e_k/S$, $u=2/S$, $S=\sum_k(e_k+1)$.
-Two opinions combine as
-\begin{equation*}
-\mathbf{b}=\mathbf{b}^1\!\odot\mathbf{b}^2+\mathbf{b}^1u^2+\mathbf{b}^2u^1,\quad
-K=\textstyle\sum_{i\neq j}b^1_ib^2_j,
-\end{equation*}
-followed by Dempster (divide by $1-K$; TMC) or Yager ($u=u^1u^2+K$, \citealp{yager1987}).
-The proposed fusion (\cl{src/temporal.py}):
-\begin{enumerate}[label=(\alph*)]
-	\item \textbf{Age-discounted map.} The tag gives $\mathbf{b}=(1,0)$, $(0,1)$ for steps or raised kerbs, or vacuous;
-	then $\mathbf{b}'=r\mathbf{b}$, $u'=1-r(1-u)$, $r=r_{\max}e^{-\text{age}/\tau_a}$, $r_{\max}<1$. Age adds
-	uncertainty, never hazard belief, and the map is never dogmatic.
-	\item \textbf{Evidence temperature} $e/T_m$ per sensor view, against TMC's evidence saturation ($u\to0$).
-	\item \textbf{Accumulation over the approach}: frame $i$'s sensor evidence is
-	$\lambda\sum_{j:\,r_j\ge r_i}w(r_j)\mathbf{e}_j$ over the edge's frames so far (far to near); the map is combined once.
-	\item \textbf{Conflict kept} (Yager); the reported $K$ is the larger of camera--LiDAR and sensor--map conflict.
-\end{enumerate}
-$T_m$, $r_{\max}$, $\tau_a$, $\lambda$, $\rho$ are fitted per fold on calibration rows by NLL. Ablations remove (a), (c)
-or (d). Baselines: map prior, single views, early/late/attention fusion, fixed Dempster--Shafer masses
-\citep{valente2018}, TMC and TMC with fitted temperatures. The A2 interface is the calibrated opinion
-$(\mathbf{b},u,K)$ plus the conformal threshold below.
+\textbf{Stale maps and safe decisions.} \citet{Lambert2021} detect HD-map changes by fusing sensor data with the
+map, training on synthesized map changes; our stale-map condition likewise injects label changes with known
+ground truth. Calibration is measured as in \citet{guo2017}, and the gate threshold is set by split conformal
+prediction \citep{Angelopoulos2021} to bound false admission.
 
 % ------------------------------------------------------------------------------------------------
-\section{Claims, Obligations, Checkers, Gate}
+\section{Methodology}\label{sec:method}
+
+Figure~\ref{fig:pipeline} shows the pipeline: frozen view features feed the proposed fusion, whose opinion and an
+independent geometric checker drive a tiered, fail-closed gate; every decision and its attribution is written to a
+receipt.
 
 \begin{figure*}[t]
 \centering
@@ -137,6 +146,57 @@ $(\mathbf{b},u,K)$ plus the conformal threshold below.
 decision, its evidence and its counterfactual attribution are written to the receipt.}
 \label{fig:pipeline}
 \end{figure*}
+
+\subsection{Data and evidence (A1 interface)}
+
+\textbf{Data.} GND \citep{liang2025} (CC0): a Clearpath Jackal on the UMD McKeldin Mall campus, two sessions
+(north, 2{,}872 frames; south, 2{,}640 frames, at 2\,Hz) with an RGB camera, a 3D LiDAR and SLAM poses. The south
+SLAM frame is mapped into the north frame by a pinned rigid transform (100\% of south poses land on drivable map
+pixels). OSM footways within 15\,m of either trajectory are cut into edges of at most 10\,m; one joint graph covers
+both drives, so an edge seen twice is one edge with frames from both. A frame observes an edge within 12\,m and
+$\pm50^\circ$ of the heading. \NEdges{} edges are observed (\NRows{} edge-frame rows).
+
+\textbf{Labels} come from the GND traversability map (registered to SLAM): an edge is a hazard if its centreline
+touches the yellow class; edges the robot drove along are traversable. \NHaz{} hazard edges (45 stairs, 41 curbs).
+
+\textbf{Views} (frozen; \cl{src/features.py}): \emph{camera}, DINOv2 ViT-S/14 \citep{oquab2024dinov} patch tokens
+pooled around the edge's projected point (nominal extrinsic; CLS if off-image); \emph{LiDAR}, a 26-d height-step
+descriptor of the edge footprint; \emph{map}, the OSM tag one-hot plus kerb flags, with the label's age in years
+from the OSM edit timestamp as of the drive date.
+
+\textbf{Protocol.} 5-fold location cross-validation over 80\,m blocks (folds balanced by hazard count): fold $f$
+tests on its blocks, calibrates on fold $f{+}1$, trains on the rest; training and calibration edges within 3\,m of a
+held-out block are dropped. Every edge is scored once per seed; 5 seeds give \NHazSeeds{} hazard-edge decisions per
+condition.
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Evidential fusion (A2 interface)}
+
+Each sensor view $m$ has a small evidential head \citep{sensoy2018} trained with the annealed-KL evidential loss and
+modality dropout. Evidence $\mathbf{e}\ge 0$ gives the opinion $b_k=e_k/S$, $u=2/S$, $S=\sum_k(e_k+1)$.
+Two opinions combine as
+\begin{equation*}
+\mathbf{b}=\mathbf{b}^1\!\odot\mathbf{b}^2+\mathbf{b}^1u^2+\mathbf{b}^2u^1,\quad
+K=\textstyle\sum_{i\neq j}b^1_ib^2_j,
+\end{equation*}
+followed by Dempster (divide by $1-K$; TMC) or Yager ($u=u^1u^2+K$, \citealp{yager1987}).
+The proposed fusion (\cl{src/temporal.py}):
+\begin{enumerate}[label=(\alph*)]
+	\item \textbf{Age-discounted map.} The tag gives $\mathbf{b}=(1,0)$, $(0,1)$ for steps or raised kerbs, or vacuous;
+	then $\mathbf{b}'=r\mathbf{b}$, $u'=1-r(1-u)$, $r=r_{\max}e^{-\text{age}/\tau_a}$, $r_{\max}<1$. Age adds
+	uncertainty, never hazard belief, and the map is never dogmatic.
+	\item \textbf{Evidence temperature} $e/T_m$ per sensor view, against TMC's evidence saturation ($u\to0$).
+	\item \textbf{Accumulation over the approach}: frame $i$'s sensor evidence is
+	$\lambda\sum_{j:\,r_j\ge r_i}w(r_j)\mathbf{e}_j$ over the edge's frames so far (far to near); the map is combined once.
+	\item \textbf{Conflict kept} (Yager); the reported $K$ is the larger of camera--LiDAR and sensor--map conflict.
+\end{enumerate}
+$T_m$, $r_{\max}$, $\tau_a$, $\lambda$, $\rho$ are fitted per fold on calibration rows by NLL. Ablations remove (a), (c)
+or (d). Baselines: map prior, single views, early/late/attention fusion, fixed Dempster--Shafer masses
+\citep{valente2018}, TMC and TMC with fitted temperatures. The A2 interface is the calibrated opinion
+$(\mathbf{b},u,K)$ plus the conformal threshold below.
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Claims, obligations, checkers and gate}
 
 \textbf{Typed claims and risk tiers.} One \emph{fusion} claim per edge and condition: ``edge $e$ is traversable'',
 with the fused opinion at the decision frame as confidence and, as evidence, every per-view observation on the
@@ -175,7 +235,7 @@ a protocol claim with obligations R1 (I2) and R2 (goal reached). Unwarranted cla
 real-world safety, other campuses, hazards other than stairs and curbs, physical causation.
 
 % ------------------------------------------------------------------------------------------------
-\section{Counterfactual Attribution (A3 interface)}
+\subsection{Counterfactual attribution (A3 interface)}
 
 For each decision of the receipt policy, the gate is rerun under interventions on all 32 subsets of the sources
 \{camera, LiDAR, map, C1, C2\}, with thresholds fixed (\cl{src/attribution.py}). For an admitted edge, views are
@@ -187,7 +247,7 @@ Each carries a consistency check: intervening on nothing reproduces the decision
 are counterfactuals through the model, not physical causes.
 
 % ------------------------------------------------------------------------------------------------
-\section{Evaluation}
+\subsection{Evaluation setup}
 
 \textbf{Conditions} (\cl{src/corruption.py}, seeded): \emph{stale map}, every hazard edge's map entry rewritten as a
 footway (tier to T0) and every label aged 8\,years (ageing only flipped edges would leak the label); \emph{adversarial},
@@ -198,6 +258,9 @@ hazard edges, mostly unmapped curbs.
 
 \textbf{Policies}: B0 map only; B2 veto (reject if any view or C1 objects); B3a gate on TMC; B3b gate on the proposed
 opinion. Task performance (rows) and policy behaviour (edges, routes) are reported separately.
+
+% ------------------------------------------------------------------------------------------------
+\section{Results}\label{sec:results}
 
 \begin{table*}[t]
 \centering\small
@@ -282,12 +345,19 @@ source. Admissions need every view: removing any one withholds the edge. Removal
 (99\% unattributable, since removing an objecting view only adds uncertainty), which is why rejections use the
 report-clear intervention.
 
-\textbf{Runtime and memory.} The full CPU run (training 5 folds $\times$ 5 seeds, gating 8 policies $\times$ 4
+\subsection{Runtime and memory}
+The full CPU run (training 5 folds $\times$ 5 seeds, gating 8 policies $\times$ 4
 conditions, routes, attribution, receipt) takes \WallMin{} minutes on 4 threads with a \PeakGB\,GB peak (fresh clone, offline); the
 evaluator on stored results takes seconds (Appendix~\ref{app:repro}). No GPU, API or network is used.
 
 % ------------------------------------------------------------------------------------------------
-\section{Discussion and Limitations}
+\section{Conclusion}\label{sec:conclusion}
+
+Treating the map as an age-discounted, never-dogmatic view and accumulating sensor evidence
+over the approach makes an evidential gate robust to stale maps and corrupted camera evidence where TMC and
+calibrated TMC are not, although calibrated TMC remains the better classifier on row-level metrics. This comes at the cost of many deferrals that a stronger geometric checker would need to recover.
+
+\textbf{Limitations.}
 \begin{itemize}
 	\item \textbf{Small $n$.} 86 hazard edges limit the conformal bound to $\alpha\approx0.05$ per fold; the 1\% target
 	is not certifiable, and pooled rates have wide intervals.
@@ -301,18 +371,12 @@ evaluator on stored results takes seconds (Appendix~\ref{app:repro}). No GPU, AP
 	\item \textbf{Shared sensor.} C1 and the LiDAR view share the sensor, so a LiDAR fault can affect both.
 \end{itemize}
 
-\textbf{Conclusion.} Treating the map as an age-discounted, never-dogmatic view and accumulating sensor evidence
-over the approach makes an evidential gate robust to stale maps and corrupted camera evidence where TMC and
-calibrated TMC are not, although calibrated TMC remains the better classifier on row-level metrics. This comes at the cost of many deferrals that a stronger geometric checker would need to recover.
-
-\small
-\bibliographystyle{plainnat}
 \bibliography{../ref/ref}
+\bibliographystyle{icml2025}
 
 \onecolumn
 \appendix
 \section{Reproducibility}\label{app:repro}
-\normalsize
 \input{repro.tex}
 
 \end{document}
