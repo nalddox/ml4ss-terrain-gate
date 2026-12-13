@@ -56,9 +56,9 @@ def style_axes(ax):
     ax.set_axisbelow(True)
 
 
-def bottom_legend(fig, ax, ncol=None):
+def bottom_legend(fig, ax, ncol=None, y=0.0):
     h, lab = ax.get_legend_handles_labels()
-    fig.legend(h, lab, loc='upper center', ncol=ncol or len(lab), bbox_to_anchor=(0.5, 0.0), handletextpad=0.4,
+    fig.legend(h, lab, loc='upper center', ncol=ncol or len(lab), bbox_to_anchor=(0.5, y), handletextpad=0.4,
                columnspacing=1.2)
 
 
@@ -109,7 +109,8 @@ def risk_coverage(task, conds, name='risk_coverage', h=2.4):
     save(fig, name)
 
 
-def policy_frontier(policy, conds, name='policy_frontier', h=2.5):
+def policy_frontier(policy, conds, name='policy_frontier', h=2.5, xlabel='unnecess. rejection',
+                    ylabel='false admission (edges)', legend_y=0.0):
     fig, axes = plt.subplots(1, len(conds), figsize=(7.0, h), sharey=True)
     for ax, cond in zip(axes, conds):
         b0 = policy[cond].get('b0_map', {}).get('false_admission_pooled')
@@ -127,11 +128,11 @@ def policy_frontier(policy, conds, name='policy_frontier', h=2.5):
             ax.text(0.03, 0.97, f'B0 (map only): {b0["k"] / b0["n"]:.2f}', transform=ax.transAxes, va='top',
                     color=INK_MUTED, fontsize=6.5)
         ax.set_title(CONDS[cond])
-        ax.set_xlabel('unnecess. rejection')
+        ax.set_xlabel(xlabel)
         ax.set_xlim(0.4, 1.0)
         style_axes(ax)
-    axes[0].set_ylabel('false admission (edges)')
-    bottom_legend(fig, axes[0], ncol=4)
+    axes[0].set_ylabel(ylabel)
+    bottom_legend(fig, axes[0], ncol=4, y=legend_y)
     save(fig, name)
 
 
@@ -159,7 +160,9 @@ def poster(m):
     """Two-panel variants with type large enough to read at ~2x print scale (placed ~14 in wide)."""
     with plt.rc_context({'font.size': 11, 'axes.titlesize': 12, 'lines.linewidth': 2.0}):
         reliability(m['task'], ['none', 'map_flip'], name='poster_reliability', h=4.0)
-        policy_frontier(m['policy'], ['map_flip', 'adversarial'], name='poster_policy_frontier', h=3.6)
+        policy_frontier(m['policy'], ['map_flip', 'adversarial'], name='poster_policy_frontier', h=3.6,
+                        xlabel='unnecessary rejection\n(share of traversable edges rejected)',
+                        ylabel='false admission\n(share of hazard edges admitted)', legend_y=-0.07)
         if m.get('route'):
             routes(m['route'], ['map_flip', 'adversarial'], name='poster_routes', h=3.3)
 
