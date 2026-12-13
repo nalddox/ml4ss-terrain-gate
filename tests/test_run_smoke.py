@@ -93,6 +93,12 @@ def test_smoke_end_to_end(tmp_path):
     # the stale map fools the map-only route on every flipped hazard edge
     assert pol['map_flip']['b0_map']['false_admission'] == 1.0
     assert pol['map_flip']['b3_tmc']['failure_detection'] == 1.0
+    # adversarial (stale map + flat-sidewalk camera): LiDAR and C1 still see every synthetic step
+    for p in ('b3_tmc', 'b3_proposed'):
+        assert pol['adversarial'][p]['false_admission'] == 0.0 and pol['adversarial'][p]['invariant_violations'] == 0
+        assert pol['missing_lidar'][p]['invariant_violations'] == 0
+    assert any(f.startswith('adversarial') for f in receipt['failures_injected'])
+    assert any(f.startswith('missing_lidar') for f in receipt['failures_injected'])
 
 
 def test_receipt_fail_closed_rules(tmp_path):

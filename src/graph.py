@@ -1,5 +1,7 @@
 """Edge graph, frame->edge association, labels, tiers and split (layer 0 scaffolding, no learning).
 
+0. Sessions: every session's frames (already in the reference SLAM frame, see gnd_io.sessions) are pooled, so
+   an edge seen on both drives is one edge with frames from both. Step 1 uses the reference session only.
 1. World->SLAM: rigid 2D fit of GPS fixes (local ENU) to SLAM positions at the same times, then refined by a
    small grid search that maximizes how many OSM footway samples land on GND walkway/stairs pixels
    (registered to SLAM by the ECE 561 transform).
@@ -155,6 +157,25 @@ def read_frames(path=gnd_io.WORK / 'frames.csv'):
     f = lambda k: np.array([float(r[k]) for r in rows])
     return dict(k=np.array([int(r['k']) for r in rows]), t=f('t_cam'), xy=np.stack([f('x'), f('y')], 1),
                 z=f('z'), yaw=f('yaw'), rows=rows)
+
+
+def read_sessions(cfg):
+    """Every session's frames.csv concatenated, reference session first: read_frames fields plus session [n]
+    (session index), g [n] (cached frame id, gnd_io.FRAME_ID_STRIDE), work [n] (the session's work dir), and
+    n_ref (number of reference-session rows, which come first)."""
+    parts = []
+    for ses in gnd_io.sessions(cfg):
+        f = read_frames(ses['work'] / 'frames.csv')
+        f['session'] = np.full(len(f['k']), ses['index'])
+        f['g'] = ses['index'] * gnd_io.FRAME_ID_STRIDE + f['k']
+        f['work'] = [ses['work']] * len(f['k'])
+        parts.append(f)
+    out = {k: np.concatenate([f[k] for f in parts]) for k in ('k', 't', 'xy', 'z', 'yaw', 'session', 'g')}
+    out['rows'] = [r for f in parts for r in f['rows']]
+    out['work'] = [w for f in parts for w in f['work']]
+    out['n_ref'] = len(parts[0]['k'])
+    out['names'] = [s['name'] for s in gnd_io.sessions(cfg)]
+    return out
 
 
 def read_gps(path=gnd_io.WORK / 'gps.csv'):
@@ -393,10 +414,12 @@ def build(cfg, work=gnd_io.WORK):
     cfg_t = dict(t2_buffer_m=cfg['tiers']['t2_buffer_m'], t1_road_m=g.get('t1_road_m', 2.0))
     from scipy.spatial import cKDTree
 
-    frames, gps = read_frames(work / 'frames.csv'), read_gps(work / 'gps.csv')
+    frames = read_sessions(cfg)
+    ref_frames = {k: frames[k][:frames['n_ref']] for k in ('t', 'xy')}
+    gps = read_gps(gnd_io.sessions(cfg)[0]['work'] / 'gps.csv')
     osm = load_osm(ROOT / g.get('osm', 'data/osm/umd_mckeldin.osm'))
     ref = (float(np.median(gps['lat'])), float(np.median(gps['lon'])))
-    R, t, gps_info = fit_gps(frames, gps, ref)
+    R, t, gps_info = fit_gps(ref_frames, gps, ref)
 
     rgb, alpha = gnd_io.load_map_rgb()
     cls = gnd_io.map_classes(rgb, alpha)
@@ -404,7 +427,7 @@ def build(cfg, work=gnd_io.WORK):
     samples = np.concatenate([densify(np.array([osm.nodes[n] for n in w.nodes]), 1e-5)
                               for w in osm.ways if w.tags.get('highway') in PED])
     e_s = enu(samples, ref)
-    near = cKDTree(frames['xy']).query(apply(R, t, e_s))[0] < 60
+    near = cKDTree(ref_frames['xy']).query(apply(R, t, e_s))[0] < 60
     R, t, refine_info = refine_on_map(R, t, e_s[near], cls['walkway'] | cls['stairs_or_curb'], A)
 
     edges = build_edges(osm, R, t, ref, frames['xy'], cfg_g)
@@ -430,8 +453,16 @@ def build(cfg, work=gnd_io.WORK):
     by_edge = {}
     for i, eid, rng_m, *_ in assoc:
         by_edge.setdefault(eid, []).append(rng_m)
+    ses_of = {}
+    for i, eid, *_ in assoc:
+        ses_of.setdefault(eid, set()).add(int(frames['session'][i]))
     report = dict(gps_fit=gps_info, map_refine=refine_info, n_edges=len(edges), n_assoc=len(assoc),
                   label_overrides_driven=overrides,
+                  sessions={name: dict(frames=int((frames['session'] == j).sum()),
+                                       assoc=int(sum(frames['session'][a[0]] == j for a in assoc)),
+                                       edges_observed=int(sum(j in v for v in ses_of.values())))
+                            for j, name in enumerate(frames['names'])},
+                  edges_observed_by_all_sessions=int(sum(len(v) == len(frames['names']) for v in ses_of.values())),
                   config=dict(graph=cfg_g, assoc=cfg_a, label=cfg_l, split=cfg_s, tiers=cfg_t))
     for s in ('train', 'cal', 'test', 'buffer'):
         es = [e for e in edges if e['split'] == s]
@@ -448,9 +479,9 @@ def build(cfg, work=gnd_io.WORK):
     (work / 'graph.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item()))
     with open(work / 'assoc.csv', 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['i', 'k', 'edge', 'range_m', 'bearing_deg', 'cx', 'cy'])
+        w.writerow(['i', 'k', 'session', 'edge', 'range_m', 'bearing_deg', 'cx', 'cy'])   # i: read_sessions row, k: cached frame id
         for i, eid, rng_m, brg, cx, cy in assoc:
-            w.writerow([i, frames['k'][i], eid, f'{rng_m:.3f}', f'{brg:.2f}', f'{cx:.3f}', f'{cy:.3f}'])
+            w.writerow([i, frames['g'][i], frames['session'][i], eid, f'{rng_m:.3f}', f'{brg:.2f}', f'{cx:.3f}', f'{cy:.3f}'])
     render_overlay(work / 'graph_overlay.png', rgb, A, edges, frames['xy'])
     print(json.dumps(report, indent=1))
     return report

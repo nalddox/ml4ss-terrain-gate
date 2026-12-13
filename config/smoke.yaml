@@ -6,6 +6,7 @@ data:                            # smoke reads the committed cache (built by src
   rate_hz: 2
   cache_dir: data/cache
   association: slam_poses
+eval: {protocol: fixed_split}    # the cache's own train/cal/test, graph.max_edges edges per role
 graph: {max_edges: 20}          # per split, half hazard; smoke runs on a subset of the committed cache
 labels:
   source: gnd_map
@@ -28,13 +29,10 @@ features:
   lidar: {descriptor: step_height_histogram}
   map: {source: osm, encoding: tag_onehot}
 fusion:
-  methods: [map_only, camera, lidar, late, tmc]
+  methods: [map_only, camera, lidar, late, ds_fixed, tmc, tmc_cal, proposed]
   fusion_embed_dim: 16
   modality_drop_prob: 0.2
   kl_anneal_epochs: 2
-  temporal: none
-  map_discount: {r_max: 0.95, tau_age_y: 10.0}
-  calibration: none
   lr: 0.001
   epochs: 5
   batch_size: 64
@@ -46,9 +44,12 @@ checkers:
   c2_conflict: {kappa: 0.5}
 gate: {threshold_method: fixed,
        tau_act: 0.85, tau_u: 0.2, tau_repair: 0.5}
-policies: [b0_map, b2_veto, b3_tmc]
-injections: [none, map_flip]
+policies: [b0_map, b2_veto, b3_tmc, b3_proposed]
+route: {pairs: 20, min_dist_m: 5.0}       # smoke: 20 scattered edges, so short routes
+injections: [none, map_flip, adversarial, missing_lidar]
 injection_params:
-  map_flip: {fraction: 1.0, age_y: 8.0}
+  map_flip: {fraction: 1.0, age_y: 8.0}            # every map label aged age_y (no label leak)
+  adversarial: {k: 5}          # + camera of flipped rows <- traversable row at similar range
+  missing_lidar: {fraction: 0.5} # LiDAR lost on a label-independent half of the rows
 seeds: [0]
 out: experiments/smoke

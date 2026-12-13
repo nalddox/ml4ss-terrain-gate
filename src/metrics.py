@@ -5,7 +5,7 @@ import math
 
 import numpy as np
 
-from src.calibration import compute_ece, compute_nll
+from src.calibration import compute_ece, compute_nll, reliability_bins
 from src.checkers import FAIL, PASS, UNRESOLVED
 from src.gate import ACT, REPAIR
 
@@ -39,14 +39,40 @@ def wilson(k, n, z=1.96):
     return [max(0.0, c - h), min(1.0, c + h)]
 
 
-def task_metrics(probs, labels):
+COVERAGE = np.round(np.linspace(0.05, 1.0, 20), 2)
+
+
+def risk_coverage(p, y):
+    """Selective prediction: rows sorted by confidence (max probability); error rate among the most confident
+    fraction c of rows for each c in COVERAGE, and the area under the risk-coverage curve (AURC, lower is better)."""
+    order = np.argsort(-p.max(1), kind='stable')
+    err = (p.argmax(1) != y)[order].astype(np.float64)
+    cum = np.cumsum(err) / np.arange(1, len(err) + 1)
+    risk = [float(cum[max(int(np.ceil(c * len(err))) - 1, 0)]) for c in COVERAGE]
+    return risk, float(cum.mean())
+
+
+def task_metrics(probs, labels, hazard_kind=None):
+    """Row-level task metrics. hazard_kind (0 none, 1 curb, 2 stairs) adds AUROC for stairs and for curbs, each
+    against the traversable rows."""
     p = np.clip(np.asarray(probs, dtype=np.float64), 1e-7, 1)
     p = p / p.sum(1, keepdims=True)
     y = np.asarray(labels)
     pred = p.argmax(1)
     tp, fp, fn = ((pred == 1) & (y == 1)).sum(), ((pred == 1) & (y == 0)).sum(), ((pred == 0) & (y == 1)).sum()
-    return dict(ece=float(compute_ece(p, y)), nll=float(compute_nll(p, y)), auroc=auroc(p[:, 1], y == 1),
-                hazard_f1=float(2 * tp / max(2 * tp + fp + fn, 1)), accuracy=float((pred == y).mean()))
+    risk, aurc = risk_coverage(p, y)
+    out = dict(ece=float(compute_ece(p, y)), nll=float(compute_nll(p, y)), auroc=auroc(p[:, 1], y == 1),
+               hazard_f1=float(2 * tp / max(2 * tp + fp + fn, 1)), accuracy=float((pred == y).mean()), aurc=aurc,
+               risk_coverage=risk,
+               reliability=[dict(confidence=r['confidence'], accuracy=r['accuracy'], count=int(r['count']))
+                            for r in reliability_bins(p, y, 10)])
+    if hazard_kind is not None:
+        k = np.asarray(hazard_kind)
+        for name, code in (('stairs', 2), ('curb', 1)):
+            sel = (y == 0) | (k == code)
+            if (k[sel] == code).any():
+                out[f'auroc_{name}'] = auroc(p[sel, 1], k[sel] == code)
+    return out
 
 
 def c1_summary(c1, labels, ctx):
@@ -96,6 +122,13 @@ def policy_metrics(decisions, ctx, labels):
                invariant_violations=sum(1 for d in acted
                                         if any(v not in ('pass', 'not_required') for v in d.obligations.values())
                                         and d.obligations))
+    # checker coverage: required obligations resolved (pass or fail, not unresolved) at the decision frame
+    req = [v for d in decisions if d.obligations for v in d.obligations.values() if v != 'not_required']
+    if req:
+        out['checker_coverage'] = float(np.mean([v in ('pass', 'fail') for v in req]))
+    # unnecessary deferral: traversable edges on which the gate deferred at least once
+    if trav and any(d.frames_used for d in trav):
+        out['unnecessary_deferral'] = float(np.mean([d.frames_used > 1 for d in trav]))
     if acted and any(d.obligations for d in acted):
         need_c1 = [d for d in acted if d.tier_final >= 1]
         out['acted_t1plus_with_c1_pass'] = (sum(d.obligations.get('O2_step') == 'pass' for d in need_c1) / len(need_c1)

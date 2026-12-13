@@ -1,0 +1,39 @@
+\textbf{Environment.} Python 3.11, \cl{environment.yml} plus \cl{requirements-lock.txt} (uv, universal lock), conda
+env \cl{ece532-project-fall2026}. CPU only: 4 torch threads, no GPU, no API, no network after setup
+(\cl{HF\_HUB\_OFFLINE=1}; the DINOv2 weights are only needed to rebuild the cache).
+
+\textbf{Reproduction gate} (RFP \S11), from the repository root:
+\begin{verbatim}
+pytest -q                                                  # 92 tests
+python -m src.run --config config/smoke.yaml --device cpu # ~3 s, 20-edge subset
+python -m src.evaluate --config config/cpu.yaml --device cpu
+python -m utilities.verification.validate --strict experiments/receipt.json
+\end{verbatim}
+\cl{bash src/reproduce.sh} runs all four (with \cl{--rerun}), then \cl{python -m analysis.plot\_figures} and
+\cl{python -m analysis.report\_tables}, which regenerate every figure, table and number in this report from
+\cl{experiments/cpu/}. \cl{src.evaluate} reruns \cl{src.run} only if \cl{results.json} is missing or older than the
+cache; otherwise it aggregates stored results in seconds.
+
+\textbf{Data access.} The evaluation needs only the committed cache \cl{data/cache/} (features, raw LiDAR crops for C1,
+edge table; 97\,MB) and the OSM extract \cl{data/osm/} (ODbL). Rebuilding the cache needs the GND bags (UMD map 3,
+north chunks 04--14 and south chunks 04--13) and SLAM releases, from \url{https://cs.gmu.edu/~xiao/Research/GND/}:
+\cl{python -m src.build\_cache --stage extract --session north|south}, then \cl{--stage graph} and
+\cl{--stage features} (about 6 minutes in total on CPU). The south-to-north transform and the map registration are
+pinned in \cl{config/gnd/}.
+
+\textbf{Determinism.} Seeds 0--4 (\cl{config/cpu.yaml}); the location folds, map flip, camera swap, LiDAR dropout,
+C1 subsampling and route pairs are seeded. A fresh clone run offline reproduced \cl{results.json} and
+\cl{metrics.json} byte for byte (hashes below).
+
+\textbf{Compute} (fresh clone, \cl{experiments/cpu/compute.json}):
+
+\begin{center}
+\small
+\begin{tabular}{cc}
+\input{tables/compute.tex} & \input{tables/hashes.tex}
+\end{tabular}
+\end{center}
+
+\textbf{Artifacts.} \cl{experiments/cpu/}: \cl{results.json}, \cl{metrics.json}, \cl{tables.md}, \cl{compute.json},
+\cl{decisions\_<condition>.json}, \cl{routes\_<condition>.json}, \cl{attribution\_<condition>.json},
+\cl{receipt.json} (copied to \cl{experiments/receipt.json}). Figures in \cl{analysis/figures/}.

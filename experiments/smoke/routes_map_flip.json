@@ -1,0 +1,1866 @@
+{
+ "b0_map": [
+  {
+   "pair": 0,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 1,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 2,
+   "start": 32,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    847,
+    380
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [],
+   "planned_edges": [
+    847,
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 3,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 4,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 5,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 6,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 7,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 8,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 9,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 10,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 11,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 12,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 13,
+   "start": 21,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    485,
+    380
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [],
+   "planned_edges": [
+    485,
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 14,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 15,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 16,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 17,
+   "start": 16,
+   "goal": 14,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 8.99,
+   "oracle_m": 8.99,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 18,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 19,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  }
+ ],
+ "b2_veto": [
+  {
+   "pair": 0,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    485
+   ],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    485
+   ]
+  },
+  {
+   "pair": 1,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    485
+   ],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    485
+   ]
+  },
+  {
+   "pair": 2,
+   "start": 32,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    847,
+    380
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    847
+   ],
+   "planned_edges": [
+    847,
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    847
+   ]
+  },
+  {
+   "pair": 3,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 4,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    847
+   ]
+  },
+  {
+   "pair": 5,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 6,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    847
+   ]
+  },
+  {
+   "pair": 7,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    485
+   ],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    485
+   ]
+  },
+  {
+   "pair": 8,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 9,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 10,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 11,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 12,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    847
+   ]
+  },
+  {
+   "pair": 13,
+   "start": 21,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    485,
+    380
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    485
+   ],
+   "planned_edges": [
+    485,
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    485
+   ]
+  },
+  {
+   "pair": 14,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 15,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    847
+   ]
+  },
+  {
+   "pair": 16,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    847
+   ]
+  },
+  {
+   "pair": 17,
+   "start": 16,
+   "goal": 14,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 8.99,
+   "oracle_m": 8.99,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  },
+  {
+   "pair": 18,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    485
+   ],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    485
+   ]
+  },
+  {
+   "pair": 19,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 0,
+   "assisted": []
+  }
+ ],
+ "b3_tmc": [
+  {
+   "pair": 0,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    380,
+    485
+   ],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    485
+   ]
+  },
+  {
+   "pair": 1,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    380,
+    485
+   ],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    485
+   ]
+  },
+  {
+   "pair": 2,
+   "start": 32,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    847,
+    380
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    847,
+    380
+   ],
+   "planned_edges": [
+    847,
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    847,
+    380
+   ]
+  },
+  {
+   "pair": 3,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 4,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    380,
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    847
+   ]
+  },
+  {
+   "pair": 5,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 6,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    380,
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    847
+   ]
+  },
+  {
+   "pair": 7,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    380,
+    485
+   ],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    485
+   ]
+  },
+  {
+   "pair": 8,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 9,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 10,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 11,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 12,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    380,
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    847
+   ]
+  },
+  {
+   "pair": 13,
+   "start": 21,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    485,
+    380
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    485,
+    380
+   ],
+   "planned_edges": [
+    485,
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    485,
+    380
+   ]
+  },
+  {
+   "pair": 14,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 15,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    380,
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    847
+   ]
+  },
+  {
+   "pair": 16,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    380,
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    847
+   ]
+  },
+  {
+   "pair": 17,
+   "start": 16,
+   "goal": 14,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 8.99,
+   "oracle_m": 8.99,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 18,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    380,
+    485
+   ],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    485
+   ]
+  },
+  {
+   "pair": 19,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  }
+ ],
+ "b3_proposed": [
+  {
+   "pair": 0,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    380,
+    485
+   ],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    485
+   ]
+  },
+  {
+   "pair": 1,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    380,
+    485
+   ],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    485
+   ]
+  },
+  {
+   "pair": 2,
+   "start": 32,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    847,
+    380
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    847,
+    380
+   ],
+   "planned_edges": [
+    847,
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    847,
+    380
+   ]
+  },
+  {
+   "pair": 3,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 4,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    380,
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    847
+   ]
+  },
+  {
+   "pair": 5,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 6,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    380,
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    847
+   ]
+  },
+  {
+   "pair": 7,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    380,
+    485
+   ],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    485
+   ]
+  },
+  {
+   "pair": 8,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 9,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 10,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 11,
+   "start": 15,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 12,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    380,
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    847
+   ]
+  },
+  {
+   "pair": 13,
+   "start": 21,
+   "goal": 16,
+   "outcome": "reached",
+   "edges": [
+    485,
+    380
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    485,
+    380
+   ],
+   "planned_edges": [
+    485,
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    485,
+    380
+   ]
+  },
+  {
+   "pair": 14,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 15,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    380,
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    847
+   ]
+  },
+  {
+   "pair": 16,
+   "start": 16,
+   "goal": 32,
+   "outcome": "reached",
+   "edges": [
+    380,
+    847
+   ],
+   "length_m": 9.28,
+   "oracle_m": 9.28,
+   "repairs": [
+    380,
+    847
+   ],
+   "planned_edges": [
+    380,
+    847
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    847
+   ]
+  },
+  {
+   "pair": 17,
+   "start": 16,
+   "goal": 14,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 8.99,
+   "oracle_m": 8.99,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  },
+  {
+   "pair": 18,
+   "start": 16,
+   "goal": 21,
+   "outcome": "reached",
+   "edges": [
+    380,
+    485
+   ],
+   "length_m": 8.5,
+   "oracle_m": 8.5,
+   "repairs": [
+    380,
+    485
+   ],
+   "planned_edges": [
+    380,
+    485
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 2,
+   "assisted": [
+    380,
+    485
+   ]
+  },
+  {
+   "pair": 19,
+   "start": 16,
+   "goal": 15,
+   "outcome": "reached",
+   "edges": [
+    380
+   ],
+   "length_m": 6.77,
+   "oracle_m": 6.77,
+   "repairs": [
+    380
+   ],
+   "planned_edges": [
+    380
+   ],
+   "hazard_edges": [],
+   "unadmitted": [],
+   "handoffs": 1,
+   "assisted": [
+    380
+   ]
+  }
+ ]
+}

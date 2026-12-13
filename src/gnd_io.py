@@ -3,8 +3,12 @@
 Sources are read-only:
   data/umd-north-campus/          bags (UMD_map3_1_mckeldin_north_chunkNN.bag) and UMD_map3.png
   data/3_1_0822_mckeldin_north/   SLAM release: times.txt, optimized_poses.txt (LiDAR body in the map frame)
-  config/gnd/                     map registration and camera intrinsics (imported from ECE 561, pinned)
-Derived files go to data/gnd/ (gitignored). Ported from the author's ECE 561 project (numpy only, no cv2).
+  data/umd-south-campus/, data/3_2_0822_mckeldin_south/   the same for the south session
+  config/gnd/                     map registration and camera intrinsics (imported from ECE 561, pinned), and
+                                  south_to_north.json (south SLAM frame -> north SLAM frame)
+Sessions come from cfg['data']['sessions'] (see sessions()); the first is the reference frame. All poses are
+expressed in the reference SLAM frame. Derived files go to each session's work dir (data/gnd/, data/gnd_south/;
+gitignored). Ported from the author's ECE 561 project (numpy only, no cv2).
 """
 from __future__ import annotations
 
@@ -26,6 +30,40 @@ MAP_RGB = {'walkway': (255, 255, 255), 'road': (0, 0, 255), 'obstacle': (255, 0,
            'offroad': (0, 255, 0), 'stairs_or_curb': (255, 255, 0)}
 
 
+# Cached frame id = session index * FRAME_ID_STRIDE + 2 Hz slot k (north ids equal k).
+FRAME_ID_STRIDE = 10000
+
+
+def ref_transform(path):
+    """4x4 rigid transform from a {rot_deg, t} json (rotation about z), or None."""
+    if path is None:
+        return None
+    d = json.loads((ROOT / path).read_text())
+    th = np.radians(float(d['rot_deg']))
+    T = np.eye(4)
+    T[:2, :2] = [[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]]
+    T[:3, 3] = d['t']
+    return T
+
+
+def sessions(cfg):
+    """Recording sessions of the cache, reference first: dicts with name, index, bag_dir, slam_dir, chunks
+    (first, last), work (Path) and to_ref (4x4 or None). Configs without data.sessions mean the north session."""
+    d = cfg['data']
+    raw = d.get('sessions') or [dict(name='north', bag_dir=str(BAG_DIR.relative_to(ROOT)),
+                                     slam_dir=str(SLAM_DIR.relative_to(ROOT)), bags=d['bags'],
+                                     work=str(WORK.relative_to(ROOT)))]
+    out = []
+    for i, s in enumerate(raw):
+        b = s['bags'][0] if isinstance(s['bags'], list) else s['bags']
+        a, z = str(b).replace('chunk', '').split('..')
+        out.append(dict(name=s['name'], index=i, bag_dir=ROOT / s['bag_dir'], slam_dir=ROOT / s['slam_dir'],
+                        chunks=(int(a), int(z)), work=ROOT / s['work'], to_ref=ref_transform(s.get('to_ref'))))
+    if out[0]['to_ref'] is not None:
+        raise ValueError('the first session is the reference frame and takes no to_ref')
+    return out
+
+
 def bag_paths(first=4, last=14, bag_dir=BAG_DIR):
     """Bag chunks first..last (inclusive), in order."""
     out = []
@@ -36,19 +74,21 @@ def bag_paths(first=4, last=14, bag_dir=BAG_DIR):
     return out
 
 
-def slam_poses(slam_dir=SLAM_DIR):
-    """(t [N] s, T [N,4,4]) of the optimized SLAM trajectory."""
+def slam_poses(slam_dir=SLAM_DIR, to_ref=None):
+    """(t [N] s, T [N,4,4]) of the optimized SLAM trajectory, left-multiplied by to_ref (4x4) if given."""
     t = np.loadtxt(Path(slam_dir) / 'times.txt')
     P = np.loadtxt(Path(slam_dir) / 'optimized_poses.txt').reshape(-1, 3, 4)
     T = np.tile(np.eye(4), (len(P), 1, 1))
     T[:, :3, :] = P
+    if to_ref is not None:
+        T = to_ref @ T
     return t, T
 
 
-def pose_interpolator(slam_dir=SLAM_DIR):
+def pose_interpolator(slam_dir=SLAM_DIR, to_ref=None):
     """Returns at(ts) -> (pos [n,3], quat xyzw [n,4], gap_s [n]) and the SLAM window (t0, t1)."""
     from scipy.spatial.transform import Rotation, Slerp
-    t, T = slam_poses(slam_dir)
+    t, T = slam_poses(slam_dir, to_ref)
     slerp = Slerp(t, Rotation.from_matrix(T[:, :3, :3]))
 
     def at(ts):

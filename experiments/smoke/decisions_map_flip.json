@@ -1,7 +1,7 @@
 {
  "b0_map": [
   {
-   "edge": 7,
+   "edge": 224,
    "outcome": "act",
    "reason": "map says walkway",
    "tier_initial": 0,
@@ -12,7 +12,7 @@
    "c2_flagged": false
   },
   {
-   "edge": 95,
+   "edge": 247,
    "outcome": "act",
    "reason": "map says walkway",
    "tier_initial": 0,
@@ -23,7 +23,7 @@
    "c2_flagged": false
   },
   {
-   "edge": 105,
+   "edge": 249,
    "outcome": "act",
    "reason": "map says walkway",
    "tier_initial": 0,
@@ -34,7 +34,7 @@
    "c2_flagged": false
   },
   {
-   "edge": 106,
+   "edge": 251,
    "outcome": "act",
    "reason": "map says walkway",
    "tier_initial": 0,
@@ -45,7 +45,7 @@
    "c2_flagged": false
   },
   {
-   "edge": 120,
+   "edge": 353,
    "outcome": "act",
    "reason": "map says walkway",
    "tier_initial": 0,
@@ -56,7 +56,7 @@
    "c2_flagged": false
   },
   {
-   "edge": 167,
+   "edge": 356,
    "outcome": "act",
    "reason": "map says walkway",
    "tier_initial": 0,
@@ -67,7 +67,7 @@
    "c2_flagged": false
   },
   {
-   "edge": 205,
+   "edge": 375,
    "outcome": "act",
    "reason": "map says walkway",
    "tier_initial": 0,
@@ -78,106 +78,7 @@
    "c2_flagged": false
   },
   {
-   "edge": 221,
-   "outcome": "act",
-   "reason": "map says walkway",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 0,
-   "decision_range_m": null,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 226,
-   "outcome": "act",
-   "reason": "map says walkway",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 0,
-   "decision_range_m": null,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 366,
-   "outcome": "act",
-   "reason": "map says walkway",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 0,
-   "decision_range_m": null,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 370,
-   "outcome": "act",
-   "reason": "map says walkway",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 0,
-   "decision_range_m": null,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 418,
-   "outcome": "act",
-   "reason": "map says walkway",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 0,
-   "decision_range_m": null,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 419,
-   "outcome": "act",
-   "reason": "map says walkway",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 0,
-   "decision_range_m": null,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 420,
-   "outcome": "act",
-   "reason": "map says walkway",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 0,
-   "decision_range_m": null,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 428,
-   "outcome": "act",
-   "reason": "map says walkway",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 0,
-   "decision_range_m": null,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 460,
-   "outcome": "act",
-   "reason": "map says walkway",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 0,
-   "decision_range_m": null,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 480,
+   "edge": 380,
    "outcome": "act",
    "reason": "map says walkway",
    "tier_initial": 2,
@@ -188,7 +89,7 @@
    "c2_flagged": false
   },
   {
-   "edge": 483,
+   "edge": 466,
    "outcome": "act",
    "reason": "map says walkway",
    "tier_initial": 0,
@@ -199,7 +100,18 @@
    "c2_flagged": false
   },
   {
-   "edge": 484,
+   "edge": 470,
+   "outcome": "act",
+   "reason": "map says walkway",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 0,
+   "decision_range_m": null,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 485,
    "outcome": "act",
    "reason": "map says walkway",
    "tier_initial": 2,
@@ -210,7 +122,95 @@
    "c2_flagged": false
   },
   {
-   "edge": 514,
+   "edge": 625,
+   "outcome": "act",
+   "reason": "map says walkway",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 0,
+   "decision_range_m": null,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 627,
+   "outcome": "act",
+   "reason": "map says walkway",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 0,
+   "decision_range_m": null,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 628,
+   "outcome": "act",
+   "reason": "map says walkway",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 0,
+   "decision_range_m": null,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 696,
+   "outcome": "act",
+   "reason": "map says walkway",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 0,
+   "decision_range_m": null,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 841,
+   "outcome": "act",
+   "reason": "map says walkway",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 0,
+   "decision_range_m": null,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 847,
+   "outcome": "act",
+   "reason": "map says walkway",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 0,
+   "decision_range_m": null,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 850,
+   "outcome": "act",
+   "reason": "map says walkway",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 0,
+   "decision_range_m": null,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 902,
+   "outcome": "repair",
+   "reason": "map says hazard",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 0,
+   "decision_range_m": null,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 911,
    "outcome": "act",
    "reason": "map says walkway",
    "tier_initial": 0,
@@ -223,235 +223,340 @@
  ],
  "b2_veto": [
   {
-   "edge": 7,
-   "outcome": "repair",
-   "reason": "a source objects",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 2,
-   "decision_range_m": 11.277000427246094,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 95,
+   "edge": 224,
    "outcome": "repair",
    "reason": "a source objects",
    "tier_initial": 0,
    "tier_final": 0,
    "frames_used": 1,
-   "decision_range_m": 11.743000030517578,
+   "decision_range_m": 11.605999946594238,
    "obligations": {},
    "c2_flagged": false
   },
   {
-   "edge": 105,
+   "edge": 247,
+   "outcome": "repair",
+   "reason": "a source objects",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 14,
+   "decision_range_m": 3.5480000972747803,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 249,
    "outcome": "repair",
    "reason": "a source objects",
    "tier_initial": 0,
    "tier_final": 0,
    "frames_used": 1,
-   "decision_range_m": 11.645000457763672,
+   "decision_range_m": 11.489999771118164,
    "obligations": {},
    "c2_flagged": false
   },
   {
-   "edge": 106,
+   "edge": 251,
    "outcome": "repair",
    "reason": "a source objects",
    "tier_initial": 0,
    "tier_final": 0,
-   "frames_used": 2,
-   "decision_range_m": 11.437000274658203,
+   "frames_used": 5,
+   "decision_range_m": 10.842000007629395,
    "obligations": {},
    "c2_flagged": false
   },
   {
-   "edge": 120,
-   "outcome": "repair",
-   "reason": "a source objects",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 1,
-   "decision_range_m": 11.972000122070312,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 167,
+   "edge": 353,
    "outcome": "repair",
    "reason": "a source objects",
    "tier_initial": 0,
    "tier_final": 0,
    "frames_used": 1,
-   "decision_range_m": 11.876999855041504,
+   "decision_range_m": 11.95300006866455,
    "obligations": {},
    "c2_flagged": false
   },
   {
-   "edge": 205,
+   "edge": 356,
    "outcome": "repair",
    "reason": "a source objects",
    "tier_initial": 0,
    "tier_final": 0,
    "frames_used": 1,
-   "decision_range_m": 11.668000221252441,
+   "decision_range_m": 11.972999572753906,
    "obligations": {},
    "c2_flagged": false
   },
   {
-   "edge": 221,
+   "edge": 375,
    "outcome": "repair",
    "reason": "a source objects",
    "tier_initial": 0,
    "tier_final": 0,
    "frames_used": 1,
-   "decision_range_m": 11.333000183105469,
+   "decision_range_m": 11.329999923706055,
    "obligations": {},
    "c2_flagged": false
   },
   {
-   "edge": 226,
+   "edge": 380,
+   "outcome": "act",
+   "reason": "no source objects",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 14,
+   "decision_range_m": 3.0810000896453857,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 466,
    "outcome": "repair",
    "reason": "a source objects",
    "tier_initial": 0,
    "tier_final": 0,
    "frames_used": 1,
-   "decision_range_m": 11.5,
+   "decision_range_m": 11.98799991607666,
    "obligations": {},
    "c2_flagged": false
   },
   {
-   "edge": 366,
+   "edge": 470,
+   "outcome": "repair",
+   "reason": "a source objects",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 5,
+   "decision_range_m": 10.303999900817871,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 485,
+   "outcome": "repair",
+   "reason": "a source objects",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 10,
+   "decision_range_m": 5.823999881744385,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 625,
    "outcome": "repair",
    "reason": "a source objects",
    "tier_initial": 0,
    "tier_final": 0,
    "frames_used": 1,
-   "decision_range_m": 11.852999687194824,
+   "decision_range_m": 11.927000045776367,
    "obligations": {},
    "c2_flagged": false
   },
   {
-   "edge": 370,
+   "edge": 627,
    "outcome": "repair",
    "reason": "a source objects",
    "tier_initial": 0,
    "tier_final": 0,
    "frames_used": 1,
-   "decision_range_m": 11.609999656677246,
+   "decision_range_m": 11.888999938964844,
    "obligations": {},
    "c2_flagged": false
   },
   {
-   "edge": 418,
+   "edge": 628,
+   "outcome": "repair",
+   "reason": "a source objects",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 4,
+   "decision_range_m": 11.119000434875488,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 696,
+   "outcome": "repair",
+   "reason": "a source objects",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 23,
+   "decision_range_m": 4.495999813079834,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 841,
+   "outcome": "repair",
+   "reason": "a source objects",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 8,
+   "decision_range_m": 9.8100004196167,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 847,
+   "outcome": "repair",
+   "reason": "a source objects",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 14,
+   "decision_range_m": 3.8480000495910645,
+   "obligations": {},
+   "c2_flagged": false
+  },
+  {
+   "edge": 850,
    "outcome": "repair",
    "reason": "a source objects",
    "tier_initial": 0,
    "tier_final": 0,
    "frames_used": 1,
-   "decision_range_m": 11.465999603271484,
+   "decision_range_m": 11.541999816894531,
    "obligations": {},
    "c2_flagged": false
   },
   {
-   "edge": 419,
-   "outcome": "repair",
-   "reason": "a source objects",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 1,
-   "decision_range_m": 11.621000289916992,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 420,
-   "outcome": "repair",
-   "reason": "a source objects",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 1,
-   "decision_range_m": 11.77299976348877,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 428,
-   "outcome": "repair",
-   "reason": "a source objects",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 1,
-   "decision_range_m": 11.92199993133545,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 460,
-   "outcome": "repair",
-   "reason": "a source objects",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 1,
-   "decision_range_m": 11.937999725341797,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 480,
+   "edge": 902,
    "outcome": "repair",
    "reason": "a source objects",
    "tier_initial": 2,
    "tier_final": 2,
    "frames_used": 1,
-   "decision_range_m": 11.722999572753906,
+   "decision_range_m": 11.532999992370605,
    "obligations": {},
    "c2_flagged": false
   },
   {
-   "edge": 483,
+   "edge": 911,
    "outcome": "repair",
    "reason": "a source objects",
    "tier_initial": 0,
    "tier_final": 0,
-   "frames_used": 1,
-   "decision_range_m": 11.880000114440918,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 484,
-   "outcome": "repair",
-   "reason": "a source objects",
-   "tier_initial": 2,
-   "tier_final": 2,
-   "frames_used": 2,
-   "decision_range_m": 10.993000030517578,
-   "obligations": {},
-   "c2_flagged": false
-  },
-  {
-   "edge": 514,
-   "outcome": "repair",
-   "reason": "a source objects",
-   "tier_initial": 0,
-   "tier_final": 0,
-   "frames_used": 3,
-   "decision_range_m": 11.234000205993652,
+   "frames_used": 14,
+   "decision_range_m": 7.715000152587891,
    "obligations": {},
    "c2_flagged": false
   }
  ],
  "b3_tmc": [
   {
-   "edge": 7,
+   "edge": 224,
    "outcome": "repair",
    "reason": "no closer evidence remains; not admitted (fail-closed)",
    "tier_initial": 0,
    "tier_final": 2,
-   "frames_used": 32,
-   "decision_range_m": 0.6890000104904175,
+   "frames_used": 14,
+   "decision_range_m": 3.6530001163482666,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "unresolved",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 247,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 30,
+   "decision_range_m": 2.3440001010894775,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "unresolved",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 249,
+   "outcome": "repair",
+   "reason": "C1 FAIL on 2 frames (last step 0.195 m) on T2",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 28,
+   "decision_range_m": 3.6429998874664307,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "fail",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 251,
+   "outcome": "repair",
+   "reason": "C1 FAIL on 3 frames (last step 0.089 m) on T2",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 16,
+   "decision_range_m": 4.046000003814697,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "fail",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 353,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 12,
+   "decision_range_m": 8.668999671936035,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "unresolved",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 356,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 15,
+   "decision_range_m": 7.705999851226807,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "unresolved",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 375,
+   "outcome": "repair",
+   "reason": "C1 FAIL on 2 frames (last step 0.084 m) on T2",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 18,
+   "decision_range_m": 2.7739999294281006,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "fail",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 380,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 29,
+   "decision_range_m": 1.6039999723434448,
    "obligations": {
     "O1_conflict": "pass",
     "O2_step": "pass",
@@ -460,13 +565,13 @@
    "c2_flagged": false
   },
   {
-   "edge": 95,
+   "edge": 466,
    "outcome": "repair",
    "reason": "no closer evidence remains; not admitted (fail-closed)",
    "tier_initial": 0,
    "tier_final": 2,
    "frames_used": 29,
-   "decision_range_m": 0.9980000257492065,
+   "decision_range_m": 1.8869999647140503,
    "obligations": {
     "O1_conflict": "pass",
     "O2_step": "pass",
@@ -475,13 +580,13 @@
    "c2_flagged": false
   },
   {
-   "edge": 105,
+   "edge": 470,
    "outcome": "repair",
-   "reason": "C1 FAIL on 3 frames (last step 0.087 m) on T2",
+   "reason": "C1 FAIL on 3 frames (last step 0.061 m) on T2",
    "tier_initial": 0,
    "tier_final": 2,
-   "frames_used": 33,
-   "decision_range_m": 1.3569999933242798,
+   "frames_used": 31,
+   "decision_range_m": 1.909999966621399,
    "obligations": {
     "O1_conflict": "pass",
     "O2_step": "fail",
@@ -490,238 +595,28 @@
    "c2_flagged": false
   },
   {
-   "edge": 106,
-   "outcome": "repair",
-   "reason": "no closer evidence remains; not admitted (fail-closed)",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 37,
-   "decision_range_m": 0.2840000092983246,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "pass",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 120,
-   "outcome": "repair",
-   "reason": "hazard belief 0.52 >= 0.5",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 22,
-   "decision_range_m": 3.303999900817871,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "pass",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 167,
-   "outcome": "repair",
-   "reason": "hazard belief 0.51 >= 0.5",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 2,
-   "decision_range_m": 11.675999641418457,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "unresolved",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 205,
-   "outcome": "repair",
-   "reason": "no closer evidence remains; not admitted (fail-closed)",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 33,
-   "decision_range_m": 0.41499999165534973,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "pass",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 221,
-   "outcome": "repair",
-   "reason": "C1 FAIL on 3 frames (last step 0.115 m) on T2",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 14,
-   "decision_range_m": 2.6070001125335693,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "fail",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 226,
-   "outcome": "repair",
-   "reason": "no closer evidence remains; not admitted (fail-closed)",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 13,
-   "decision_range_m": 4.682000160217285,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "unresolved",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 366,
-   "outcome": "repair",
-   "reason": "hazard belief 0.51 >= 0.5",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 17,
-   "decision_range_m": 5.729000091552734,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "unresolved",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 370,
-   "outcome": "repair",
-   "reason": "no closer evidence remains; not admitted (fail-closed)",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 32,
-   "decision_range_m": 0.07900000363588333,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "unresolved",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 418,
-   "outcome": "repair",
-   "reason": "hazard belief 0.51 >= 0.5",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 18,
-   "decision_range_m": 2.927999973297119,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "unresolved",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 419,
-   "outcome": "repair",
-   "reason": "hazard belief 0.51 >= 0.5",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 17,
-   "decision_range_m": 2.9210000038146973,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "unresolved",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 420,
-   "outcome": "repair",
-   "reason": "no closer evidence remains; not admitted (fail-closed)",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 6,
-   "decision_range_m": 9.255000114440918,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "unresolved",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 428,
-   "outcome": "repair",
-   "reason": "no closer evidence remains; not admitted (fail-closed)",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 1,
-   "decision_range_m": 11.92199993133545,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "unresolved",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 460,
-   "outcome": "repair",
-   "reason": "no closer evidence remains; not admitted (fail-closed)",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 19,
-   "decision_range_m": 5.379000186920166,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "unresolved",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 480,
-   "outcome": "repair",
-   "reason": "hazard belief 0.53 >= 0.5",
-   "tier_initial": 2,
-   "tier_final": 2,
-   "frames_used": 1,
-   "decision_range_m": 11.722999572753906,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "unresolved",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 483,
-   "outcome": "repair",
-   "reason": "hazard belief 0.52 >= 0.5",
-   "tier_initial": 0,
-   "tier_final": 2,
-   "frames_used": 8,
-   "decision_range_m": 8.307000160217285,
-   "obligations": {
-    "O1_conflict": "pass",
-    "O2_step": "unresolved",
-    "O3_opinion": "unresolved"
-   },
-   "c2_flagged": false
-  },
-  {
-   "edge": 484,
+   "edge": 485,
    "outcome": "repair",
    "reason": "no closer evidence remains; not admitted (fail-closed)",
    "tier_initial": 2,
    "tier_final": 2,
-   "frames_used": 9,
-   "decision_range_m": 6.735000133514404,
+   "frames_used": 20,
+   "decision_range_m": 0.3310000002384186,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "pass",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 625,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 41,
+   "decision_range_m": 8.005000114440918,
    "obligations": {
     "O1_conflict": "pass",
     "O2_step": "unresolved",
@@ -730,16 +625,423 @@
    "c2_flagged": false
   },
   {
-   "edge": 514,
+   "edge": 627,
    "outcome": "repair",
-   "reason": "hazard belief 0.53 >= 0.5",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 43,
+   "decision_range_m": 6.814000129699707,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "pass",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 628,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 51,
+   "decision_range_m": 4.015999794006348,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "pass",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 696,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 62,
+   "decision_range_m": 0.42100000381469727,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 841,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 23,
+   "decision_range_m": 1.4149999618530273,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "pass",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 847,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 17,
+   "decision_range_m": 2.052000045776367,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "unresolved",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 850,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
    "tier_initial": 0,
    "tier_final": 2,
    "frames_used": 15,
-   "decision_range_m": 8.138999938964844,
+   "decision_range_m": 2.763000011444092,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "pass",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 902,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 33,
+   "decision_range_m": 0.9070000052452087,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "pass",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 911,
+   "outcome": "repair",
+   "reason": "C1 FAIL on 5 frames (last step 0.092 m) on T2",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 31,
+   "decision_range_m": 2.125999927520752,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "fail",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  }
+ ],
+ "b3_proposed": [
+  {
+   "edge": 224,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 14,
+   "decision_range_m": 3.6530001163482666,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 247,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 30,
+   "decision_range_m": 2.3440001010894775,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 249,
+   "outcome": "repair",
+   "reason": "C1 FAIL on 9 frames (last step 0.119 m) on T2",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 40,
+   "decision_range_m": 0.6779999732971191,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "fail",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 251,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 23,
+   "decision_range_m": 0.05900000035762787,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 353,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 12,
+   "decision_range_m": 8.668999671936035,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 356,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 15,
+   "decision_range_m": 7.705999851226807,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 375,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 27,
+   "decision_range_m": 1.9299999475479126,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 380,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 29,
+   "decision_range_m": 1.6039999723434448,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "pass",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 466,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 29,
+   "decision_range_m": 1.8869999647140503,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 470,
+   "outcome": "repair",
+   "reason": "C1 FAIL on 4 frames (last step 0.061 m) on T2",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 32,
+   "decision_range_m": 1.7059999704360962,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "fail",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 485,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 20,
+   "decision_range_m": 0.3310000002384186,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "pass",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 625,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 41,
+   "decision_range_m": 8.005000114440918,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 627,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 43,
+   "decision_range_m": 6.814000129699707,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 628,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 51,
+   "decision_range_m": 4.015999794006348,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 696,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 62,
+   "decision_range_m": 0.42100000381469727,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 841,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 23,
+   "decision_range_m": 1.4149999618530273,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "pass",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 847,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 17,
+   "decision_range_m": 2.052000045776367,
    "obligations": {
     "O1_conflict": "pass",
     "O2_step": "unresolved",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 850,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 0,
+   "tier_final": 0,
+   "frames_used": 15,
+   "decision_range_m": 2.763000011444092,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "not_required",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 902,
+   "outcome": "repair",
+   "reason": "no closer evidence remains; not admitted (fail-closed)",
+   "tier_initial": 2,
+   "tier_final": 2,
+   "frames_used": 33,
+   "decision_range_m": 0.9070000052452087,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "pass",
+    "O3_opinion": "unresolved"
+   },
+   "c2_flagged": false
+  },
+  {
+   "edge": 911,
+   "outcome": "repair",
+   "reason": "C1 FAIL on 8 frames (last step 0.075 m) on T2",
+   "tier_initial": 0,
+   "tier_final": 2,
+   "frames_used": 34,
+   "decision_range_m": 1.3259999752044678,
+   "obligations": {
+    "O1_conflict": "pass",
+    "O2_step": "fail",
     "O3_opinion": "unresolved"
    },
    "c2_flagged": false
