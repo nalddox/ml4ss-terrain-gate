@@ -37,8 +37,8 @@ POLICY = {
     'b3_proposed': ('Proposed', BLUE, 'o', 7.0, 6),
     'b3_tmc': ('TMC', ORANGE, 's', 6.5, 5),
     'b3_tmc_cal': ('TMC (cal.)', AQUA, 'D', 6.0, 5),
-    'b2_veto': ('Veto (B2)', GRAY, '^', 6.5, 4),
-    'b0_map': ('Map only (B0)', GRAY, 'v', 6.5, 4),
+    'b2_veto': ('Veto', GRAY, '^', 6.5, 4),
+    'b0_map': ('Map only', GRAY, 'v', 6.5, 4),
     'b3_proposed_noage': ('−age', GRAY, 'P', 5.0, 3),
     'b3_proposed_notemporal': ('−temporal', GRAY, 'X', 5.0, 3),
     'b3_proposed_dempster': ('Dempster', GRAY, 'h', 5.0, 3),
@@ -126,7 +126,7 @@ def policy_frontier(policy, conds, name='policy_frontier', h=2.5, xlabel='unnece
             ax.errorbar(x, y, yerr=[[y - lo], [hi - y]], fmt=mk, color=col, ms=ms, mec='white', mew=0.6,
                         elinewidth=0.9, capsize=0, zorder=z, label=label)
         if b0:
-            ax.text(0.03, 0.97, f'B0 (map only): {b0["k"] / b0["n"]:.2f}', transform=ax.transAxes, va='top',
+            ax.text(0.03, 0.97, f'Map only: {b0["k"] / b0["n"]:.2f}', transform=ax.transAxes, va='top',
                     color=INK_MUTED, fontsize=6.5)
         ax.set_title(CONDS[cond])
         ax.set_xlabel(xlabel)

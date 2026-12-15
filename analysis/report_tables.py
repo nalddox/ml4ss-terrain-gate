@@ -18,8 +18,8 @@ METHODS = [('map_only', 'Map prior'), ('camera', 'Camera'), ('lidar', 'LiDAR'), 
            ('attention', 'Attention'), ('ds_fixed', 'DS, fixed masses'), ('tmc', 'TMC'), ('tmc_cal', 'TMC, calibrated'),
            ('proposed', '\\textbf{Proposed}'), ('proposed_noage', '\\quad $-$age'),
            ('proposed_notemporal', '\\quad $-$temporal'), ('proposed_dempster', '\\quad Dempster')]
-POLICIES = [('b0_map', 'B0 map only'), ('b2_veto', 'B2 veto'), ('b3_tmc', 'B3a TMC'), ('b3_tmc_cal', 'B3a TMC, cal.'),
-            ('b3_proposed', '\\textbf{B3b proposed}'), ('b3_proposed_noage', '\\quad $-$age'),
+POLICIES = [('b0_map', 'Map only'), ('b2_veto', 'Veto'), ('b3_tmc', 'Gate: TMC'), ('b3_tmc_cal', 'Gate: TMC, cal.'),
+            ('b3_proposed', '\\textbf{Gate: proposed}'), ('b3_proposed_noage', '\\quad $-$age'),
             ('b3_proposed_notemporal', '\\quad $-$temporal'), ('b3_proposed_dempster', '\\quad Dempster')]
 CONDS = [('none', 'Clean'), ('map_flip', 'Stale map'), ('adversarial', 'Adversarial'), ('missing_lidar', 'Missing LiDAR')]
 
@@ -152,8 +152,12 @@ def numbers(m, res, comp):
     return '\n'.join(f'\\newcommand{{\\{k}}}{{{v}}}' for k, v in out.items())
 
 
+STAGES = {'load': 'load cache', 'c1': 'C1 checker', 'route': 'routes', 'train': 'training', 'gate': 'gating',
+          'evaluate': 'metrics', 'attribution': 'attribution', 'receipt': 'decision records'}
+
+
 def compute_table(comp):
-    rows = [(k, f'{v:.0f}') for k, v in comp['stages_s'].items()]
+    rows = [(STAGES.get(k, k), f'{v:.0f}') for k, v in comp['stages_s'].items()]
     lines = ['\\begin{tabular}{@{}lr@{}}', '\\toprule', 'Stage & s \\\\', '\\midrule']
     lines += [f'{k} & {v} \\\\' for k, v in rows]
     lines += ['\\midrule', f'total wall & {comp["wall_s"]:.0f} \\\\',
