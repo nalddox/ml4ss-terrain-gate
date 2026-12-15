@@ -47,10 +47,11 @@ Zone.Identifier
 # Experiment outputs (model checkpoints; receipts and json summaries are committed)
 experiments/**/*.pt
 
-# Submission tarballs and scripts (proposal_submission.sh, progress_submission.sh)
+# Submission tarballs and scripts (proposal_, progress_, final_submission.sh)
 *.tar.gz
 proposal_submission.sh
 progress_submission.sh
+final_submission.sh
 # Stock ICML example paper (reference only; report.tex uses icml2025.sty)
 report/icml_template.tex
 
