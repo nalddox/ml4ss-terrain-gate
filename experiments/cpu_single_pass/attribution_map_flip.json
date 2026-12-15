@@ -1,0 +1,10625 @@
+{
+ "0": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "14": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "15": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "37": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "38": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "39": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "40": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "41": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "42": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "43": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "44": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "45": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "46": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "56": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "57": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "58": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "59": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "60": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "61": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "62": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "63": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "81": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "109": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "116": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "118": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "127": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "128": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "129": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "130": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "131": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "132": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "133": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "134": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "135": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "136": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "150": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "151": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "152": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "153": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "154": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "155": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "156": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "157": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "159": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "160": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "161": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "162": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "163": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "164": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "165": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "168": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "169": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "171": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "172": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "173": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "174": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "176": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "182": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "205": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "206": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "207": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "209": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "210": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "211": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "226": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "227": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "239": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "240": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "241": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "242": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "243": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "244": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "252": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "253": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "256": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "257": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "258": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "267": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "268": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "269": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "270": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "271": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "300": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "301": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "305": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "310": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "311": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "312": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "313": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "314": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "318": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "324": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "326": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "327": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "335": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "347": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "349": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "350": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "364": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "365": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "409": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "410": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "411": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "412": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "413": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "414": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "415": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "416": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "425": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "426": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "428": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "429": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "445": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "446": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "447": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "473": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "474": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "476": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "477": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "492": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "504": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "505": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "506": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "507": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "508": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "509": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "510": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "511": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "512": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "513": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "514": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "515": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "516": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "531": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "553": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "568": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "570": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "571": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "572": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "573": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "map",
+    "C1"
+   ],
+   [
+    "map",
+    "C2"
+   ]
+  ],
+  "consistent": true
+ },
+ "574": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "575": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "576": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "615": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "622": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "698": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "699": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "700": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "714": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "715": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "716": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "717": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "718": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "726": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "754": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "755": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "756": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "757": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "758": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "766": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "767": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "774": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "775": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "776": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "778": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "780": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "781": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "785": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "819": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "820": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "841": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "842": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "843": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "857": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "914": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "915": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "916": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "16": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "17": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "18": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "93": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "94": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "124": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "125": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "126": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "194": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "195": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "198": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "199": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "200": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "201": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "202": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "203": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "204": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "219": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "220": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "235": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "291": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "292": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "293": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "302": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "303": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "304": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "306": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "307": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "308": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "315": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "316": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "317": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "319": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "320": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "321": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "322": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "323": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "334": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "336": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "337": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "338": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "339": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "340": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "341": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "342": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "343": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "344": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "346": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "405": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "406": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "417": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "418": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "419": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "448": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "449": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "450": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "453": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "454": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "478": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "479": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ],
+   [
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "480": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "481": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "490": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "491": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "501": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "502": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "503": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "532": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "533": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "534": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "535": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "541": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "542": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "543": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "544": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "546": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "547": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "549": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "550": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "551": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "552": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "554": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "555": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "556": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "557": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "558": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "559": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "560": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "562": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "564": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "565": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "566": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "611": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "612": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "613": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "617": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "618": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "632": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "643": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "644": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "655": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "656": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "657": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "658": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "659": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "660": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "665": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "666": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "668": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "669": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "670": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "679": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "681": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "689": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "720": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "722": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "723": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "lidar",
+    "C1"
+   ],
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "725": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "730": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "759": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "760": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "761": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "762": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "763": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "765": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "794": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "795": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "796": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "797": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "798": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "817": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "818": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "845": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "858": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "859": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "912": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "919": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "920": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "19": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "20": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "21": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "22": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "23": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "24": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "25": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "35": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "36": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "47": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "48": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "86": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "87": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "88": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "89": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "107": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "108": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "111": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "112": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "113": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "114": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "117": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "120": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "137": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "147": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "148": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "149": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "166": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "167": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "245": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "246": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "247": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "248": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "249": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "250": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "251": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "254": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "255": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "260": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "353": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "354": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "355": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "camera",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "356": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "459": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "460": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "461": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "462": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "463": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "464": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "lidar",
+    "C1"
+   ],
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "465": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "C1"
+   ],
+   [
+    "lidar",
+    "C1"
+   ],
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "466": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "467": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "468": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "469": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "470": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "471": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "545": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "620": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "621": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "623": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "624": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "625": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "626": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "627": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "628": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "629": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "631": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 4,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "645": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "646": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "647": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "648": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "649": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "663": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "664": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "690": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "691": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "692": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "693": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "694": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "695": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "696": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "697": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "738": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "739": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "812": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "813": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "814": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "822": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "823": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "824": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "840": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "865": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "866": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "867": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "901": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "902": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "908": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "909": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "910": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "911": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "2": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "3": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "4": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "5": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "6": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "7": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "8": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "9": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "10": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "11": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "12": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "64": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "65": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "66": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "67": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "68": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "69": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "70": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "71": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "72": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "74": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "75": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "76": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "77": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "95": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "96": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "97": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "98": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "99": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "100": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "177": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "178": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "179": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "181": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "183": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "184": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "185": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "186": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "188": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "189": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "190": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "191": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "192": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "261": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "262": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "273": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "274": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "275": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "276": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "277": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "278": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "279": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "281": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "282": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "289": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "290": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "294": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "295": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "309": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "325": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "366": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "C1"
+   ],
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "382": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "390": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "391": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "392": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "393": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ],
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "400": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "401": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "407": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "408": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "431": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "439": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "440": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "442": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "443": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "444": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 4,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "482": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "483": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "484": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "519": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "520": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "521": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "522": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "523": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "524": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "525": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "577": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "578": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "579": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "580": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "581": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "584": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "585": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "586": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "587": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "588": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "589": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "590": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "591": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "592": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "593": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "594": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "595": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "596": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "597": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "598": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "599": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "603": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "609": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "710": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "711": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "712": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "713": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "737": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "768": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "769": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "770": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "771": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "772": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "773": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "868": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "872": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "873": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "874": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "875": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "876": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "877": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "878": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "879": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "886": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "918": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "921": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "922": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "26": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "27": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "28": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "49": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "50": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "51": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "52": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "78": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "79": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "82": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "83": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "84": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "85": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 4,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "101": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "102": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "103": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "104": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "105": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "122": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "123": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "138": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "139": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "140": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "141": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "142": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "143": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "144": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "180": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "196": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "197": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "212": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "213": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "214": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "215": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "216": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "217": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "218": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "221": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "222": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "223": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "224": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "225": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "228": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "229": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "230": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "231": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "232": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "233": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "234": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "259": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "263": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "265": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "266": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "272": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "283": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 4,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "284": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "285": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "286": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "287": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "288": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "C1"
+   ],
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "352": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "357": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "358": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "359": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "360": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "361": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "362": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "363": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "367": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "368": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "369": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "373": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "374": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "375": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "376": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "377": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "378": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "379": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "380": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "381": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "383": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "384": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "385": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "386": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "387": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "388": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "389": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "394": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "395": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "396": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "397": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "398": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "399": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "420": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "421": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "422": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "423": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "424": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "430": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "432": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "433": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "434": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "435": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "441": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "451": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "485": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "493": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "494": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "495": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "496": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "497": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "498": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "499": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "500": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "526": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "528": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "529": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "530": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "536": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "537": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "538": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "539": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "540": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "604": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "605": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "606": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "607": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "634": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "635": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "636": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "637": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "638": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "639": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "640": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "641": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "642": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "650": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "651": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "652": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "653": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "654": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "672": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 4,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "673": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "674": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "675": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "676": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "677": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "678": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "682": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "683": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "684": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "685": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "686": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "687": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "688": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 4,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "728": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "729": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "732": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "C1"
+   ],
+   [
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "733": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "735": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "736": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ]
+  ],
+  "consistent": true
+ },
+ "741": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "744": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "745": {
+  "outcome": "act",
+  "intervention": "remove",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ]
+  ],
+  "consistent": true
+ },
+ "746": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "748": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "750": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "752": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "782": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "786": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "787": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "788": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "789": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "790": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "camera",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "800": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 4,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "802": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "803": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 4,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "805": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 4,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "806": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "807": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 4,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "810": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "811": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 4,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "815": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "816": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "825": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "826": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "827": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "828": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "847": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "camera",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "848": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "849": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "850": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "860": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "861": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "862": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "880": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "881": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "882": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "883": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "camera"
+   ],
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "884": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "lidar"
+   ],
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "885": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "890": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "892": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "893": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": null,
+  "sets": [],
+  "consistent": true
+ },
+ "894": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "camera",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "895": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 4,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "896": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "897": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 1,
+  "sets": [
+   [
+    "lidar"
+   ],
+   [
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "898": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "899": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "camera",
+    "map",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "900": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 3,
+  "sets": [
+   [
+    "camera",
+    "lidar",
+    "C1"
+   ],
+   [
+    "lidar",
+    "map",
+    "C1"
+   ]
+  ],
+  "consistent": true
+ },
+ "904": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ],
+   [
+    "lidar",
+    "map"
+   ]
+  ],
+  "consistent": true
+ },
+ "906": {
+  "outcome": "repair",
+  "intervention": "report_clear",
+  "k": 2,
+  "sets": [
+   [
+    "camera",
+    "map"
+   ]
+  ],
+  "consistent": true
+ }
+}

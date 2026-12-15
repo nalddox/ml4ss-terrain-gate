@@ -24,6 +24,7 @@ report, Fall 2026. Code: \url{https://github.com/nalddox/ml4ss-terrain-gate}.}
 \makeatother
 
 \input{tables/numbers}
+\input{tables/single_pass_numbers}
 
 \icmltitlerunning{Evidential Fusion for Calibrated Edge Traversability}
 
@@ -238,7 +239,9 @@ Intervening on nothing reproduces every decision. These are counterfactuals thro
 (north, 2{,}872 frames; south, 2{,}640 frames, at 2\,Hz) with an RGB camera, a 3D LiDAR and SLAM poses. The south
 SLAM frame is mapped into the north frame by a fixed rigid transform (100\% of south poses land on drivable map
 pixels). OSM footways within 15\,m of either trajectory are cut into edges of at most 10\,m; one joint graph covers
-both drives, so an edge seen twice is one edge with frames from both. A frame observes an edge within 12\,m and
+both drives, so an edge seen twice is one edge with frames from both; likewise, the frames of an edge passed on
+several drive-bys (\SPMultiEdges{} edges, \SPMultiHaz{} of them hazards) are ordered by range into one approach
+(Section~\ref{sec:singlepass}). A frame observes an edge within 12\,m and
 $\pm50^\circ$ of the heading. \NEdges{} edges are observed (\NRows{} edge-frame rows).
 
 \textbf{Labels} come from the GND traversability map (registered to SLAM): an edge is a hazard if its centreline
@@ -332,6 +335,25 @@ by these data.
 
 \begin{table}[t]
 \centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/single_pass.tex}
+\caption{Merged drive-bys (main results) vs.\ each edge's longest single drive-by: hazard-edge false admissions
+(of \SPNHaz{}, pooled over seeds) and unnecessary rejection. Same edges, folds and seeds.}
+\label{tab:singlepass}
+\end{table}
+
+\subsection{One drive-by per edge}\label{sec:singlepass}
+Merging drive-bys lets accumulation sum evidence from passes minutes apart, which a robot on a single approach would
+not have. Keeping only each edge's longest drive-by (\SPRows{} rows; Table~\ref{tab:singlepass}) leaves the result
+intact and widens the gap: under the stale map the proposed gate admits \SPFAProposedStale{} hazard-edge decisions
+(TMC \SPFATMCStale, calibrated \SPFATMCCalStale), and under the adversarial camera \SPFAProposedAdv{} (TMC
+\SPFATMCAdv, calibrated \SPFATMCCalAdv). The cost moves to the decision range: with fewer frames to accumulate, the
+proposed gate decides at a median of \SPRangeSingle\,m instead of \SPRangeMerged\,m under the stale map and rejects
+slightly more traversable edges (UR \SPURMerged{} to \SPURSingle). Calibrated TMC keeps the higher per-frame AUROC
+(\SPAUROCCal{} vs \SPAUROCProposed{} clean).
+
+\begin{table}[t]
+\centering\scriptsize
 \setlength{\tabcolsep}{2.2pt}
 \input{tables/routes.tex}
 \caption{Routes (\RoutePairs{} start--goal pairs, mean of 5 seeds): repair success, routes that traversed a hazard
@@ -396,8 +418,8 @@ staleness they guard against.
 	\item \textbf{Conservatism.} The gate rejects most traversable edges, mainly through C1 coverage and the T2
 	two-frame rule; on routes this becomes operator assists. A stronger C1 (an incline or stair-plane detector) would
 	recover many of them.
-	\item \textbf{Replay.} Decisions come from recorded approaches, so they do not depend on route direction; the
-	operator is simulated from labels. Labels inherit $\sim$1\,m map registration slack.
+	\item \textbf{Replay.} Decisions come from recorded approaches, so they do not depend on route direction, and an
+	edge's drive-bys are merged into one approach (Section~\ref{sec:singlepass}); the operator is simulated from labels. Labels inherit $\sim$1\,m map registration slack.
 	\item \textbf{Single campus, injected staleness.} North and south drives are pooled, not a shift test, and map
 	staleness is injected. No cross-campus claim is made.
 	\item \textbf{Shared sensor.} C1 and the LiDAR view share the sensor, so a LiDAR fault can affect both.

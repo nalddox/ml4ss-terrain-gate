@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge traversability demo</title>
+<meta name="claude:search" content="A frame-by-frame walkthrough of a delivery robot approaching one sidewalk edge. Each step shows the camera frame, the robot's position on the route map, the camera, LiDAR and map opinions with belief and uncertainty bars, the fused opinion over the approach, and the decision of a fail-closed gate compared with baseline fusion methods. A step-through explainer with scene and condition switches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#0b0b0b,#f2f1ee);--mut:light-dark(#52514e,#a9a8a3);
+  --line:light-dark(#e4e3df,#2a2c31);--zone:light-dark(#f5f4f1,#181a1f);
+  --prop:#257de0;--tmc:#f47230;--cal:#00b894;
+  --trav:light-dark(#2e3d50,#c9d6e6);--haz:#d62839;--unc:light-dark(#d6d5d0,#3a3c42);
+  --pass:light-dark(#1f7a4d,#5fd49a);--unres:light-dark(#a86200,#f0b252);--fail:#d62839}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-inline:max(2.5vw,16px)}
+header{padding-block:18px 10px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(26px,2.6vw,40px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+header p{margin:6px 0 0;color:var(--mut);max-width:70ch;font-size:15px}
+.pick{display:flex;flex-wrap:wrap;gap:8px 18px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--ink);padding:0 14px;min-height:44px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--prop);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 28px;padding-block:16px}
+@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}}
+.cam{position:relative;margin:0;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:4/3;max-height:46vh;width:100%}
+.cam img{width:100%;height:100%;object-fit:contain;display:block;transition:opacity .15s}
+.cam .tag.switch{background:var(--prop)}
+.cam .tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.66);color:#fff;padding:6px 10px;border-radius:8px;font-size:15px;font-weight:600}
+.cam .warn{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(214,40,57,.9);color:#fff;padding:6px 10px;border-radius:8px;font-size:14px}
+.cam .pre{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;background:rgba(0,0,0,.6);font-size:clamp(18px,2vw,26px);font-weight:600;padding:20px}
+.narr{background:var(--zone);border-radius:12px;padding:14px 16px;font-size:18px;line-height:1.45;min-height:5.5em}
+.narr b{font-weight:650}
+.lefttwo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:560px){.lefttwo{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:14px;font-weight:600;color:var(--mut);margin:0 0 6px}
+.panel{display:flex;flex-direction:column;gap:6px}
+svg{display:block;width:100%}
+.mapsvg{height:240px;background:var(--zone);border-radius:12px}
+.c1svg{height:240px;background:var(--zone);border-radius:12px}
+.right{display:flex;flex-direction:column;gap:16px}
+.verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vc{border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.vc .who{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.vc .who i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.vc .st{font-size:clamp(20px,1.9vw,28px);font-weight:700;line-height:1.1;margin-top:4px}
+.vc .why{font-size:13px;color:var(--mut);margin-top:2px}
+.st.act{color:var(--pass)}.st.repair{color:var(--haz)}.st.defer{color:var(--unres)}.st.wait{color:var(--mut)}
+.vc.bad{border-color:var(--haz);background:color-mix(in srgb,var(--haz) 8%,transparent)}
+.vc.good{border-color:var(--pass)}
+.small{font-size:14px;color:var(--mut)}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+@media(max-width:560px){.ops{grid-template-columns:minmax(0,1fr)}}
+.op{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.op .bar{position:relative;height:18px;border-radius:4px;overflow:visible;display:flex;background:var(--unc)}
+.op .bar span{height:100%}
+.op .bar .t{background:var(--trav);border-radius:4px 0 0 4px}.op .bar .h{background:var(--haz)}
+.op .bar .tau{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:2px}
+.op.f{font-weight:650}.op.f .bar{height:24px}
+.op .n{text-align:right;font-variant-numeric:tabular-nums}
+.op.off{opacity:.35}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.chartsvg{height:200px}
+.obl{display:flex;flex-direction:column;gap:6px}
+.ob{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.ob .s{flex:none;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;color:#fff;min-width:7.5em;text-align:center}
+.s.pass{background:var(--pass)}.s.unresolved{background:var(--unres)}.s.fail{background:var(--fail)}.s.not_required{background:var(--unc);color:var(--ink)}
+.transport{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;z-index:2}
+.transport button{font:inherit;font-weight:600;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--zone);color:var(--ink);cursor:pointer;padding:0 14px}
+.transport input{flex:1 1 240px;accent-color:var(--prop);height:44px}
+.transport .pos{font-variant-numeric:tabular-nums;font-weight:600;min-width:12em}
+.ending{border-top:1px solid var(--line);padding-block:22px 28px}
+.ending h2{font-size:22px;color:var(--ink);margin-bottom:10px}
+.grid{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td .o{font-weight:700}.o.act{color:var(--pass)}.o.repair{color:var(--haz)}
+td .bad{background:color-mix(in srgb,var(--haz) 14%,transparent);border-radius:6px;padding:1px 6px}
+.note{color:var(--mut);font-size:14px;max-width:90ch}
+.mism{background:var(--haz);color:#fff;padding:8px 12px;border-radius:8px;margin-top:8px;display:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.cam img{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div>
+    <h1>Should the robot take this edge?</h1>
+    <p>A delivery robot drives toward one edge of its planned route, at 2 frames per second, using real GND recordings from UMD McKeldin Mall. Each frame, camera, LiDAR and the map each give an opinion (belief and uncertainty). These are fused, and a fail-closed gate decides: <b>act</b> (take the edge), <b>defer</b> (take a closer frame), or <b>repair</b> (remove it from the route).</p>
+  </div>
+  <div class="pick">
+    <div><h2>Scene</h2><div class="seg" id="scenes" role="group" aria-label="Scene"></div></div>
+    <div><h2>Condition</h2><div class="seg" id="conds" role="group" aria-label="Condition"></div></div>
+  </div>
+</header>
+
+<main class="band stage">
+  <section class="panel" aria-label="What the robot sees">
+    <figure class="cam" id="cam"><img id="img" alt="Front camera frame"><div class="tag" id="camtag"></div><div class="warn" id="camwarn" hidden></div><div class="pre" id="pre" hidden></div></figure>
+    <div class="narr" id="narr" aria-live="polite"></div>
+    <div class="lefttwo">
+      <div class="panel"><h2>Position on the route map (this edge outlined; red = hazard in ground truth; gray dots = other passes)</h2><svg class="mapsvg" id="map" role="img" aria-label="Route map"></svg></div>
+      <div class="panel"><h2 id="c1h">Checker C1: LiDAR height profile along the edge</h2><svg class="c1svg" id="c1" role="img" aria-label="C1 height profile"></svg></div>
+    </div>
+  </section>
+
+  <section class="right" aria-label="What the system decides">
+    <div class="panel"><h2>Gate decision at this frame</h2><div class="verdicts" id="verdicts"></div><div class="small" id="others"></div><div class="mism" id="mism"></div></div>
+    <div class="panel">
+      <h2>Opinions at this frame</h2>
+      <div class="legend"><span><i style="background:var(--trav)"></i>belief traversable</span><span><i style="background:var(--haz)"></i>belief hazard</span><span><i style="background:var(--unc)"></i>uncertainty</span><span><i style="background:var(--ink);width:3px"></i>act threshold τ</span></div>
+      <div class="ops" id="ops"></div>
+    </div>
+    <div class="panel"><h2>Fused belief “traversable” as the robot closes in, left to right (dashed: each method's act threshold τ)</h2><svg class="chartsvg" id="chart" role="img" aria-label="Fused belief over frames"></svg></div>
+    <div class="panel"><h2>Proposed gate obligations at this frame</h2><div class="obl" id="obl"></div></div>
+  </section>
+</main>
+
+<div class="band transport">
+  <button id="prev" aria-label="Previous frame">◀</button>
+  <button id="play" aria-label="Play">Play</button>
+  <button id="next" aria-label="Next frame">▶</button>
+  <input type="range" id="slider" min="0" max="1" value="0" aria-label="Frame">
+  <span class="pos" id="pos"></span>
+  <span class="small">Keys: ← → step · space play · Home / End · 1–4 scene · c condition</span>
+</div>
+
+<section class="band ending" aria-label="How it ended">
+  <h2 id="endh">How it ended</h2>
+  <div class="grid"><table id="endt"></table></div>
+  <p class="note" id="attr"></p>
+  <p class="note">Numbers are from the project's seed-0 run, scored on held-out fold <span id="foldname"></span> (5-fold location cross-validation). <code>analysis/demo_trace.py</code> retrains that fold and asserts that every decision shown here matches <code>experiments/cpu/decisions_*.json</code>. The gate is replayed in the browser from the recorded opinions, and a banner appears if the replay disagrees with the recorded decision. Camera images are the real frames. An edge passed on several drive-bys is treated as one approach, with every pass’s frames ordered by distance (as in the full run), so its frames switch between passes; each one is labelled with its pass. Under “Stale map + fooled camera”, the camera <em>features</em> of hazard edges are swapped for those of a flat sidewalk; the image shown is unchanged.</p>
+</section>
+
+<script src="trace.js"></script>
+<script>
+{
+const TR = window.TRACE;
+const SCENES = [
+  {id: '720', name: 'Stairs, mapped as footway',
+   intro: 'Ground truth (GND map): <b>stairs</b>. OpenStreetMap tags this edge as a <b>footway</b>, so the map is already wrong here, without any injection.'},
+  {id: '858', name: 'Stairs, mapped as steps',
+   intro: 'Ground truth: <b>stairs</b> (a stairwell behind the railings). OpenStreetMap tags it <b>steps</b>, which is correct on the clean map. Switch to “Stale map” to see what happens when the label is wrong.'},
+  {id: '431', name: 'Stairs beside the walkway', cond: 'adversarial',
+   intro: 'Ground truth: <b>stairs</b>. The robot drives along the walkway, and the steps and railing are visible on its left; GND marks this edge as touching stairs. OpenStreetMap tags it <b>steps</b>. Opens on “Stale map + fooled camera”: C1 measures 10–17 cm steps on the last 7 frames, yet both TMC variants admit the edge. On “Stale map”, TMC’s camera catches the stairs first (repair at frame 6), while the proposed gate refuses only at the end, with b<sub>trav</sub> 0.95 against τ 0.99.'},
+  {id: '204', name: 'Ordinary walkway',
+   intro: 'Ground truth: <b>traversable walkway</b>. The control case: the gate has to admit good edges too, not refuse everything.'},
+];
+const CONDS = [['none', 'Clean map'], ['map_flip', 'Stale map'], ['adversarial', 'Stale map + fooled camera']];
+const M = [ // gated methods: key in frame, gate key, label, colour
+  {k: 'tmc', g: 'tmc', p: 'b3_tmc', name: 'TMC', col: 'var(--tmc)'},
+  {k: 'tmc_cal', g: 'tmc_cal', p: 'b3_tmc_cal', name: 'TMC, calibrated', col: 'var(--cal)'},
+  {k: 'proposed', g: 'proposed', p: 'b3_proposed', name: 'Proposed', col: 'var(--prop)'},
+];
+const OBL = {O1_conflict: 'C2 view conflict K below κ', O2_step: 'C1 step check (T1+: pass; T2: pass on 2 frames ≥ 1 m apart)', O3_opinion: 'belief traversable ≥ τ and uncertainty ≤ τ_u'};
+const SNAME = {pass: 'pass', unresolved: 'unresolved', fail: 'fail', not_required: 'not required'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const f2 = x => x == null ? '–' : (+x).toFixed(2);
+const ft = t => t > 0.99 ? (+t).toFixed(4) : (+t).toFixed(2);  // thresholds
+const $ = id => document.getElementById(id);
+const when = s => s < 60 ? `+${Math.round(s)} s` : `+${(s / 60).toFixed(1)} min`;
+
+let S = {scene: 0, cond: 'none', i: 0, timer: null};
+
+// ---------------------------------------------------------------- gate replay (src/gate.py decide_edge)
+function spread(rs, n, gap) {
+  if (rs.length < n) return false;
+  const s = [...rs].sort((a, b) => a - b);
+  return s[s.length - 1] - s[0] >= (n > 1 ? gap : 0);
+}
+function replay(frames, key, G, P) {
+  let tier = frames[0].tier, pass = [], fail = [], out = [], done = null;
+  frames.forEach((f, n) => {
+    if (done !== null) { out.push(null); return; }
+    const [bt, bh, u] = f[key].fused, K = f[key].K, c1 = f.c1.status;
+    if (bh >= P.beta) tier = 2;
+    if (c1 === 'pass') pass.push(f.range_m); else if (c1 === 'fail') fail.push(f.range_m);
+    const o = {O1_conflict: K < G.kappa ? 'pass' : 'unresolved'};
+    if (tier === 0) o.O2_step = 'not_required';
+    else if (spread(fail, P.c1_fail_min_frames, P.t2_min_range_gap_m)) o.O2_step = 'fail';
+    else if (c1 === 'fail') o.O2_step = 'unresolved';
+    else if (tier === 1) o.O2_step = c1 === 'pass' ? 'pass' : 'unresolved';
+    else o.O2_step = (c1 === 'pass' && spread(pass, P.t2_min_frames, P.t2_min_range_gap_m)) ? 'pass' : 'unresolved';
+    o.O3_opinion = (bt >= G.tau && u <= P.tau_u) ? 'pass' : 'unresolved';
+    let st = 'defer';
+    if (bh >= P.tau_repair || o.O2_step === 'fail') st = 'repair';
+    else if (Object.values(o).every(v => v === 'pass' || v === 'not_required')) st = 'act';
+    if (st === 'defer' && n === frames.length - 1) st = 'repair_end';
+    out.push({tier, o, st, bt, bh, u, K, tau: G.tau});
+    if (st !== 'defer') done = n;
+  });
+  return {steps: out, at: done};
+}
+
+// ---------------------------------------------------------------- model
+function current() {
+  const sc = SCENES[S.scene], E = TR.edges[sc.id], C = E.conditions[S.cond], F = TR.folds[E.fold];
+  const runs = {};
+  for (const m of M) runs[m.k] = replay(C.frames, m.k, F.gate[m.g], F);
+  return {sc, E, C, F, runs};
+}
+
+// ---------------------------------------------------------------- render: controls
+function buttons() {
+  $('scenes').innerHTML = SCENES.map((s, j) => `<button id="sc${j}" aria-pressed="${j === S.scene}">${esc(s.name)}</button>`).join('');
+  $('conds').innerHTML = CONDS.map(([k, n]) => `<button id="cd_${k}" aria-pressed="${k === S.cond}">${esc(n)}</button>`).join('');
+  SCENES.forEach((s, j) => $('sc' + j).onclick = () => pickScene(j));
+  CONDS.forEach(([k]) => $('cd_' + k).onclick = () => { S.cond = k; stop(); draw(); });
+}
+
+// ---------------------------------------------------------------- render: camera, narration
+function camera(X) {
+  const {C, E} = X, n = C.frames.length, i = S.i, f = C.frames[Math.max(0, i - 1)];
+  $('img').src = f.img;
+  $('img').style.opacity = i === 0 ? .55 : 1;
+  $('camtag').textContent = i === 0 ? 'Before arrival' : `Frame ${i} of ${n} · ${f2(f.range_m)} m to the edge` + (E.n_passes > 1 ? ` · pass ${f.pass_no} of ${E.n_passes} (${when(f.t_rel_s)})` : '');
+  const prevf = i > 1 ? C.frames[i - 2] : null;
+  $('camtag').classList.toggle('switch', !!(prevf && prevf.pass_no !== f.pass_no));
+  const pre = $('pre');
+  pre.hidden = i !== 0;
+  pre.textContent = `The route was planned on the map. Approach begins ${f2(C.frames[0].range_m)} m out. Press ▶ or →.`;
+  const w = $('camwarn');
+  w.hidden = !(S.cond === 'adversarial' && E.label === 1 && i > 0);
+  w.textContent = 'Injected: this frame’s camera features are those of a flat sidewalk (the image is real).';
+}
+
+const ST = {act: 'ACT', defer: 'defer', repair: 'REPAIR', repair_end: 'REPAIR', wait: '–'};
+function stateAt(run, i) {               // i = 1-based frame; 0 = before arrival
+  if (i === 0) return {st: 'wait', why: 'waiting for the first frame'};
+  if (run.at !== null && i - 1 > run.at) {
+    const d = run.steps[run.at];
+    return {st: d.st === 'repair_end' ? 'repair' : d.st, why: `decided at frame ${run.at + 1}`, past: true, d};
+  }
+  const d = run.steps[i - 1];
+  const why = d.st === 'act' ? `b ${f2(d.bt)} ≥ τ ${ft(d.tau)}, u ${d.u.toFixed(3)}` :
+    d.st === 'repair_end' ? 'no closer frame; never cleared τ' :
+    d.st === 'repair' ? (d.bh >= 0.5 ? `hazard belief ${f2(d.bh)}` : 'C1 step persists') :
+    'waiting: ' + Object.entries(d.o).filter(([, v]) => v !== 'pass' && v !== 'not_required').map(([k]) => ({O1_conflict: 'conflict', O2_step: 'C1', O3_opinion: 'belief'}[k])).join(', ');
+  return {st: d.st === 'repair_end' ? 'repair' : d.st, why, d};
+}
+
+function narrate(X) {
+  const {sc, E, C, F, runs} = X, i = S.i, n = C.frames.length;
+  const f0 = C.frames[0];
+  if (i === 0) {
+    const [mt, mh, mu] = f0.proposed.map, b0 = C.policies.b0_map.outcome;
+    const tag = S.cond === 'none' ? E.tag : (E.label === 1 ? 'footway (stale)' : E.tag);
+    return `${sc.intro}<br>Map label: <b>${esc(tag)}</b>, ${f2(f0.map_age_y)} years old. The proposed fusion discounts it by age, giving the map opinion b<sub>trav</sub> ${f2(mt)}, b<sub>haz</sub> ${f2(mh)}, u ${f2(mu)}. `
+      + `Routing on the map alone would <b>${b0 === 'act' ? 'take' : 'avoid'}</b> this edge. Risk tier from OSM: <b>T${f0.tier}</b>.`
+      + (E.n_passes > 1 ? `<br><b>The robot passed this edge ${E.n_passes} separate times.</b> The system merges every pass’s frames into one sequence ordered by distance, so the camera switches between drives (the frame label turns blue on a switch).` : '');
+  }
+  const f = C.frames[i - 1], P = f.proposed, parts = [];
+  const pf = i > 1 ? C.frames[i - 2] : null;
+  if (E.n_passes > 1 && pf && pf.pass_no !== f.pass_no) parts.push(`<i>Switch to pass ${f.pass_no} (${when(f.t_rel_s)}).</i>`);
+  parts.push(`<b>Frame ${i}/${n}, ${f2(f.range_m)} m.</b> Camera b<sub>trav</sub> ${f2(P.cam[0])}, LiDAR ${f2(P.lidar[0])}${f.mask[1] ? '' : ' (no LiDAR)'}; C1 ${f.c1.status}${f.c1.value != null ? ` (step ${(f.c1.value * 100).toFixed(1)} cm)` : ''}.`);
+  for (const m of M) {
+    const r = runs[m.k];
+    if (r.at === i - 1) {
+      const d = r.steps[r.at];
+      if (d.st === 'act') parts.push(`<b style="color:${m.col}">${m.name} admits the edge</b>: b<sub>trav</sub> ${f2(d.bt)}, u ${d.u.toFixed(3)} clears τ = ${ft(F.gate[m.g].tau)}.` + (E.label === 1 ? ' <b>It is stairs.</b>' : ''));
+      else parts.push(`<b style="color:${m.col}">${m.name}: not admitted</b> (${d.st === 'repair_end' ? 'no closer frame; the opinion never cleared τ, so the gate fails closed and repairs the route' : 'repair'}).`);
+    }
+  }
+  const pr = runs.proposed;
+  const pd = pr.steps[Math.min(i - 1, pr.at ?? i - 1)];
+  if (f.c1.status === 'fail' && pd && pd.o.O2_step === 'not_required' && (pr.at === null || pr.at >= i - 1))
+    parts.push('C1 fails, but this edge is tier T0, where the step check is not required, so the failure does not block admission.');
+  if (pr.at === null || pr.at > i - 1) {
+    const d = pr.steps[i - 1];
+    parts.push(`Proposed fused b<sub>trav</sub> ${f2(d.bt)} &lt; τ ${f2(F.gate.proposed.tau)} (u ${f2(d.u)}): <b>defer</b>, take a closer frame.`);
+  }
+  return parts.join(' ');
+}
+
+// ---------------------------------------------------------------- render: verdicts, opinions, obligations
+function verdicts(X) {
+  const {C, E, runs} = X, i = S.i;
+  $('verdicts').innerHTML = M.map(m => {
+    const s = stateAt(runs[m.k], i);
+    const cls = s.st === 'act' ? (E.label === 1 ? 'bad' : 'good') : '';
+    return `<div class="vc ${cls}"><div class="who"><i style="background:${m.col}"></i>${esc(m.name)}</div><div class="st ${s.st}">${ST[s.st]}</div><div class="why">${esc(s.why)}</div></div>`;
+  }).join('');
+  const pol = C.policies, n = C.frames.length;
+  const at = (p) => p.frames_used === 0 ? 'before arrival' : `frame ${p.frames_used}`;
+  const show = (p) => (i >= Math.max(1, p.frames_used) || p.frames_used === 0) ? `<b class="o ${p.outcome}">${p.outcome === 'act' ? 'act' : 'repair'}</b> (${at(p)})` : 'waiting';
+  $('others').innerHTML = `Baselines: map only ${show(pol.b0_map)} · veto (“reject if any source objects”) ${show(pol.b2_veto)}`;
+  // replay vs recorded decision
+  const bad = M.filter(m => {
+    const r = runs[m.k], rec = pol[m.p];
+    const st = r.steps[r.at].st === 'act' ? 'act' : 'repair';
+    return st !== rec.outcome || r.at + 1 !== rec.frames_used;
+  });
+  $('mism').style.display = bad.length ? 'block' : 'none';
+  $('mism').textContent = bad.length ? 'Gate replay differs from the recorded decision for: ' + bad.map(m => m.name).join(', ') : '';
+}
+
+function bar(label, op, opt = {}) {
+  const [t, h, u] = op || [0, 0, 1];
+  const tau = opt.tau != null ? `<i class="tau" style="left:${Math.min(100, opt.tau * 100)}%;background:${opt.col}" title="τ ${f2(opt.tau)}"></i>` : '';
+  return `<div class="op ${opt.f ? 'f' : ''} ${opt.off ? 'off' : ''}"><span>${label}</span><div class="bar"><span class="t" style="width:${t * 100}%"></span><span class="h" style="width:${h * 100}%"></span>${tau}</div><span class="n">${f2(t)}</span></div>`;
+}
+
+function opinions(X) {
+  const {C, F} = X, i = S.i;
+  const f = C.frames[Math.max(0, i - 1)], P = f.proposed, T = f.tmc, pre = i === 0;
+  const lid = !f.mask[1];
+  $('ops').innerHTML =
+    `<div><h2 style="color:var(--prop)">Proposed</h2>` +
+    bar('Camera', pre ? null : P.cam, {off: pre}) +
+    bar('LiDAR', pre ? null : P.lidar, {off: pre || lid}) +
+    bar('Sensors so far', pre ? null : P.acc, {off: pre}) +
+    bar('Map, aged', P.map) +
+    bar('Fused', pre ? P.map : P.fused, {f: 1, tau: F.gate.proposed.tau, col: 'var(--prop)'}) +
+    `<div class="small">Uncertainty u = ${f2(pre ? P.map[2] : P.fused[2])}. Sensor evidence is tempered (T = ${F.proposed.T[0]}) and added up frame by frame (λ = ${F.proposed.lam}). The map is combined once, discounted by age.</div></div>` +
+    `<div><h2 style="color:var(--tmc)">TMC (Han et al., 2023)</h2>` +
+    bar('Camera', pre ? null : T.views[0], {off: pre}) +
+    bar('LiDAR', pre ? null : T.views[1], {off: pre || lid}) +
+    bar('Map, learned', T.views[2]) +
+    bar('Fused', pre ? null : T.fused, {f: 1, off: pre, tau: F.gate.tmc.tau, col: 'var(--tmc)'}) +
+    `<div class="small">Uncertainty u = ${pre ? '–' : T.fused[2].toFixed(3)}. Single frame; Dempster's rule multiplies the views' uncertainties, so three fairly sure views give near-certainty.</div></div>`;
+}
+
+function obligations(X) {
+  const {runs} = X, i = S.i;
+  if (i === 0) { $('obl').innerHTML = '<div class="small">Checked on every frame once the approach begins.</div>'; return; }
+  const s = stateAt(runs.proposed, i), d = s.d;
+  $('obl').innerHTML = Object.entries(OBL).map(([k, txt]) =>
+    `<div class="ob"><span class="s ${d.o[k]}">${SNAME[d.o[k]]}</span><span>${esc(txt)}${k === 'O1_conflict' ? ` (K ${d.K.toFixed(3)})` : ''}${k === 'O3_opinion' ? ` (${f2(d.bt)} vs ${f2(X.F.gate.proposed.tau)}; u ${f2(d.u)})` : ''}</span></div>`).join('')
+    + `<div class="small">Tier T${d.tier}${s.past ? ` · values at the decision frame (${esc(s.why)})` : ''}. Act only when every obligation passes; repair if hazard belief ≥ ${X.F.tau_repair} or C1 fails on 2 frames ≥ 1 m apart.</div>`;
+}
+
+// ---------------------------------------------------------------- render: SVG (map, chart, C1)
+const NS = 'http://www.w3.org/2000/svg';
+function size(svg) { const r = svg.getBoundingClientRect(); return [Math.max(200, r.width), Math.max(120, r.height)]; }
+
+function drawMap(X) {
+  const svg = $('map'), [W, H] = size(svg), {E, C} = X;
+  const pts = C.frames.map(f => f.pose).filter(p => p[0] != null);
+  const all = pts.concat(E.poly);
+  let x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0]));
+  let y0 = Math.min(...all.map(p => p[1])), y1 = Math.max(...all.map(p => p[1]));
+  const pad = 6, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const span = Math.max((x1 - x0 + 2 * pad) / W, (y1 - y0 + 2 * pad) / H);
+  const X_ = x => W / 2 + (x - cx) / span, Y_ = y => H / 2 - (y - cy) / span;
+  const line = p => p.map((q, j) => (j ? 'L' : 'M') + X_(q[0]).toFixed(1) + ' ' + Y_(q[1]).toFixed(1)).join('');
+  let s = '';
+  for (const c of TR.context_edges) s += `<path d="${line(c.poly)}" fill="none" stroke="${c.label ? 'var(--haz)' : 'var(--mut)'}" stroke-opacity="${c.label ? .8 : .45}" stroke-width="${c.label ? 4 : 3}" stroke-linecap="round"/>`;
+  s += `<path d="${line(E.poly)}" fill="none" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" stroke-opacity=".9"/>`;
+  s += `<path d="${line(E.poly)}" fill="none" stroke="${E.label ? 'var(--haz)' : 'var(--bg)'}" stroke-width="6" stroke-linecap="round"/>`;
+  const i = S.i;
+  const f = C.frames[Math.max(0, i - 1)];
+  C.frames.slice(0, i).forEach(g => { if (g.pose[0] != null) s += `<circle cx="${X_(g.pose[0])}" cy="${Y_(g.pose[1])}" r="3" fill="${g.pass_no === f.pass_no ? 'var(--prop)' : 'var(--mut)'}" fill-opacity=".55"/>`; });
+  if (f.pose[0] != null) {
+    const a = -f.pose[2] * 180 / Math.PI, x = X_(f.pose[0]), y = Y_(f.pose[1]);
+    s += `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M12 0 L-8 -8 L-4 0 L-8 8 Z" fill="var(--prop)" stroke="var(--bg)" stroke-width="2"/></g>`;
+  }
+  const m10 = 10 / span;
+  s += `<path d="M14 ${H - 14} h${m10}" stroke="var(--ink)" stroke-width="2"/><text x="14" y="${H - 20}" font-size="12" fill="var(--mut)">10 m</text>`;
+  svg.innerHTML = s;
+}
+
+function drawChart(X) {
+  const svg = $('chart'), [W, H] = size(svg), {C, F, runs} = X, n = C.frames.length;
+  const L = 36, R = 12, T = 10, B = 28;
+  const x = k => L + (n === 1 ? 0 : (k / (n - 1)) * (W - L - R)), y = v => T + (1 - v) * (H - T - B);
+  let s = '';
+  for (const v of [0, .25, .5, .75, 1]) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" font-size="12" text-anchor="end" fill="var(--mut)">${v}</text>`;
+  const ticks = [0, Math.floor((n - 1) / 2), n - 1];
+  for (const k of ticks) s += `<text x="${x(k)}" y="${H - 8}" font-size="12" text-anchor="${k === 0 ? 'start' : k === n - 1 ? 'end' : 'middle'}" fill="var(--mut)">${f2(C.frames[k].range_m)} m</text>`;
+  for (const m of M) {
+    const tau = F.gate[m.g].tau;
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(Math.min(1, tau))}" y2="${y(Math.min(1, tau))}" stroke="${m.col}" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+    s += `<path d="${C.frames.map((f, k) => (k ? 'L' : 'M') + x(k).toFixed(1) + ' ' + y(f[m.k].fused[0]).toFixed(1)).join('')}" fill="none" stroke="${m.col}" stroke-width="${m.k === 'proposed' ? 3 : 2}"/>`;
+    const r = runs[m.k];
+    if (r.at !== null && S.i - 1 >= r.at) {
+      const d = r.steps[r.at], cx = x(r.at), cy = y(d.bt);
+      s += d.st === 'act' ? `<circle cx="${cx}" cy="${cy}" r="7" fill="${m.col}" stroke="var(--bg)" stroke-width="2"/>`
+        : `<path d="M${cx - 6} ${cy - 6} L${cx + 6} ${cy + 6} M${cx + 6} ${cy - 6} L${cx - 6} ${cy + 6}" stroke="${m.col}" stroke-width="3"/>`;
+    }
+  }
+  if (S.i > 0) s += `<line x1="${x(S.i - 1)}" x2="${x(S.i - 1)}" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  svg.innerHTML = s;
+}
+
+function drawC1(X) {
+  const svg = $('c1'), [W, H] = size(svg), {E, C, F} = X, i = S.i;
+  const f = C.frames[Math.max(0, i - 1)], pts = i === 0 ? [] : (E.c1_profiles[String(f.row)] || []);
+  const L = 40, R = 10, T = 12, B = 26;
+  const xs = pts.map(p => p[0]), a0 = xs.length ? Math.min(...xs) : -2, a1 = xs.length ? Math.max(...xs) : 2;
+  const x = v => L + (v - a0) / Math.max(1e-6, a1 - a0) * (W - L - R), y = v => T + (0.2 - v) / 0.4 * (H - T - B);
+  let s = '';
+  for (const v of [-0.2, -0.1, 0, 0.1, 0.2]) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" font-size="12" text-anchor="end" fill="var(--mut)">${(v * 100).toFixed(0)}</text>`;
+  s += `<rect x="${L}" y="${y(F.h_lim)}" width="${W - L - R}" height="${y(-F.h_lim) - y(F.h_lim)}" fill="var(--pass)" fill-opacity=".08"/>`;
+  for (const p of pts) s += `<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="1.8" fill="var(--ink)" fill-opacity=".55"/>`;
+  const st = i === 0 ? 'not run yet' : f.c1.status;
+  const msg = i === 0 ? '' : (f.c1.value != null ? `largest step ${(f.c1.value * 100).toFixed(1)} cm (limit ${(F.h_lim * 100).toFixed(0)} cm)` : 'too few LiDAR points on the edge');
+  s += `<text x="${L + 6}" y="${T + 14}" font-size="13" font-weight="700" fill="${st === 'pass' ? 'var(--pass)' : st === 'fail' ? 'var(--fail)' : 'var(--unres)'}">${esc(st.toUpperCase())}</text><text x="${L + 6}" y="${T + 30}" font-size="12" fill="var(--mut)">${esc(msg)}</text>`;
+  s += `<text x="${W - R}" y="${H - 8}" font-size="12" text-anchor="end" fill="var(--mut)">along the edge (m) · height above fitted ground (cm)</text>`;
+  svg.innerHTML = s;
+}
+
+// ---------------------------------------------------------------- render: ending table
+function ending(X) {
+  const {sc, E} = X;
+  $('endh').textContent = `How it ended: ${sc.name} (edge ${E.edge}, ${E.label ? 'hazard: ' + E.hazard_kind : 'traversable'})`;
+  const rows = [['b0_map', 'Map only'], ['b2_veto', 'Veto'], ['b3_tmc', 'TMC'], ['b3_tmc_cal', 'TMC, calibrated'], ['b3_proposed', 'Proposed']];
+  const head = `<tr><th>Policy</th>${CONDS.map(([k, n]) => `<th>${esc(n)}</th>`).join('')}</tr>`;
+  const body = rows.map(([p, n]) => `<tr><td>${esc(n)}</td>${CONDS.map(([k]) => {
+    const d = E.conditions[k].policies[p], wrong = (d.outcome === 'act') === (E.label === 1);
+    const where = d.frames_used === 0 ? 'before arrival' : `frame ${d.frames_used} of ${E.conditions[k].frames.length}`;
+    return `<td><span class="${wrong ? 'bad' : ''}"><span class="o ${d.outcome}">${d.outcome === 'act' ? 'admit' : 'repair'}</span></span> <span class="small">${where}</span></td>`;
+  }).join('')}</tr>`).join('');
+  $('endt').innerHTML = head + body;
+  $('foldname').textContent = E.fold;
+  const a = E.conditions[S.cond].attribution;
+  let t = '';
+  if (a && a.sets) {
+    const sets = a.sets.map(s => '{' + s.join(', ') + '}').join(' or ');
+    t = a.outcome === 'act'
+      ? `Why the proposed gate admitted it (${CONDS.find(c => c[0] === S.cond)[1].toLowerCase()}): masking ${sets} inside the fusion would have blocked admission${a.sets.length > 1 ? ', so each view was needed' : ''}.`
+      : (a.sets.length ? `What would have made the proposed gate admit it (${CONDS.find(c => c[0] === S.cond)[1].toLowerCase()}): only ${sets} reporting the edge clear (for the map, a fresh walkway label). No sensor alone would have tipped it.`
+        : 'No change to any single source or checker would have made the proposed gate admit it.');
+  }
+  $('attr').textContent = t + ' Highlighted cells are wrong decisions.';
+}
+
+// ---------------------------------------------------------------- main
+function draw() {
+  const X = current(), n = X.C.frames.length;
+  S.i = Math.min(S.i, n);
+  buttons();
+  const sl = $('slider'); sl.max = n; sl.value = S.i;
+  $('pos').textContent = S.i === 0 ? `before arrival · ${n} frames` : `frame ${S.i} / ${n} · ${f2(X.C.frames[S.i - 1].range_m)} m`;
+  camera(X); $('narr').innerHTML = narrate(X); verdicts(X); opinions(X); obligations(X);
+  drawMap(X); drawChart(X); drawC1(X); ending(X);
+}
+function pickScene(j) { stop(); S.scene = j; S.i = 0; if (SCENES[j].cond) S.cond = SCENES[j].cond; draw(); }
+function go(i) { const n = current().C.frames.length; S.i = Math.max(0, Math.min(n, i)); draw(); }
+function stop() { if (S.timer) clearInterval(S.timer); S.timer = null; $('play').textContent = 'Play'; }
+function play() {
+  if (S.timer) return stop();
+  const n = current().C.frames.length;
+  if (S.i >= n) S.i = 0;
+  $('play').textContent = 'Pause';
+  S.timer = setInterval(() => { if (S.i >= current().C.frames.length) return stop(); go(S.i + 1); }, 700);
+}
+$('prev').onclick = () => { stop(); go(S.i - 1); };
+$('next').onclick = () => { stop(); go(S.i + 1); };
+$('play').onclick = play;
+$('slider').oninput = e => { stop(); go(+e.target.value); };
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && e.key !== ' ') return;
+  if (e.key === 'ArrowRight') { stop(); go(S.i + 1); }
+  else if (e.key === 'ArrowLeft') { stop(); go(S.i - 1); }
+  else if (e.key === 'Home') { stop(); go(0); }
+  else if (e.key === 'End') { stop(); go(1e9); }
+  else if (e.key === ' ') { e.preventDefault(); play(); }
+  else if (e.key >= '1' && e.key <= String(SCENES.length)) pickScene(+e.key - 1);
+  else if (e.key === 'c') { stop(); const j = CONDS.findIndex(c => c[0] === S.cond); S.cond = CONDS[(j + 1) % CONDS.length][0]; draw(); }
+  else return;
+});
+const ro = new ResizeObserver(() => { const X = current(); drawMap(X); drawChart(X); drawC1(X); });
+ro.observe(document.body);
+for (const sc of SCENES) for (const f of TR.edges[sc.id].conditions.none.frames) { const im = new Image(); im.src = f.img; }
+draw();
+}
+</script>
+</body>
+</html>

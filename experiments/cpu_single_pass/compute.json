@@ -1,0 +1,27 @@
+{
+ "config": "config/cpu_single_pass.yaml",
+ "wall_s": 858.7288661003113,
+ "stages_s": {
+  "load": 0.24939393997192383,
+  "c1": 40.39943742752075,
+  "route": 224.64579939842224,
+  "train": 534.2929382324219,
+  "gate": 34.060144662857056,
+  "evaluate": 8.214033842086792,
+  "attribution": 8.349651575088501,
+  "receipt": 2.9121055603027344
+ },
+ "peak_rss_mb": 1694.796875,
+ "cpu_count": 8,
+ "torch_threads": 4,
+ "device": "cpu",
+ "gpu_used": false,
+ "api_calls": 0,
+ "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+ "python": "3.11.18",
+ "torch": "2.10.0+cu128",
+ "evaluate": {
+  "wall_s": 858.8849651813507,
+  "peak_rss_mb": 1694.796875
+ }
+}

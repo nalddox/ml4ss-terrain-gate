@@ -36,7 +36,7 @@ from src import route as R
 from src.checkers import FAIL, PASS, UNRESOLVED, CheckResult, c1_step_height, c2_conflict
 from src.corruption import camera_swap, lidar_dropout, map_flip
 from src.cv import Fold, fixed_split_fold, location_folds
-from src.data import ROOT, c1_crops_pool, load_edges, load_pool
+from src.data import ROOT, c1_crops_pool, load_edges, load_pool, single_pass_rows
 from src.fusion import AttentionFusion, EarlyFusion, EvidentialFusion, LateFusion, SensorEvidence
 from src.temporal import DSFixed, ProposedFusion, TMCCalibrated
 from src.receipt import build_receipt, write
@@ -91,6 +91,11 @@ def load_data(cfg):
     ev = cfg.get('eval', {})
     protocol = ev.get('protocol', 'fixed_split')
     pool = load_pool(cache)
+    rule = cfg['data'].get('pass_filter')
+    if rule:                                        # sensitivity: one drive-by per edge instead of merged passes
+        keep = single_pass_rows(pool[3], rule, cfg['data'].get('pass_gap_s', 30.0))
+        t = torch.as_tensor(keep)
+        pool = ([v[t] for v in pool[0]], pool[1][t], pool[2][t], {k: v[keep] for k, v in pool[3].items()}, pool[4])
     x, mask, y, ctx, meta = pool
     yy = y.numpy()
     if protocol == 'fixed_split':

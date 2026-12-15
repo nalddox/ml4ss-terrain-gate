@@ -81,6 +81,36 @@ def load_pool(cache_dir, splits=None, device='cpu'):
     return [v[t] for v in x], mask[t], y[t], {k: v[order] for k, v in ctx.items()}, metadata
 
 
+def pass_ids(ctx, gap_s=30.0):
+    """Drive-by index per row: within each edge, frames in time order split where consecutive frames are more than
+    gap_s apart (0 = the edge's first pass). The cache orders an edge's rows by range, so passes interleave there."""
+    edge, t = np.asarray(ctx['edge']), np.asarray(ctx['t'], dtype=np.float64)
+    out = np.zeros(len(edge), dtype=np.int64)
+    for e in np.unique(edge):
+        rows = np.flatnonzero(edge == e)
+        order = rows[np.argsort(t[rows], kind='stable')]
+        out[order] = np.r_[0, np.cumsum(np.diff(t[order]) > gap_s)]
+    return out
+
+
+def single_pass_rows(ctx, rule='longest', gap_s=30.0):
+    """Sorted row indices keeping one drive-by per edge (sensitivity to merging passes into one approach).
+    rule 'longest': the pass with the most frames, ties to the closer approach; 'first': the earliest pass.
+    Label-blind."""
+    if rule not in ('longest', 'first'):
+        raise ValueError(f'unknown pass rule {rule!r}')
+    p, edge, rng = pass_ids(ctx, gap_s), np.asarray(ctx['edge']), np.asarray(ctx['range_m'])
+    keep = []
+    for e in np.unique(edge):
+        rows = np.flatnonzero(edge == e)
+        if rule == 'first':
+            best = 0
+        else:
+            best = max(np.unique(p[rows]), key=lambda k: ((p[rows] == k).sum(), -rng[rows][p[rows] == k].min()))
+        keep.append(rows[p[rows] == best])
+    return np.sort(np.concatenate(keep))
+
+
 def c1_crops_pool(cache_dir, ctx):
     """C1 crops for pooled rows (ctx from load_pool)."""
     crops = {s: c1_crops(cache_dir, s) for s in np.unique(ctx['src_split'])}

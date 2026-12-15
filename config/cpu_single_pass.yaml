@@ -1,0 +1,91 @@
+# Single-pass sensitivity: identical to config/cpu.yaml except each edge keeps only its longest drive-by
+# (frames > 30 s apart start a new pass); the main run merges every pass into one approach. Same folds.
+# Full CPU baseline. Layers: 0 scaffolding, 1 frozen evidence features (cached),
+# 2 fusion (the research focus), 3 RFP harness (claims, checkers, gate, receipt).
+seed: 0
+device: cpu
+threads: 4
+data:
+  campus: gnd_umd_map3                # north + south sessions pooled into one edge graph (north SLAM frame)
+  sessions:                      # used only by src.build_cache; the first session is the reference frame
+    - {name: north, bag_dir: data/umd-north-campus, slam_dir: data/3_1_0822_mckeldin_north,
+       bags: [chunk04..chunk14], work: data/gnd}
+    - {name: south, bag_dir: data/umd-south-campus, slam_dir: data/3_2_0822_mckeldin_south,
+       bags: [chunk04..chunk13], work: data/gnd_south, to_ref: config/gnd/south_to_north.json}
+  max_frames: null
+  rate_hz: 2
+  cache_dir: data/cache
+  pass_filter: longest           # sensitivity: keep one drive-by per edge (src/data.single_pass_rows)
+  pass_gap_s: 30.0
+  association: slam_poses        # frame -> edge via SLAM keyframe poses
+eval:                            # location CV over every cached edge (src/cv.py); fixed_split = cache split
+  protocol: location_cv
+  folds: 5
+  fold_seed: 0
+graph: {max_edges: null}
+graph_build:                     # layer 0 (src/graph.py); used only by src.build_cache
+  osm: data/osm/umd_mckeldin.osm
+  max_edge_m: 10.0
+  keep_m: 15.0
+  assoc_range_m: 12.0
+  assoc_half_fov_deg: 50.0
+  label_tol_m: 0.75              # ~registration slack; edge is hazard if >= label_min_hits samples (0.25 m) near yellow
+  label_min_hits: 2
+  label_end_m: 1.0               # ignore contact within 1 m of an end node (belongs to the adjacent edge)
+  split_block_m: 80.0
+  split_buffer_m: 3.0
+  t1_road_m: 2.0
+labels:
+  source: gnd_map                # GND traversability map, split by location
+  split: by_location
+  classes: [traversable, hazard]     # hazard = GND stairs-or-curb; both mean reroute
+tiers:                           # set from OSM context before arrival, not by the classifier
+  t1: roadway_or_crossing
+  t2_buffer_m: 5.0              # d: within d m of OSM-mapped steps or kerbs; placeholder
+  escalate_hazard_belief: 0.3    # beta: fused hazard belief >= beta escalates to T2; placeholder
+feature_build:                   # layer 1 (src/features.py); used only by src.build_cache
+  cam_height_m: 0.3              # nominal extrinsic: GND ships no camera-LiDAR extrinsic
+  lidar_buffer_m: 1.0            # edge footprint half-width (~registration slack)
+  lidar_min_points: 10
+  lidar_self_filter_m: 1.0       # drop robot-body returns
+  c1_max_points: 2048            # raw strip for C1 (ragged storage)
+  c1_buffer_m: 0.6
+features:                        # layer 1: frozen, cached, not trained
+  views: [camera, lidar, map]
+  camera: {backbone: dinov2_vits14, embeddings: cached}
+  lidar: {descriptor: step_height_histogram}
+  map: {source: osm, encoding: tag_onehot}
+fusion:                          # layer 2
+  methods: [map_only, camera, lidar, early, late, attention, ds_fixed, tmc, tmc_cal,
+            proposed, proposed_noage, proposed_notemporal, proposed_dempster]
+  # ds_fixed: hand-set DS masses; tmc_cal: TMC + per-view evidence temperature; proposed (src/temporal.py):
+  # age-discounted map + evidence temperature + accumulation over the approach + Yager (conflict kept);
+  # proposed_* are one-part ablations on the same trained heads. Post-hoc values are fitted on each fold's cal rows.
+  fusion_embed_dim: 64
+  modality_drop_prob: 0.2
+  kl_anneal_epochs: 10
+  lr: 0.001
+  epochs: 50
+  batch_size: 128
+checkers:
+  c1_step: {h_lim_m: 0.05, n_min: 100,
+            corridor_m: 0.3, cell_m: 0.5, min_cell_pts: 10, band_m: 0.2,   # set on train (scratch sweep), not test
+            fail_min_frames: 2,                  # Repair needs FAIL on >= 2 frames >= gap apart; one FAIL defers
+            t2_min_frames: 2, t2_min_range_gap_m: 1.0}  # T2: pass on >= 2 frames at different ranges
+  c2_conflict: {kappa: cal, false_alarm: 0.05}   # kappa = 95th pct of K on cal traversable rows, per gated method
+gate:
+  threshold_method: conformal    # edge-level split conformal on cal hazard edges (src/gate.py)
+  false_admission_target: 0.01
+  tau_u: 0.2
+  tau_repair: 0.5
+policies: [b0_map, b2_veto, b3_tmc, b3_tmc_cal, b3_proposed, b3_proposed_noage, b3_proposed_notemporal, b3_proposed_dempster]
+route: {pairs: 200, min_dist_m: 100.0}   # src/route.py: start-goal pairs (seeded by seed) over the scored edges
+receipt_policy: b3_proposed
+injections: [none, map_flip, adversarial, missing_lidar]
+injection_params:
+  map_flip: {fraction: 1.0, age_y: 8.0}            # every map label aged age_y (no label leak)
+  adversarial: {k: 5}          # + camera of flipped rows <- traversable row at similar range
+  missing_lidar: {fraction: 0.5} # LiDAR lost on a label-independent half of the rows
+seeds: [0, 1, 2, 3, 4]
+out: experiments/cpu_single_pass
+receipt_copy: null             # sensitivity run: never replaces experiments/receipt.json

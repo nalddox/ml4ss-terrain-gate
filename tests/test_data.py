@@ -34,3 +34,17 @@ def test_round_trip(tmp_path, monkeypatch):
     assert set(context) == {'edge', 'range_m', 'map_age_y'} and meta['views'][0] == 'camera'
     with pytest.raises(ValueError):
         data.load_split('test', 'cache')
+
+
+def test_single_pass_rows():
+    # edge 0: pass A (t 0, 0.5, 1.0) interleaved by range with pass B (t 700, 700.5); edge 1: one pass
+    ctx = {'edge': np.array([0, 0, 0, 0, 0, 1, 1]),
+           't': np.array([0.0, 700.0, 0.5, 700.5, 1.0, 5.0, 5.5]),
+           'range_m': np.array([10.0, 9.5, 9.0, 8.5, 8.0, 6.0, 5.0])}
+    assert data.pass_ids(ctx).tolist() == [0, 1, 0, 1, 0, 0, 0]
+    assert data.single_pass_rows(ctx, 'longest').tolist() == [0, 2, 4, 5, 6]
+    ctx['t'] = np.array([700.0, 0.0, 700.5, 0.5, 701.0, 5.0, 5.5])     # longer pass is now the later one
+    assert data.single_pass_rows(ctx, 'longest').tolist() == [0, 2, 4, 5, 6]
+    assert data.single_pass_rows(ctx, 'first').tolist() == [1, 3, 5, 6]
+    with pytest.raises(ValueError):
+        data.single_pass_rows(ctx, 'random')
